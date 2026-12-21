@@ -35,7 +35,7 @@ struct NowPlaying: View {
                     HStack {
                         Button { dismiss() } label: { Glyph("chevDown").frame(width:44,height:44) }.accessibilityLabel("Close")
                         VStack(spacing:1) {
-                            Text("Playing from").font(.brew(11)).foregroundStyle(.white.opacity(0.7))
+                            Text("Playing from").font(.brew(11)).foregroundStyle(Color.veil.opacity(0.7))
                             Text(p.source).font(.brew(13,"Bold")).lineLimit(1)
                         }.frame(maxWidth:.infinity)
                         SongMenu(song:t)
@@ -60,11 +60,12 @@ struct NowPlaying: View {
                                     SongTitle(song:t).font(.brew(22,"ExtraBold")).tracking(-0.22).contentTransition(.interpolate)
                                 }.buttonStyle(BrewPress()).foregroundStyle(Color.cream)
                                 Button { open(artistOf(t)) } label: {
-                                    Text(t.artist).font(.brew(16,"Regular")).foregroundStyle(.white.opacity(0.72))
+                                    Text(t.artist).font(.brew(16,"Regular")).foregroundStyle(Color.veil.opacity(0.72))
                                 }.buttonStyle(BrewPress())
                                 if let q = p.quality, q.id == t.id { QualityLine(quality:q).transition(.opacity) }
                             }.lineLimit(1)
                             Spacer()
+                            SpeakerButton().frame(width:40,height:44)
                             Heart(song:t)
                         }.padding(.top,8).animation(reduce ? nil : .easeOut(duration:0.23),value:t.id)
                     }
@@ -168,10 +169,8 @@ struct NowPlaying: View {
         GeometryReader { g in
             ZStack {
                 LinearGradient(colors:[Color(brew:BrewLook.current.palette.glow),Color.roast,Color.mocha],startPoint:.topLeading,endPoint:.bottomTrailing)
-                AsyncImage(url:backdrop ? t.art : nil) { phase in
-                    if let image = phase.image { image.resizable().scaledToFill().scaleEffect(1.3).blur(radius:65) }
-                }
-                LinearGradient(colors:[.black.opacity(0.36),Color.roast.opacity(0.75)],startPoint:.top,endPoint:.bottom)
+                CoverPicture(url:backdrop ? t.art : nil,edge:120) { Color.clear }.scaleEffect(1.3).blur(radius:65)
+                LinearGradient(colors:[BrewLook.current.light ? Color.roast.opacity(0.45) : .black.opacity(0.36),Color.roast.opacity(0.75)],startPoint:.top,endPoint:.bottom)
                 if auraOn, let aura = p.aura {
                     // The song's own colour glows up from the bottom of the player.
                     RadialGradient(colors:[aura.color.opacity(0.3),.clear],center:.bottom,startRadius:0,endRadius:g.size.height*0.8)
@@ -186,7 +185,7 @@ struct NowPlaying: View {
             Button { p.previous() } label: { Glyph("prev",30).frame(width:44,height:48) }.accessibilityLabel("Previous")
             Spacer()
             Button { p.toggle() } label: {
-                Glyph(p.playing ? "pause" : "play",30).foregroundStyle(Color.roast).frame(width:72,height:72).background(.white,in:Circle())
+                Glyph(p.playing ? "pause" : "play",30).foregroundStyle(Color.roast).frame(width:72,height:72).background(BrewLook.current.light ? Color.cream : .white,in:Circle())
             }.accessibilityLabel(p.playing ? "Pause" : "Play")
             Spacer()
             Button { p.next() } label: { Glyph("next",30).frame(width:44,height:48) }.accessibilityLabel("Next")
@@ -251,7 +250,7 @@ struct NowPlaying: View {
     func modeButton(_ n:Int,_ icon:String) -> some View {
         Button { withAnimation(reduce ? nil : .snappy(duration:0.2)) { mode = mode == n ? 0 : n } } label: {
             Glyph(icon).frame(width:44,height:44).foregroundStyle(n == mode ? Color.rose : .cream)
-                .background(.white.opacity(n == mode ? 0.1 : 0),in:Circle())
+                .background(Color.veil.opacity(n == mode ? 0.1 : 0),in:Circle())
         }.accessibilityLabel(icon)
     }
 }

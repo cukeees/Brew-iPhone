@@ -4,7 +4,7 @@ import AVFoundation
 import MediaPlayer
 
 @MainActor final class Player: ObservableObject {
-    @Published var songs = [Song]() { didSet { catalog = Catalog(songs,art:artistArt) } }
+    @Published var songs = [Song]() { didSet { catalog = Catalog(songs,art:artistArt); PhoneSearch.shared.update(self) } }
     // Artist photos and album artwork chosen on the web (key → picture id).
     private var artistArt = [String:String]()
     private(set) var catalog = Catalog()
@@ -43,6 +43,9 @@ import MediaPlayer
     @Published var busy = false
     @Published var message: String?
     @Published var notice: String?
+    @Published var editing:Song?     // (1.0.1) sheets for one song, shown from the top of the app
+    @Published var lyricCard:Song?
+    @Published var checkup = false
     @Published var ask:Ask?   // (1.0.1) the question on screen, see Ask.swift
     private var noticeTask:Task<Void,Never>?
     func note(_ text:String) {
@@ -217,6 +220,8 @@ import MediaPlayer
     }
     init() {
         observeAudio()
+        hookVoice(); CrashReports.shared.start()
+        Task { await SignedOut.flush() }
         LiveLyrics.endAll() // Lock Screen cards from 0.6 (they can't update in the background)
         BrewRemote.handler = { [weak self] command in
             switch command {
@@ -306,7 +311,7 @@ import MediaPlayer
             Downloads.shared.offline = false
             install(data)
             restoreSession()
-            Task { await self.sendSavedPlays(); await BrewSocial.shared.flushScrobbles(owner:self.owner) }
+            Task { await self.sendSavedPlays() }
         } catch {
             // Leaving the screen or letting go of a refresh cancels the request. That is not an error.
             if error is CancellationError || (error as? URLError)?.code == .cancelled { return }
@@ -401,11 +406,11 @@ import MediaPlayer
         installTracks(MyMusic.shared.songs + sharedSongs)
         applyOwn()
     }
-    func applyOwn() {
+    func applyOwn(changed:Bool = false) {
         guard own else { return }
         let mine = MyMusic.shared
         let fresh = mine.songs + sharedSongs
-        if fresh.map(\.cover) != songs.map(\.cover) || fresh.map(\.id) != songs.map(\.id) || fresh.map(\.hasLyrics) != songs.map(\.hasLyrics)
+        if changed || fresh.map(\.cover) != songs.map(\.cover) || fresh.map(\.id) != songs.map(\.id) || fresh.map(\.hasLyrics) != songs.map(\.hasLyrics)
             || fresh.map({ $0.m.track ?? 0 }) != songs.map({ $0.m.track ?? 0 }) || fresh.map({ $0.m.disc ?? 0 }) != songs.map({ $0.m.disc ?? 0 }) { installTracks(fresh) }   // (build 49) album order from another device
         var dates = [String:Double](), counts = [String:Int](), hearts = [String:Double](), liked = Set<String>()
         for song in songs {
@@ -456,6 +461,7 @@ import MediaPlayer
         if Together.shared.id != nil { Together.shared.leave() } // (6.10) signing out also leaves a listening session (its timer and its copies went on)
         relay.reset()
         BrewSocial.shared.signedOut()
+        PhoneSearch.shared.clear(); CoverStore.shared.drop()   // (1.0.1) nothing of this account stays in the iPhone's search
         sample = false; visitor = false; guest = false; owner = false; artistArt = [:]; sharedSongs = []; MyMusic.shared.setShared([])
         try? FileManager.default.removeItem(at:Downloads.libraryFile)
         WidgetBridge.shared.clear()
@@ -553,7 +559,7 @@ import MediaPlayer
         }
         reloadUpcoming()
     }
-    private func reloadUpcoming() {
+    func reloadUpcoming() {
         stopBlend()
         guard let item = audio.currentItem else { return }
         for other in audio.items().dropFirst() { audio.remove(other) }

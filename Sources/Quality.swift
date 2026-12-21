@@ -90,10 +90,10 @@ struct QualityLine: View {
                 if let tag = quality.tag {
                     Text(tag).font(.brew(9.5, "ExtraBold")).tracking(0.6)
                         .padding(.horizontal, 6).padding(.vertical, 2)
-                        .background(Capsule().fill(quality.hiRes ? Color.rose : Color.white.opacity(0.18)))
+                        .background(Capsule().fill(quality.hiRes ? Color.rose : Color.veil.opacity(0.18)))
                         .foregroundStyle(quality.hiRes ? Color.roast : Color.cream)
                 }
-                Text(quality.text(long: long)).font(.brew(12, "Bold")).foregroundStyle(.white.opacity(0.62))
+                Text(quality.text(long: long)).font(.brew(12, "Bold")).foregroundStyle(Color.veil.opacity(0.62))
                     .contentTransition(.interpolate)
             }.lineLimit(1).frame(minHeight: 22)
         }.buttonStyle(BrewPress())

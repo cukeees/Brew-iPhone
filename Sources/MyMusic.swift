@@ -407,8 +407,7 @@ import CryptoKit
         let title = tags.title ?? guess.title ?? "Untitled"
         var cover: String?
         if let art = tags.art {
-            let key = "l_" + uuid.replacingOccurrences(of:"-",with:"")
-            if await MyMusic.saveCover(art,key:key) { cover = key }
+            cover = await MyMusic.keepCover(art,key:"l_" + uuid.replacingOccurrences(of:"-",with:""))
         }
         let fp = MyMusic.fingerprint(title:title,artist:artist)
         let item = Item(id:id,file:name,origin:origin,title:title,artist:artist,album:tags.album ?? "",duration:tags.duration,
@@ -555,23 +554,86 @@ import CryptoKit
         working = true
         defer { working = false }
         if cover {
-            let key = "l_phone_" + UUID().uuidString
-            let ok = await Task.detached(priority:.userInitiated) {
-                guard let bytes = try? Data(contentsOf:url,options:.mappedIfSafe) else { return false }
-                return await MyMusic.saveCover(bytes,key:key)
-            }.value
-            guard ok, owner == account, let i = saved.items.firstIndex(where:{ $0.id == id }) else {
+            guard let bytes = try? Data(contentsOf:url,options:.mappedIfSafe), let key = await MyMusic.keepCover(bytes,key:"l_phone_" + UUID().uuidString) else { throw CocoaError(.fileReadCorruptFile) }
+            guard owner == account, let i = saved.items.firstIndex(where:{ $0.id == id }) else {
                 discardCover(key)
                 throw CocoaError(.fileReadCorruptFile)
             }
             let old = saved.items[i].cover
             saved.items[i].cover = key
-            if let old { discardCover(old) }
+            if let old, old != key { discardCover(old) }
         } else {
             guard await attach(url,owner:owner,target:id) else { throw CocoaError(.fileReadCorruptFile) }
             soon()
         }
         store()
+    }
+    /// (1.0.1) Saves a cover, unless this picture is here already: then the song uses the one that's there.
+    nonisolated static func keepCover(_ data:Data,key:String) async -> String? {
+        let print = await Task.detached(priority:.utility) { CoverPrint.make(data) }.value
+        if let print, let there = await CoverPrints.shared.find(print) { return there }
+        guard await saveCover(data,key:key) else { return nil }
+        if let print { await CoverPrints.shared.keep(key,print) }
+        return key
+    }
+    /// copy → the cover to use instead; the copies' files are removed once no song uses them
+    func useCovers(_ same:[String:String]) {
+        for i in saved.items.indices { if let c = saved.items[i].cover, let keep = same[c] { saved.items[i].cover = keep } }
+        store()
+        for c in same.keys where !saved.items.contains(where:{ $0.cover == c }) {
+            for large in [true,false] { try? FileManager.default.removeItem(at:MyMusic.folder.appendingPathComponent("covers/" + Downloads.safe(c) + (large ? ".jpg" : ".t.jpg"))) }
+        }
+    }
+    /// (1.0.1) a new title, artist, album or cover. Likes, plays, playlists and lyrics move along when the title or artist changes.
+    func edit(_ id:String,title:String,artist:String,album:String,picture:Data?) async {
+        while working { try? await Task.sleep(for:.milliseconds(120)) }
+        let owner = account
+        var fresh:String?
+        if let picture { fresh = await MyMusic.keepCover(picture,key:"l_phone_" + UUID().uuidString) }
+        guard owner == account, let i = saved.items.firstIndex(where:{ $0.id == id }) else { return }
+        func clean(_ s:String) -> String { String(s.trimmingCharacters(in:.whitespacesAndNewlines).prefix(300)) }
+        let old = saved.items[i].fp
+        if !clean(title).isEmpty { saved.items[i].title = clean(title) }
+        if !clean(artist).isEmpty { saved.items[i].artist = clean(artist) }
+        saved.items[i].album = clean(album)
+        if let fresh { let was = saved.items[i].cover; saved.items[i].cover = fresh; if let was, was != fresh { discardCover(was) } }
+        let new = MyMusic.fingerprint(title:saved.items[i].title,artist:saved.items[i].artist)
+        saved.items[i].fp = new
+        if new != old {
+            let still = saved.items.contains { $0.fp == old }          // another version keeps the old name
+            if let m = saved.marks[old] {
+                var n = saved.marks[new] ?? Mark()
+                n.lk = n.lk || m.lk; n.la = max(n.la,m.la); n.pc = max(n.pc,m.pc); n.lp = max(n.lp,m.lp)
+                saved.marks[new] = n
+                if !still { saved.marks[old] = nil }
+            }
+            if !still {
+                for l in saved.lists.indices where saved.lists[l].fps.contains(old) {
+                    var seen = Set<String>()
+                    saved.lists[l].fps = saved.lists[l].fps.map { $0 == old ? new : $0 }.filter { seen.insert($0).inserted }
+                    saved.lists[l].at = MyMusic.now; saved.dirty.insert("pl:" + saved.lists[l].id)
+                }
+            }
+            saved.items[i].lyricsSent = false
+        }
+        saved.dirty.insert(new)
+        store(); soon()
+    }
+    /// (1.0.1) looks for synced lyrics of one song online and keeps them. true = found
+    func fetchLyrics(_ id:String) async -> Bool {
+        guard let item = saved.items.first(where:{ $0.id == id }), !item.lyrics else { return false }
+        let owner = account
+        var parts = URLComponents(); parts.path = "/api/lookup-lyrics"
+        parts.queryItems = [URLQueryItem(name:"title",value:item.title),URLQueryItem(name:"artist",value:item.artist),URLQueryItem(name:"hint",value:"1")]
+        guard let path = parts.string, let data = try? await API.call(path), let json = try? JSONSerialization.jsonObject(with:data) as? [String:Any],
+              let lrc = json["lrc"] as? String, let model = BrewFiles.lyricModel(lrc), let raw = try? JSONSerialization.data(withJSONObject:model),
+              let parsed = try? JSONDecoder().decode(Lyrics.self,from:raw).model, parsed.synced == true, !parsed.lines.isEmpty,
+              owner == account, let i = saved.items.firstIndex(where:{ $0.id == id }), !saved.items[i].lyrics,
+              (try? raw.write(to:MyMusic.lyricsFile(id),options:.atomic)) != nil else { return false }
+        saved.items[i].lyrics = true; saved.items[i].lyricsSent = false; saved.dirty.insert(saved.items[i].fp)
+        NotificationCenter.default.post(name:Notification.Name("BrewLyricsImported"),object:id)
+        store(); soon()
+        return true
     }
     private func discardCover(_ key:String) {
         guard key.hasPrefix("l_phone_"), !saved.items.contains(where:{ $0.cover == key }) else { return }

@@ -112,6 +112,7 @@ struct Shelf: View {
             .fullScreenCover(isPresented: $expanded, onDismiss: { p.showLyrics = false }) {
                 NowPlaying().environmentObject(p)
             }
+            .sheet(isPresented: $p.checkup) { CheckupSheet().environmentObject(p) } // (1.0.1)
             .sheet(isPresented: $news) { WhatsNew().environmentObject(p) }
             .onChange(of: p.friendsOpen) { if p.friendsOpen { p.friendsOpen = false; detail = nil; tab = .friends } } // (build 34) "Friends" anywhere goes to the tab
             .sheet(isPresented: $p.sessionOpen) { SessionSheet().environmentObject(p) }
@@ -209,7 +210,7 @@ struct Shelf: View {
         // From the player: tap the title for the album, the artist for the artist page.
         if key.hasPrefix("card:") {
             let id = String(key.dropFirst(5))
-            if let card = p.catalog.albums.first(where:{ $0.id == id }) ?? p.catalog.artists.first(where:{ $0.id == id }) {
+            if let card = p.catalog.albums.first(where:{ $0.id == id }) ?? p.catalog.artists.first(where:{ $0.id == id }) ?? playlists.first(where:{ $0.id == id }) {
                 expanded = false
                 if let now = detail, now.id != card.id { trail.append(now) }
                 detail = card
@@ -354,9 +355,10 @@ struct Shelf: View {
         if p.songs.isEmpty && p.own {
             MyMusicPanel(big: true)
         } else if p.songs.isEmpty {
-            ContentUnavailableView("Nothing brewing yet", systemImage: "music.note")
+            BearEmpty(title:"Nothing brewing yet",text:"Add songs in Brew on the web or your computer, then pull down here.")
         } else {
             quickGrid
+            if !p.autoMixes.isEmpty { autoShelf(p.autoMixes) }
             // (build 34) Friends has its own tab now
             historyShelf(recent)
             Rediscover()
@@ -365,6 +367,9 @@ struct Shelf: View {
         }
     }
 
+    private func autoShelf(_ cards:[CollectionCard]) -> some View {
+        VStack(spacing:0) { SectionTitle(title:String(localized:"Made for you")); CardShelf(cards:cards,detail:$detail) }
+    }
     private var quickGrid: some View {
         let columns = [GridItem(.flexible(), spacing: 8), GridItem(.flexible())]
         return LazyVGrid(columns: columns, spacing: 8) {

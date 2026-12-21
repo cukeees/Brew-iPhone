@@ -1,5 +1,6 @@
 import SwiftUI
 import SafariServices
+import CoreSpotlight
 
 @main
 struct BrewApp: App {
@@ -8,7 +9,7 @@ struct BrewApp: App {
     @AppStorage(BrewLook.appliedKey) private var look = BrewLook.current.rawValue
     var body: some Scene {
         WindowGroup {
-            Root().id(look).environmentObject(player).preferredColorScheme(.dark)
+            Root().id(look).environmentObject(player).preferredColorScheme(BrewLook.current.light ? .light : .dark)
                 .tint(.rose).font(.brew(15)).foregroundStyle(Color.cream)
         }
     }
@@ -106,7 +107,22 @@ struct Root: View {
             await p.refresh()
             checking = false
         }
+        // (1.0.1) a song, album or playlist tapped in the iPhone's search
+        .onContinueUserActivity(CSSearchableItemActionType) { activity in
+            guard let id = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String else { return }
+            p.route = id.hasPrefix("song:") ? "play:" + id.dropFirst(5) : id
+        }
         .onOpenURL { url in
+            // (1.0.1) "Open in Brew" from Files, Mail, Safari or a chat
+            if url.isFileURL {
+                Task {
+                    for _ in 0..<60 where !p.signedIn { try? await Task.sleep(for:.milliseconds(250)) }
+                    guard p.signedIn else { p.message = String(localized:"Sign in first, then open the file again."); return }
+                    guard p.own else { p.message = String(localized:"Add songs to this library in Brew on your computer."); return }
+                    SongLinks.shared.files([url],player:p)
+                }
+                return
+            }
             guard url.scheme == "cukeesbrew", let route = url.host else { return }
             // From the Recently played widget: cukeesbrew://play/<song id>
             if route == "play", url.pathComponents.count > 1 {

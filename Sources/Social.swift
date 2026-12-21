@@ -39,7 +39,6 @@ import Foundation
         }
         if let heard { lastHeard = heard }
         let account = !p.visitor && !p.sample && !p.own   // own files aren't on cukees.com: no server now-playing/Last.fm by id
-        if account && p.owner { lastfm(p,t,heard:heard) }
         if account { reportNow(p,t) }
         DiscordLink.shared.show(p.visitor ? nil : p)
     }
@@ -63,33 +62,5 @@ import Foundation
         // what comes next, for handoff to the PC (sent with each new song; cukees.com keeps it for that song)
         if newSong { body["q"] = Array(p.queue.dropFirst(max(0,p.index)).prefix(100).map(\.id)) }
         Task { _ = try? await API.call("/api/now",body) }
-    }
-
-    // ---- Last.fm ----
-    private func lastfm(_ p:Player,_ t:Song,heard:Double?) {
-        if p.playing && !nowPlayingSent {
-            nowPlayingSent = true
-            Task { _ = try? await API.call("/api/lastfm/np",["id":t.id]) }
-        }
-        guard let heard, !scrobbled, p.duration > 0 else { return }
-        if p.duration < 30 { scrobbled = true; return }          // Last.fm ignores songs under 30 seconds
-        guard heard >= min(240,p.duration / 2) else { return }
-        scrobbled = true
-        var saved = UserDefaults.standard.array(forKey:queueKey) as? [[String:Any]] ?? []
-        saved.append(["id":t.id,"ts":Int(started)])
-        UserDefaults.standard.set(Array(saved.suffix(500)),forKey:queueKey)
-        Task { await flushScrobbles(owner:true) }
-    }
-    func flushScrobbles(owner:Bool) async {
-        guard owner, !sending else { return }
-        sending = true
-        defer { sending = false }
-        while let saved = UserDefaults.standard.array(forKey:queueKey) as? [[String:Any]], !saved.isEmpty {
-            let batch = Array(saved.prefix(50))
-            guard (try? await API.call("/api/lastfm/scrobble",["list":batch])) != nil else { return }   // offline: try later
-            var rest = UserDefaults.standard.array(forKey:queueKey) as? [[String:Any]] ?? []
-            rest.removeFirst(min(batch.count,rest.count))
-            UserDefaults.standard.set(rest,forKey:queueKey)
-        }
     }
 }

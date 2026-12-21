@@ -73,7 +73,7 @@ struct BrewSeek:View {
                 let width = max(1,g.size.width)
                 let x = width*percent
                 ZStack(alignment:.leading) {
-                    Capsule().fill(.white.opacity(0.23)).frame(height:held ? 8 : 4)
+                    Capsule().fill(Color.veil.opacity(0.23)).frame(height:held ? 8 : 4)
                     Capsule().fill(held ? Color.rose : Color.cream).frame(width:max(held ? 8 : 4,x),height:held ? 8 : 4)
                     Circle().fill(Color.cream).frame(width:12,height:12).scaleEffect(held ? 1.6 : 1)
                         .shadow(color:.black.opacity(held ? 0.3 : 0),radius:4).offset(x:x-6)
@@ -102,7 +102,7 @@ struct BrewSeek:View {
                     })
             }.frame(height:44).disabled(p.duration <= 0)
             HStack { Text(stamp(Double(percent)*total)); Spacer(); Text("-" + stamp(max(0,p.duration - Double(percent)*total))) }
-                .font(.brew(12)).monospacedDigit().foregroundStyle(.white.opacity(0.76)).padding(.top,-10)
+                .font(.brew(12)).monospacedDigit().foregroundStyle(Color.veil.opacity(0.76)).padding(.top,-10)
         }.accessibilityElement(children:.ignore).accessibilityLabel("Playback position")
         .accessibilityValue(stamp(progress.time)+" of "+stamp(p.duration))
         .accessibilityAdjustableAction { direction in

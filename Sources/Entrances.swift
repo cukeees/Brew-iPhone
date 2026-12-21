@@ -135,6 +135,8 @@ struct BrewExtras:View {
             Text("Look").font(.brew(20,"ExtraBold"))
             VStack(alignment:.leading,spacing:10) {
                 LookPicker()
+                Text("App icon").font(.brew(15,"Bold")).padding(.top,6)
+                IconPicker()
                 Text("Colours for the whole app and what falls behind it. Same looks as Brew on your computer. Your pick is used when you close Settings.").font(.brew(13)).foregroundStyle(Color.latte)
             }.padding().background(Color.mocha,in:RoundedRectangle(cornerRadius:16))
             Text("Lock Screen").font(.brew(20,"ExtraBold"))

@@ -16,12 +16,17 @@ extension Color {
     static var faded:Color { Color(brew:BrewLook.current.palette.faded) }
     static var latte:Color { Color(brew:BrewLook.current.palette.latte) }
     static var mocha:Color { Color(brew:BrewLook.current.palette.mocha) }
+    /// (1.0.1) thin layers over the background: white on dark looks, dark on the light one
+    static var veil:Color { BrewLook.current.light ? Color(brew:0x3a2418) : .white }
     static var ink:Color { Color(brew:BrewLook.current.palette.ink) }
 }
 
 // (6.3, 6.7) Looks: other colours and other things falling instead of cookies. Same eight as desktop Brew and cukees.com.
 enum BrewLook:String,CaseIterable,Identifiable {
-    case brew,midnight,matcha,ocean,mono,honey,sunset,arcade
+    case brew,midnight,matcha,ocean,mono,honey,sunset,arcade,milk
+    /// (1.0.1) the first look with a light background
+    var light:Bool { self == .milk }
+    static let icons:[BrewLook] = [.brew,.midnight,.matcha,.ocean,.mono,.honey,.sunset,.arcade]
     var id:String { rawValue }
     static let key = "brewLook"            // what the picker shows (chosen)
     static let appliedKey = "brewLookApplied" // what every screen is drawn in: changes when Settings closes, so open sheets stay open (6.4)
@@ -68,6 +73,7 @@ enum BrewLook:String,CaseIterable,Identifiable {
         case .mono: return Palette(roast:0x0b0b0b,rose:0xf2f2f2,pale:0xffffff,cream:0xf4f4f4,faded:0x8c8c8c,latte:0xc4c4c4,mocha:0x202020,ink:0x111111,glow:0x3a3a3a,bit:0xbdbdbd)
         case .honey: return Palette(roast:0x140d05,rose:0xffc23d,pale:0xffd97a,cream:0xfff6e2,faded:0xa89270,latte:0xe3cfa6,mocha:0x2e200e,ink:0x2b1a02,glow:0x7a5214,bit:0xff9fc6)
         case .sunset: return Palette(roast:0x160a16,rose:0xff9d5c,pale:0xffc09a,cream:0xfff0e8,faded:0xa88a98,latte:0xe6c3c6,mocha:0x321737,ink:0x2e0f05,glow:0x7a3550,bit:0xc79bff)
+        case .milk: return Palette(roast:0xfbf4ea,rose:0xc2336f,pale:0xa82a5e,cream:0x2f1d15,faded:0x86705f,latte:0x6a5445,mocha:0xf0e2d2,ink:0xfff7ef,glow:0xffd9e6,bit:0xc89a6c)
         case .arcade: return Palette(roast:0x08061a,rose:0x3df0ff,pale:0x9ef8ff,cream:0xecfcff,faded:0x7c8ab3,latte:0xb3c9e8,mocha:0x1a163f,ink:0x021c22,glow:0x2c2a7a,bit:0xff4fd8)
         }
     }
@@ -81,13 +87,14 @@ enum BrewLook:String,CaseIterable,Identifiable {
         case .mono: return "Rain & records"
         case .honey: return "Bees & honey"
         case .sunset: return "Planes & clouds"
+        case .milk: return "Light · milk & cookies"
         case .arcade: return "Pixel hearts & coins"
         }
     }
     /// What falls instead of cookies: shapes drawn like the web version (FallShape). Brew itself draws its cookies.
     var falling:[FallShape] {
         switch self {
-        case .brew: return []
+        case .brew,.milk: return []
         case .midnight: return [.moon,.star,.sparkle]
         case .matcha: return [.leaf,.blossom,.leaf]
         case .ocean: return [.fish,.shell,.starfish]
@@ -99,7 +106,7 @@ enum BrewLook:String,CaseIterable,Identifiable {
     }
     var fallColors:[Color] {
         switch self {
-        case .brew: return [.latte]
+        case .brew,.milk: return [.latte]
         case .midnight: return [Color(brew:0xf6e7b4),Color(brew:0xffd88a),Color(brew:0xc9d3ff)]
         case .matcha: return [Color(brew:0x86c25e),Color(brew:0xf7f3e6),Color(brew:0x5f9e40)]
         case .ocean: return [Color(brew:0xff9f87),Color(brew:0xc8f4f2),Color(brew:0xffb36b)]
@@ -174,12 +181,7 @@ struct Cover: View {
                 LinearGradient(colors:[.rose,.mocha],startPoint:.topLeading,endPoint:.bottomTrailing)
                 GeometryReader { g in Glyph("heartFill",g.size.width*0.4).foregroundStyle(.white).frame(maxWidth:.infinity,maxHeight:.infinity) }
             } else if let song {
-                AsyncImage(url:Cover.url(song,large:large),transaction:Transaction(animation:.easeOut(duration:0.16))) { phase in
-                    if let image = phase.image { image.resizable().scaledToFill() }
-                    else {
-                        CoverFallback(song:song)
-                    }
-                }
+                CoverPicture(url:Cover.url(song,large:large),edge:large ? 1000 : 400) { CoverFallback(song:song) }
             } else { Glyph("music").foregroundStyle(Color.faded) }
         }.clipShape(RoundedRectangle(cornerRadius:radius))
     }
@@ -294,6 +296,8 @@ struct SongMenu: View {
                     }
                 }
             }
+            if song.hasLyrics == true { Button("Share lyrics as a picture",systemImage:"quote.bubble") { p.lyricCard = song } }
+            if MyMusic.isLocal(song.id) { Button("Edit song",systemImage:"pencil") { p.editing = song } }
             Button("Play next", systemImage:"text.insert") { p.playNext(song) }
             Button("Add to queue",systemImage:"text.append") { p.append(song); p.note("Added to queue") }
             // (build 32) playlists on the iPhone
@@ -611,7 +615,7 @@ struct ProgressLine: View {
     let duration:Double
     var body: some View {
         GeometryReader { g in
-            Capsule().fill(.white.opacity(0.15)).overlay(alignment:.leading) {
+            Capsule().fill(Color.veil.opacity(0.15)).overlay(alignment:.leading) {
                 Capsule().fill(Color.cream).frame(width:g.size.width * min(1,progress.time/max(1,duration)))
             }
         }.frame(height:2)

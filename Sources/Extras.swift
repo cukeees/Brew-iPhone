@@ -126,11 +126,11 @@ struct VinylCover:View {
                 let w = min(g.size.width,g.size.height)
                 ZStack {
                     Circle().fill(RadialGradient(colors:[Color(brew:0x241915),Color(brew:0x0b0706)],center:.center,startRadius:1,endRadius:w/2))
-                    ForEach(0..<16,id:\.self) { i in
+                    ForEach(0..<8,id:\.self) { i in
                         Circle().stroke(Color.white.opacity(i % 3 == 0 ? 0.07 : 0.035),lineWidth:0.8)
-                            .frame(width:w*(0.44+CGFloat(i)*0.034),height:w*(0.44+CGFloat(i)*0.034))
+                            .frame(width:w*(0.76+CGFloat(i)*0.031),height:w*(0.76+CGFloat(i)*0.031))
                     }
-                    Cover(song:song,large:true,radius:w).frame(width:w*0.38,height:w*0.38)
+                    Cover(song:song,large:true,radius:w).frame(width:w*0.72,height:w*0.72)
                         .overlay(Circle().stroke(Color.rose.opacity(0.4),lineWidth:2))
                     Circle().fill(Color(brew:0x0b0706)).frame(width:w*0.035,height:w*0.035)
                 }
