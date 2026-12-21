@@ -145,7 +145,6 @@ struct MyMusicPanel:View {
     @State private var picking = false
     @State private var photo:PhotosPickerItem?
     @ObservedObject private var links = SongLinks.shared
-    @State private var confirm = false
     var body:some View {
         VStack(alignment:.leading,spacing:14) {
             if big {
@@ -208,10 +207,9 @@ struct MyMusicPanel:View {
                 Text("Your files stay on your devices. The one exception is a listening session you host: the songs you play are copied to the people in it and deleted when it ends. Likes, plays, playlists and lyric files sync with your account, so the same song on your PC and here shares them. To have a song on both, add the file on both.")
                     .font(.brew(13)).foregroundStyle(Color.latte)
                 if !big && mine.count > 0 {
-                    Button("Remove all music from this iPhone",role:.destructive) { confirm = true }
-                        .confirmationDialog("Remove all \(mine.count) songs from Brew on this iPhone?",isPresented:$confirm,titleVisibility:.visible) {
-                            Button("Remove all",role:.destructive) { mine.removeAll(); p.applyOwn() }
-                        } message: { Text("Only Brew's copies are removed. Your originals in the Files app stay where they are, and your likes and playlists stay in your account.") }
+                    Button("Remove all music from this iPhone",role:.destructive) {
+                        p.ask = Ask(title:"Remove all \(mine.count) songs from Brew on this iPhone?",text:"Only Brew's copies are removed. Your originals in the Files app stay where they are, and your likes and playlists stay in your account.",button:"Remove all") { [p] in MyMusic.shared.removeAll(); p.applyOwn() }
+                    }
                 }
             }.padding().background(Color.mocha,in:RoundedRectangle(cornerRadius:16))
         }

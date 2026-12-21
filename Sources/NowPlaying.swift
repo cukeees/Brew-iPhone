@@ -92,6 +92,7 @@ struct NowPlaying: View {
                 }
             }
             .animation(reduce || pull > 0 ? nil : .snappy(duration:0.24),value:pull)
+            .askHost()
             .alert("Brew",isPresented:Binding(get:{ p.message != nil },set:{ if !$0 { p.message = nil } })) {
                 Button("OK") { p.message = nil }
             } message: { Text(p.message ?? "") }

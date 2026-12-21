@@ -269,7 +269,6 @@ struct SongMenu: View {
     @State private var showVideos = false
     @State private var chosenMovie:PhotosPickerItem?
     @State private var movieTarget:(String,Int)?
-    @State private var removing = false
     @State private var newList = false
     var body: some View {
         Menu {
@@ -308,7 +307,9 @@ struct SongMenu: View {
                 }
             }
             if MyMusic.isLocal(song.id) {
-                Button("Remove from Brew",systemImage:"trash",role:.destructive) { removing = true }
+                Button("Remove from Brew",systemImage:"trash",role:.destructive) {
+                    p.ask = Ask(title:"Remove \u{201C}\(song.title)\u{201D} from Brew?",text:"Only Brew's copy on this iPhone goes. The original file in the Files app stays.",button:"Remove") { [p] in p.removeOwn([song.id]) }
+                }
             } else if song.shared == true {
                 Button("From a shared library",systemImage:"circle") { p.note("This song is from a library that is shared with you. It streams, and it stays as it is.") }
             } else if !p.guest && Downloads.shared.has(song.id) {
@@ -339,9 +340,6 @@ struct SongMenu: View {
             }
         }
         .sheet(isPresented:$newList) { NewPlaylistSheet(including:[song.id]).environmentObject(p) }
-        .confirmationDialog("Remove \u{201C}\(song.title)\u{201D} from Brew?",isPresented:$removing,titleVisibility:.visible) {
-            Button("Remove",role:.destructive) { p.removeOwn([song.id]) }
-        } message: { Text("Only Brew's copy on this iPhone goes. The original file in the Files app stays.") }
     }
 }
 

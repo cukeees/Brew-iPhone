@@ -205,20 +205,26 @@ enum LiveTap {
         var converter:AVAudioConverter?
         var inFormat:AVAudioFormat?
         var out:AVAudioPCMBuffer?
+        let shaper = SoundShaper()   // (1.0.1) equalizer and Even volume
         init(_ item:ObjectIdentifier) { self.item = item }
     }
 
     /// Adds the tap to a song if it has none yet. Safe to call more than once; the sound itself is unchanged.
-    static func attach(_ item:AVPlayerItem) {
+    static func attach(_ item:AVPlayerItem,song:String? = nil) {
         if item.audioMix != nil { return }
         Task {
             guard let track = try? await item.asset.loadTracks(withMediaType:.audio).first else { return }
-            await MainActor.run { install(item,track) }
+            await MainActor.run { install(item,track,song) }
         }
     }
-    @MainActor private static func install(_ item:AVPlayerItem,_ track:AVAssetTrack) {
+    @MainActor private static func install(_ item:AVPlayerItem,_ track:AVAssetTrack,_ song:String?) {
         if item.audioMix != nil { return }
         let box = Box(ObjectIdentifier(item))
+        // (1.0.1) Even volume: only for files on this iPhone; the level arrives a moment later and is faded in
+        if let song, let url = (item.asset as? AVURLAsset)?.url, url.isFileURL {
+            let shaper = box.shaper
+            Task.detached(priority:.utility) { if let db = await Loudness.shared.gain(song,url) { shaper.setGain(db:db) } }
+        }
         var callbacks = MTAudioProcessingTapCallbacks(
             version:kMTAudioProcessingTapCallbacksVersion_0,
             clientInfo:UnsafeMutableRawPointer(Unmanaged.passRetained(box).toOpaque()),
@@ -229,6 +235,7 @@ enum LiveTap {
                 var asbd = format.pointee
                 guard let inF = AVAudioFormat(streamDescription:&asbd),
                       let outF = AVAudioFormat(commonFormat:.pcmFormatInt16,sampleRate:BrewAudioDevice.rate,channels:2,interleaved:true) else { return }
+                box.shaper.prepare(rate:asbd.mFormatFlags & kAudioFormatFlagIsFloat != 0 && asbd.mBitsPerChannel == 32 ? asbd.mSampleRate : 0)
                 box.inFormat = inF
                 box.converter = AVAudioConverter(from:inF,to:outF)
                 let cap = AVAudioFrameCount(Double(max(4096,Int(maxFrames))) * BrewAudioDevice.rate / max(8000,inF.sampleRate)) + 512
@@ -242,6 +249,8 @@ enum LiveTap {
                 // the song's own sound passes on unchanged; a copy goes to the friends when this song is the one playing
                 guard MTAudioProcessingTapGetSourceAudio(tap,frames,bufferList,flagsOut,nil,framesOut) == noErr else { return }
                 let box = Unmanaged<Box>.fromOpaque(MTAudioProcessingTapGetStorage(tap)).takeUnretainedValue()
+                // (1.0.1) your own equalizer comes last, after the friends' copy was taken
+                defer { box.shaper.run(UnsafeMutableAudioBufferListPointer(bufferList),frames:Int(framesOut.pointee)) }
                 let stream = BrewAudioDevice.shared.outgoing
                 let epoch = stream.generation
                 guard LiveTap.sends(box.item), let conv = box.converter, let inF = box.inFormat, let out = box.out,

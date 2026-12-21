@@ -9,7 +9,6 @@ struct Shelf: View {
     @ObservedObject private var pics = PhonePictures.shared // (build 32)
     @ObservedObject private var together = Together.shared // (build 33) the session bar
     @State private var renaming:Mix?
-    @State private var deleting:Mix?
     @State private var reordering:ReorderJob?
     @SceneStorage("brewTab") private var tab = BrewTab.home // (6.4) kept when a new look redraws the app
     @State private var category = "Playlists"
@@ -108,6 +107,7 @@ struct Shelf: View {
 
     private var presentedShelf: some View {
         animatedShelf
+            .askHost(active: !expanded) // (1.0.1) every "Are you sure?"
             .modifier(SongLinkPresenter())
             .fullScreenCover(isPresented: $expanded, onDismiss: { p.showLyrics = false }) {
                 NowPlaying().environmentObject(p)
@@ -490,7 +490,9 @@ struct Shelf: View {
                                         }
                                     }
                                 }
-                                Button("Delete playlist",systemImage:"trash",role:.destructive) { deleting = mix }
+                                Button("Delete playlist",systemImage:"trash",role:.destructive) {
+                                    p.ask = Ask(title:"Delete \u{201C}\(mix.name)\u{201D}?",text:"The songs stay in your library.",button:"Delete playlist") { [p] in detail = nil; Task { await p.deletePlaylist(mix.id) } }
+                                }
                             } label: { Glyph("more").frame(width:44,height:44).contentShape(Rectangle()) }.accessibilityLabel("More for this playlist")
                         }
                         // (build 48) an album of your own files: put its songs in your order
@@ -535,9 +537,6 @@ struct Shelf: View {
         }
         .sheet(item:$renaming) { m in RenamePlaylistSheet(id:m.id,name:m.name).environmentObject(p) }
         .sheet(item:$reordering) { job in ReorderSheet(job:job) }
-        .confirmationDialog("Delete \u{201C}\(deleting?.name ?? "")\u{201D}?",isPresented:Binding(get:{ deleting != nil },set:{ if !$0 { deleting = nil } }),titleVisibility:.visible) {
-            Button("Delete playlist",role:.destructive) { if let m = deleting { detail = nil; Task { await p.deletePlaylist(m.id) } } }
-        } message: { Text("The songs stay in your library.") }
     }
     var upload:some View {
         VStack(spacing:16) {

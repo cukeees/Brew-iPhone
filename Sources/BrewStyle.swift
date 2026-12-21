@@ -133,7 +133,6 @@ struct ListeningSettings:View {
     @AppStorage("artBackdrop") private var backdrop = true
     @AppStorage("brewGroupVersions") private var versions = true
     @AppStorage("brewVinyl") private var vinyl = false
-    @State private var confirm = false
     var body:some View {
         VStack(alignment:.leading,spacing:16) {
             HStack(spacing:14) {
@@ -150,16 +149,17 @@ struct ListeningSettings:View {
                 }.accessibilityLabel("Refresh library").disabled(p.busy)
             }
             // (6.6) Sign out where you can see it, right under your name
-            Button { confirm = true } label: {
+            Button {
+                let guest = p.visitor
+                p.ask = Ask(title:guest ? "Leave the samples?" : "Sign out of Brew?",
+                            text:guest ? nil : "Your music stays on this iPhone. Likes, playlists and lyrics are kept in your account.",
+                            button:guest ? "Leave" : "Sign out") { [p] in Task { await p.logout() } }
+            } label: {
                 Label(p.visitor ? "Leave the samples" : "Sign out",systemImage:"rectangle.portrait.and.arrow.right")
                     .font(.brew(15,"ExtraBold")).frame(maxWidth:.infinity).padding(.vertical,11)
                     .overlay(Capsule().stroke(Color.rose.opacity(0.55),lineWidth:1.5))
             }.foregroundStyle(Color.rose)
-            // (build 44) the question hangs on the button itself. It used to hang on an invisible line at the very bottom
-            // of this lazy list, which doesn't exist until you scroll there: the button did nothing.
-            .confirmationDialog(p.visitor ? "Leave the samples?" : "Sign out of Brew?",isPresented:$confirm,titleVisibility:.visible) {
-                Button(p.visitor ? "Leave" : "Sign out",role:.destructive) { Task { await p.logout() } }
-            }
+            // (1.0.1) the question is shown by the top of the app, never from inside this lazy list (see Ask.swift)
             Text("Appearance").font(.brew(20,"ExtraBold"))
             VStack(spacing:14) {
                 Toggle("Pink and latte titles",isOn:$sprinkles)
@@ -169,6 +169,8 @@ struct ListeningSettings:View {
                 Text("Songs that only differ by (…) or […] in the title, like (v1) or [Sessions], show as one song. Tap \u{201C}versions\u{201D} to see them all.").font(.brew(13)).foregroundStyle(Color.latte)
                 if let song = p.current ?? p.songs.first { Divider(); TrackLabel(song:song) }
             }.padding().background(Color.mocha,in:RoundedRectangle(cornerRadius:16))
+            Text("Sound").font(.brew(20,"ExtraBold"))
+            SoundSettings()
             Text("Lyrics").font(.brew(20,"ExtraBold"))
             VStack(alignment:.leading,spacing:14) {
                 Picker("Size",selection:$size) {

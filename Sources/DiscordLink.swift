@@ -161,8 +161,8 @@ enum BrewKeychain {
 }
 
 struct DiscordSettings:View {
+    @EnvironmentObject private var p:Player
     @ObservedObject private var d = DiscordLink.shared
-    @State private var confirm = false
     var body:some View {
         Text("Discord").font(.brew(20,"ExtraBold"))
         VStack(alignment:.leading,spacing:14) {
@@ -186,10 +186,7 @@ struct DiscordSettings:View {
                 Toggle("\u{201C}Listen along\u{201D} button",isOn:$d.showButton).disabled(!d.enabled)
                 Text("Pausing clears your status. Songs marked \u{201C}Hide cover on Discord\u{201D} on your PC never show their cover. The button opens the bear's room on cukees.com. Discord hides your own button from you, but your friends see it.")
                     .font(.brew(13)).foregroundStyle(Color.latte)
-                Button("Disconnect Discord") { confirm = true }.foregroundStyle(Color.latte)
-                    .confirmationDialog("Disconnect Discord?",isPresented:$confirm,titleVisibility:.visible) {
-                        Button("Disconnect",role:.destructive) { d.disconnect() }
-                    }
+                Button("Disconnect Discord") { p.ask = Ask(title:"Disconnect Discord?",button:"Disconnect") { DiscordLink.shared.disconnect() } }.foregroundStyle(Color.latte)
             }
         }.padding().frame(maxWidth:.infinity,alignment:.leading).background(Color.mocha,in:RoundedRectangle(cornerRadius:16))
     }

@@ -9,7 +9,6 @@ struct CloudPanel:View {
     @ObservedObject private var mine = MyMusic.shared
     @ObservedObject private var dl = Downloads.shared
     @AppStorage("brewWifiOnly") private var wifiOnly = false
-    @State private var confirm = false
     private func size(_ n:Int64) -> String { ByteCountFormatter.string(fromByteCount:n,countStyle:.file) }
     var body:some View {
         let room = mine.room
@@ -55,10 +54,9 @@ struct CloudPanel:View {
                         }.disabled(!dl.active && here.count == songs.count)
                         Toggle("Download on Wi-Fi only",isOn:$wifiOnly)
                         if !here.isEmpty {
-                            Button("Remove downloads from this iPhone",role:.destructive) { confirm = true }
-                                .confirmationDialog("Remove \(here.count) downloaded \(here.count == 1 ? "song" : "songs")?",isPresented:$confirm,titleVisibility:.visible) {
-                                    Button("Remove downloads",role:.destructive) { dl.removeCloud() }
-                                } message: { Text("They stay in your cloud and keep streaming.") }
+                            Button("Remove downloads from this iPhone",role:.destructive) {
+                                p.ask = Ask(title:"Remove \(here.count) downloaded songs?",text:"They stay in your cloud and keep streaming.",button:"Remove downloads") { Downloads.shared.removeCloud() }
+                            }
                         }
                     }
                     Text("Cloud songs stream without taking space here. Tap ⬇︎ on an album or playlist, or Download in a song's ⋯ menu, to play them with no internet. To add songs to your cloud, use Brew on your computer.")

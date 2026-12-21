@@ -186,16 +186,16 @@ import SwiftUI
 
 // The round download button on album, playlist and artist pages.
 struct DownloadButton:View {
+    @EnvironmentObject private var p:Player
     let tracks:[Song]
     @ObservedObject private var dl = Downloads.shared
-    @State private var confirm = false
     var body:some View {
         let tracks = self.tracks.filter { !BrewFiles.isLocal($0.id) && $0.shared != true }   // (6.9) a mixed album: only its cloud songs download
         let saved = tracks.filter { dl.has($0.id) }.count
         let busy = tracks.contains { dl.busy($0.id) }
         let all = !tracks.isEmpty && saved == tracks.count
         if !tracks.isEmpty { Button {
-            if all { confirm = true }
+            if all { p.ask = Ask(title:"Remove these downloads from your iPhone?",button:"Remove downloads") { [tracks] in Downloads.shared.remove(tracks) } }
             else if busy { dl.cancelAll() }
             else { dl.download(tracks); Haptics.tap() }
         } label: {
@@ -213,10 +213,7 @@ struct DownloadButton:View {
             }.frame(width:28,height:28).frame(width:44,height:44).contentShape(Rectangle())
             .animation(.snappy(duration:0.25),value:saved)
         }
-        .accessibilityLabel(all ? "Remove downloads" : busy ? "Stop downloading" : "Download")
-        .confirmationDialog("Remove these downloads from your iPhone?",isPresented:$confirm,titleVisibility:.visible) {
-            Button("Remove downloads",role:.destructive) { dl.remove(tracks) }
-        } }
+        .accessibilityLabel(all ? "Remove downloads" : busy ? "Stop downloading" : "Download") }
     }
 }
 
@@ -241,7 +238,6 @@ struct DownloadSettings:View {
     @EnvironmentObject private var p:Player
     @ObservedObject private var dl = Downloads.shared
     @AppStorage("brewWifiOnly") private var wifiOnly = false
-    @State private var confirm = false
     var body:some View {
         VStack(alignment:.leading,spacing:14) {
             Text("Downloads").font(.brew(20,"ExtraBold"))
@@ -259,10 +255,7 @@ struct DownloadSettings:View {
                     dl.download(p.songs.filter { p.likes.contains($0.id) })
                 } label: { Label(p.own ? "Download liked cloud songs" : "Download all liked songs",systemImage:"heart.circle") }
                 if dl.count > 0 {
-                    Button("Remove all downloads",role:.destructive) { confirm = true }
-                        .confirmationDialog("Remove all \(dl.count) downloaded songs?",isPresented:$confirm,titleVisibility:.visible) {
-                            Button("Remove all",role:.destructive) { dl.removeAll() }
-                        }
+                    Button("Remove all downloads",role:.destructive) { p.ask = Ask(title:"Remove all \(dl.count) downloaded songs?",button:"Remove all") { Downloads.shared.removeAll() } }
                 }
                 Text("Downloaded songs play with no internet, with their lyrics and cover. Find them in Library → Downloads, or tap ⬇︎ on any album or playlist.").font(.brew(13)).foregroundStyle(Color.latte)
             }.padding().background(Color.mocha,in:RoundedRectangle(cornerRadius:16))
