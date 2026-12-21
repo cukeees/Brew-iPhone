@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b2129"/><stop offset="0.55" stop-color="#24150f"/><stop offset="1" stop-color="#140c09"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="58%" r="45%">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.10"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fur" cx="42%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#c08a66"/><stop offset="0.6" stop-color="#9a6646"/><stop offset="1" stop-color="#744832"/>
+    </radialGradient>
+    <radialGradient id="ear" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#b37b58"/><stop offset="1" stop-color="#7a4c35"/>
+    </radialGradient>
+    <radialGradient id="muzzle" cx="50%" cy="35%" r="65%">
+      <stop offset="0" stop-color="#f8e3cb"/><stop offset="1" stop-color="#e9c9a6"/>
+    </radialGradient>
+    <linearGradient id="phone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#43302a"/><stop offset="1" stop-color="#1c120e"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb8d6"/><stop offset="1" stop-color="#ff7fb5"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dy="18"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <!-- sparkles -->
+  <g fill="#fff" opacity="0.35">
+    <path d="M176 196l10 26 26 10-26 10-10 26-10-26-26-10 26-10z"/>
+    <path d="M858 150l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/>
+    <circle cx="890" cy="300" r="9"/><circle cx="130" cy="420" r="8"/><circle cx="150" cy="840" r="11"/>
+  </g>
+  <g filter="url(#soft)">
+    <!-- ears -->
+    <circle cx="298" cy="292" r="118" fill="url(#ear)"/><circle cx="726" cy="292" r="118" fill="url(#ear)"/>
+    <circle cx="298" cy="296" r="64" fill="#ffc2dc"/><circle cx="726" cy="296" r="64" fill="#ffc2dc"/>
+    <!-- head -->
+    <ellipse cx="512" cy="566" rx="338" ry="318" fill="url(#fur)"/>
+    <!-- headphone band -->
+    <path d="M186 560C186 236 838 236 838 560" fill="none" stroke="url(#phone)" stroke-width="56" stroke-linecap="round"/>
+    <path d="M232 430C300 300 724 300 792 430" fill="none" stroke="#fff" stroke-opacity="0.16" stroke-width="12" stroke-linecap="round"/>
+    <!-- ear cups -->
+    <rect x="112" y="462" width="138" height="232" rx="66" fill="url(#phone)"/>
+    <rect x="774" y="462" width="138" height="232" rx="66" fill="url(#phone)"/>
+    <rect x="146" y="498" width="54" height="160" rx="27" fill="url(#cup)"/>
+    <rect x="824" y="498" width="54" height="160" rx="27" fill="url(#cup)"/>
+    <rect x="132" y="486" width="18" height="70" rx="9" fill="#fff" opacity="0.18"/>
+    <rect x="794" y="486" width="18" height="70" rx="9" fill="#fff" opacity="0.18"/>
+    <!-- muzzle -->
+    <ellipse cx="512" cy="684" rx="156" ry="116" fill="url(#muzzle)"/>
+    <ellipse cx="512" cy="630" rx="56" ry="39" fill="#2a1712"/>
+    <ellipse cx="496" cy="618" rx="18" ry="10" fill="#fff" opacity="0.35"/>
+    <path d="M512 668v26" stroke="#2a1712" stroke-width="16" stroke-linecap="round"/>
+    <path d="M458 708q54 46 108 0" fill="none" stroke="#2a1712" stroke-width="18" stroke-linecap="round"/>
+    <!-- happy closed eyes -->
+    <path d="M366 530q40-42 80 0" fill="none" stroke="#2a1712" stroke-width="24" stroke-linecap="round"/>
+    <path d="M578 530q40-42 80 0" fill="none" stroke="#2a1712" stroke-width="24" stroke-linecap="round"/>
+    <!-- blush -->
+    <ellipse cx="340" cy="636" rx="44" ry="30" fill="#ff7fb5" opacity="0.55"/>
+    <ellipse cx="684" cy="636" rx="44" ry="30" fill="#ff7fb5" opacity="0.55"/>
+  </g>
+  <!-- notes -->
+  <g fill="#ff8fc0">
+    <ellipse cx="812" cy="896" rx="40" ry="30" transform="rotate(-20 812 896)"/>
+    <rect x="840" y="764" width="16" height="134" rx="8"/>
+    <path d="M848 764c46 12 68 36 64 82-20-30-38-40-64-44z"/>
+    <ellipse cx="196" cy="166" rx="26" ry="19" transform="rotate(-20 196 166)" opacity="0"/>
+  </g>
+</svg>

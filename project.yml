@@ -1,0 +1,90 @@
+name: Brew
+# (6.9 build 27) the native WebRTC library, for live sound when listening together (binary builds of Google's WebRTC)
+packages:
+  WebRTC:
+    url: https://github.com/stasel/WebRTC.git
+    majorVersion: 157.0.0
+targets:
+  Brew:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Sources, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cukees.brew
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/BrewBridge.h
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "1.0"
+    info:
+      path: Generated/Info.plist
+      properties:
+        UIAppFonts: [BagelFatOne_400Regular.ttf, Figtree_400Regular.ttf, Figtree_500Medium.ttf, Figtree_600SemiBold.ttf, Figtree_700Bold.ttf, Figtree_800ExtraBold.ttf]
+        CFBundleURLTypes:
+          - CFBundleURLName: com.cukees.brew
+            CFBundleURLSchemes: [cukeesbrew]
+        UIBackgroundModes: [audio]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        NSLocalNetworkUsageDescription: Brew receives music from your computer over your home Wi-Fi when you choose Copy from computer. Nothing is sent to the internet.
+        # (build 31) Apple asks for these because the live-sound library (WebRTC) contains camera and microphone code.
+        # Brew uses neither: live sound sends the music that plays, never the microphone.
+        NSCameraUsageDescription: Brew doesn't use your camera. The library Brew uses for listening together can work with cameras, so Apple asks for this text, but Brew never turns the camera on.
+        NSMicrophoneUsageDescription: Brew doesn't record you. When you listen together, Brew sends the music that's playing, never your microphone.
+        ITSAppUsesNonExemptEncryption: false
+        # (build 27) the Brew server this build talks to. For a test build against staging, change it to
+        # https://your-test-server.example and change it back before a real release.
+        BrewServer: https://cukees.com
+        NSSupportsLiveActivities: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+    entitlements:
+      path: Generated/Brew.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.cukees.brew]
+    dependencies:
+      - target: BrewWidgets
+        embed: true
+      - package: WebRTC
+  BrewWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - Widgets
+      - Shared
+      - path: Sources/Design/brew-cup.png
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cukees.brew.widgets
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "1.0"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: Generated/Widgets.plist
+      properties:
+        CFBundleDisplayName: Brew
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Generated/Widgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.cukees.brew]
+schemes:
+  Brew:
+    build:
+      targets:
+        Brew: all
