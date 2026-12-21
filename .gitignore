@@ -1,0 +1,11 @@
+Brew.xcodeproj/
+Generated/
+build/
+Vendor/
+Sources/Preview.wav
+Sources/Clock.mp4
+*.p8
+*.p12
+*.mobileprovision
+.DS_Store
+discord_partner_sdk.framework.zip
