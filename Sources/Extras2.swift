@@ -79,7 +79,11 @@ final class CrashReports:NSObject,MXMetricManagerSubscriber {
     private func send(_ kind:String,_ d:MXDiagnostic,_ why:String,_ tree:MXCallStackTree) {
         let stack = String(decoding:tree.jsonRepresentation().prefix(24_000),as:UTF8.self)
         let body:[String:Any] = ["kind":kind,"app":d.applicationVersion,"build":d.metaData.applicationBuildVersion,"os":d.metaData.osVersion,"device":d.metaData.deviceType,"why":String(why.prefix(300)),"stack":stack]
-        Task.detached(priority:.background) { _ = try? await API.call("/api/crash",body) }
+        guard let data = try? JSONSerialization.data(withJSONObject:body) else { return }
+        var req = URLRequest(url:API.root.appendingPathComponent("api/crash"))
+        req.httpMethod = "POST"; req.httpBody = data; req.httpShouldHandleCookies = false   // sent without your login: a report isn't tied to an account
+        req.setValue("1",forHTTPHeaderField:"X-Brew"); req.setValue("application/json",forHTTPHeaderField:"Content-Type")
+        URLSession.shared.dataTask(with:req).resume()
     }
 }
 

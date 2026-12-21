@@ -16,12 +16,12 @@ enum BrewVoiceProblem:Error,CustomLocalizedStringResourceConvertible {
 }
 enum BrewMixChoice:String,AppEnum {
     case liked,shuffle,recent
-    static var typeDisplayRepresentation:TypeDisplayRepresentation { "Mix" }
-    static var caseDisplayRepresentations:[BrewMixChoice:DisplayRepresentation] { [.liked:"Liked Songs",.shuffle:"Everything, shuffled",.recent:"Recently played"] }
+    static let typeDisplayRepresentation:TypeDisplayRepresentation = "Mix"
+    static let caseDisplayRepresentations:[BrewMixChoice:DisplayRepresentation] = [.liked:"Liked Songs",.shuffle:"Everything, shuffled",.recent:"Recently played"]
 }
 struct BrewPlayMix:AudioPlaybackIntent {
-    static var title:LocalizedStringResource = "Play a mix in Brew"
-    static var description = IntentDescription("Plays your liked songs, everything shuffled, or what you heard last.")
+    static let title:LocalizedStringResource = "Play a mix in Brew"
+    static let description = IntentDescription("Plays your liked songs, everything shuffled, or what you heard last.")
     @Parameter(title:"Mix",default:.liked) var mix:BrewMixChoice
     init() {}
     init(_ mix:BrewMixChoice) { self.mix = mix }
@@ -32,9 +32,11 @@ struct BrewPlayMix:AudioPlaybackIntent {
     }
 }
 struct BrewSongEntity:AppEntity {
-    static var typeDisplayRepresentation:TypeDisplayRepresentation { "Song" }
-    static var defaultQuery = BrewSongQuery()
-    let id:String, title:String, artist:String
+    static let typeDisplayRepresentation:TypeDisplayRepresentation = "Song"
+    static let defaultQuery = BrewSongQuery()
+    let id:String   // one per line: the App Intents tool can't read "let a, b, c"
+    let title:String
+    let artist:String
     var displayRepresentation:DisplayRepresentation { DisplayRepresentation(title:"\(title)",subtitle:"\(artist)") }
     init(_ s:Song) { id = s.id; title = s.title; artist = s.artist }
 }
@@ -49,7 +51,7 @@ struct BrewSongQuery:EntityStringQuery {
     func suggestedEntities() async throws -> [BrewSongEntity] { await MainActor.run { BrewVoice.songs().prefix(300).map(BrewSongEntity.init) } }
 }
 struct BrewPlaySong:AudioPlaybackIntent {
-    static var title:LocalizedStringResource = "Play a song in Brew"
+    static let title:LocalizedStringResource = "Play a song in Brew"
     @Parameter(title:"Song") var song:BrewSongEntity
     func perform() async throws -> some IntentResult {
         let ok = await BrewVoice.start?("song:" + song.id) ?? false
