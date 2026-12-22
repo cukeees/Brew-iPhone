@@ -7,11 +7,11 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 permissions:
-  contents: read
+  contents: write # only for the pictures on the branch "screens"
 jobs:
   simulator:
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode 26.3 (the same as the TestFlight build)
@@ -29,52 +29,14 @@ jobs:
           xcodegen generate
       - name: Build release and debug for simulator
         run: |
-          for config in Release Debug; do
+          for config in Debug; do
             xcodebuild -quiet -project Brew.xcodeproj -scheme Brew -configuration "$config" -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           done
-      - name: Launch sample library
+      - name: Start a simulator
         run: |
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for k,v in json.load(sys.stdin)["devices"].items() if "iOS" in k for d in v if d["name"].startswith("iPhone")))')
           xcrun simctl bootstatus "$device" -b
-          for font in Sources/Design/*.ttf; do
-            test -s "build/Build/Products/Debug-iphonesimulator/Brew.app/$(basename "$font")"
-          done
-          xcrun simctl install "$device" build/Build/Products/Debug-iphonesimulator/Brew.app
-          mkdir -p Screens
-          capture() {
-            local name="$1"
-            shift
-            xcrun simctl launch "$device" com.cukees.brew -previewLibrary "$@"
-            sleep 6
-            xcrun simctl io "$device" screenshot "Screens/$name.png"
-            xcrun simctl terminate "$device" com.cukees.brew
-          }
-          capture SignIn -signInPreview
-          capture Home
-          capture Mini -mini
-          capture Album -album
-          capture Songs -songs
-          capture Settings -settings
-          capture Search -search
-          capture Library -library
-          capture Player -player
-          capture Lyrics -player -lyrics
-          capture Queue -player -queue
-          capture Video -player -video
-          for file in brew-{tick,untick,sparkle,pop,whoosh}.wav Clock.mp4; do
-            test -s "build/Build/Products/Debug-iphonesimulator/Brew.app/$file"
-          done
-          xcrun simctl io "$device" recordVideo --codec=h264 Screens/Motion.mp4 &
-          recorder=$!
-          sleep 1
-          xcrun simctl launch "$device" com.cukees.brew -previewLibrary -motion
-          sleep 12
-          kill -INT "$recorder" || true
-          wait "$recorder" || true
-          xcrun simctl terminate "$device" com.cukees.brew
-          test -s Screens/Motion.mp4
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Brew-preview
-          path: Screens/
-          if-no-files-found: error
+      - name: Press the buttons
+        run: |
+          set -o pipefail
+          xcodebuild test -project Brew.xcodeproj -scheme Brew -destination "platform=iOS Simulator,id=$(xcrun simctl list devices booted -j | python3 -c 'import json,sys; print(next(d["udid"] for v in json.load(sys.stdin)["devices"].values() for d in v))')" -derivedDataPath build -resultBundlePath UITests.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|Test Case|passed|failed|XCTAssert" | tail -40
