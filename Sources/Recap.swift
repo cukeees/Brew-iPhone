@@ -243,8 +243,8 @@ struct HomeShortcut:View {
             Image(systemName:icon).font(.system(size:20,weight:.bold)).foregroundStyle(Color.rose)
                 .frame(width:56,height:56).background(LinearGradient(colors:[Color.rose.opacity(0.30),Color.rose.opacity(0.08)],startPoint:.topLeading,endPoint:.bottomTrailing))
             VStack(alignment:.leading,spacing:1) {
-                Text(title).font(.brew(13.5,"Bold")).foregroundStyle(Color.cream).lineLimit(1)
-                Text(detail).font(.brew(11)).foregroundStyle(Color.latte).lineLimit(1).minimumScaleFactor(0.8)
+                Text(L(title)).font(.brew(13.5,"Bold")).foregroundStyle(Color.cream).lineLimit(1)
+                Text(L(detail)).font(.brew(11)).foregroundStyle(Color.latte).lineLimit(1).minimumScaleFactor(0.8)
             }.padding(.trailing,6)
             Spacer(minLength:0)
         }

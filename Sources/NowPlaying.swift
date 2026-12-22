@@ -36,7 +36,7 @@ struct NowPlaying: View {
                         Button { dismiss() } label: { Glyph("chevDown").frame(width:44,height:44) }.accessibilityLabel("Close")
                         VStack(spacing:1) {
                             Text("Playing from").font(.brew(11)).foregroundStyle(Color.veil.opacity(0.7))
-                            Text(p.source).font(.brew(13,"Bold")).lineLimit(1)
+                            Text(L(p.source)).font(.brew(13,"Bold")).lineLimit(1)
                         }.frame(maxWidth:.infinity)
                         SongMenu(song:t)
                     }.padding(.horizontal,-10).contentShape(Rectangle()).simultaneousGesture(pullDown)

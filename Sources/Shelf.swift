@@ -38,7 +38,7 @@ struct Shelf: View {
     }
     var playlists:[CollectionCard] {
         let liked = p.songs.filter { p.likes.contains($0.id) }.sorted { p.likedAt[$0.id,default:0] > p.likedAt[$1.id,default:0] }
-        return [CollectionCard(id:"liked",name:"Liked Songs",subtitle:CollectionCard.count(liked.count),tracks:liked)] + p.mixes.map { mix in
+        return [CollectionCard(id:"liked",name:L("Liked Songs"),subtitle:CollectionCard.count(liked.count),tracks:liked)] + p.mixes.map { mix in
             let songs = mix.ids.compactMap { p.catalog.lookup[$0] }
             // the playlist's own picture (uploaded on the PC or the web) instead of its first song's cover
             var face = songs.first

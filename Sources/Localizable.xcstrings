@@ -2409,6 +2409,35 @@
     }
    }
   },
+  "Brew Recap": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew-Rückblick"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resumo do Brew"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Récap Brew"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resumen de Brew"
+     }
+    }
+   }
+  },
   "Brew everywhere": {
    "extractionState": "manual",
    "localizations": {
@@ -15048,6 +15077,35 @@
     }
    }
   },
+  "Your month and year": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Monat und Jahr"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O teu mês e ano"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton mois et ton année"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu mes y tu año"
+     }
+    }
+   }
+  },
   "Your music": {
    "extractionState": "manual",
    "localizations": {
@@ -15247,6 +15305,35 @@
      "stringUnit": {
       "state": "translated",
       "value": "Tu sonido"
+     }
+    }
+   }
+  },
+  "Your top songs": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deine Top-Songs"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "As tuas mais ouvidas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tes titres préférés"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tus más escuchadas"
      }
     }
    }
