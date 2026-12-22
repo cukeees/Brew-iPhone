@@ -83,6 +83,8 @@ targets:
       - Shared
       - path: Sources/Design/brew-cup.png
         buildPhase: resources
+      - path: Sources/Localizable.xcstrings   # the widgets speak the same languages
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.cukees.brew.widgets

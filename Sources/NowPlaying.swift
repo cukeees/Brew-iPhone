@@ -96,7 +96,7 @@ struct NowPlaying: View {
             .askHost()
             .alert("Brew",isPresented:Binding(get:{ p.message != nil },set:{ if !$0 { p.message = nil } })) {
                 Button("OK") { p.message = nil }
-            } message: { Text(p.message ?? "") }
+            } message: { Text(L(p.message ?? "")) }
             .onChange(of:mode) { p.sound("whoosh") }
             .onChange(of:p.showLyrics,initial:true) {
                 if p.showLyrics { mode = 1; p.showLyrics = false }

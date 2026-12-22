@@ -72,7 +72,7 @@ struct BrewShortcuts:AppShortcutsProvider {
 // this iPhone, and it's cleared when you sign out.
 @MainActor final class PhoneSearch {
     static let shared = PhoneSearch()
-    private var last = 0, task:Task<Void,Never>?
+    private var last = 0, task:Task<Void,Never>?, writing:Task<Void,Never>?
     func update(_ p:Player) {
         guard CSSearchableIndex.isIndexingAvailable(), !p.preview, !p.visitor, p.signedIn else { return }
         task?.cancel()
@@ -88,7 +88,8 @@ struct BrewShortcuts:AppShortcutsProvider {
             let lines = songs.map { (id:"song:" + $0.id,title:$0.title,sub:$0.artist + (($0.m.album ?? "").isEmpty ? "" : " · " + ($0.m.album ?? "")),cover:$0.cover) }
                 + albums.map { (id:"card:" + $0.id,title:$0.name,sub:$0.subtitle,cover:$0.faceSong?.cover) }
                 + mixes.map { (id:"card:mix:" + $0.id,title:$0.name,sub:String(localized:"Playlist"),cover:nil as String?) }
-            await Task.detached(priority:.utility) {
+            self.writing?.cancel()
+            let work = Task.detached(priority:.utility) {
                 let index = CSSearchableIndex.default()
                 try? await index.deleteSearchableItems(withDomainIdentifiers:["brew"])
                 var start = 0
@@ -102,11 +103,20 @@ struct BrewShortcuts:AppShortcutsProvider {
                     try? await index.indexSearchableItems(Array(items))
                     start += 200
                 }
-            }.value
+            }
+            self.writing = work
+            await work.value
             if !Task.isCancelled { self.last = key }
         }
     }
-    func clear() { task?.cancel(); last = 0; CSSearchableIndex.default().deleteAllSearchableItems { _ in } }
+    /// signing out: stop writing first, then empty the list once the last piece is written
+    func clear() {
+        task?.cancel(); writing?.cancel(); last = 0
+        let work = writing; writing = nil
+        CSSearchableIndex.default().deleteAllSearchableItems { _ in }
+        guard let work else { return }
+        Task { await work.value; if self.last == 0 { try? await CSSearchableIndex.default().deleteAllSearchableItems() } }
+    }
 }
 
 extension Player {

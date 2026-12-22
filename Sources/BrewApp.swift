@@ -182,7 +182,7 @@ struct Root: View {
         .sheet(item:$inApp) { url in InAppSafari(url:url).ignoresSafeArea() }
         .alert("Brew", isPresented: Binding(get: { p.message != nil }, set: { if !$0 { p.message = nil } })) {
             Button("OK") { p.message = nil }
-        } message: { Text(p.message ?? "") }
+        } message: { Text(L(p.message ?? "")) }
     }
     func signIn() {
         guard !password.isEmpty, !p.busy else { return }

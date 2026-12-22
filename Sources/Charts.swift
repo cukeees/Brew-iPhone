@@ -139,7 +139,7 @@ struct ChartsPage:View {
                 VStack(alignment:.leading,spacing:3) {
                     Text(value).font(.brew(22,"ExtraBold")).foregroundStyle(Color.cream).lineLimit(1).minimumScaleFactor(0.55)
                         .contentTransition(.numericText())
-                    Text(label).font(.brew(13)).foregroundStyle(Color.latte)
+                    Text(L(label)).font(.brew(13)).foregroundStyle(Color.latte)
                 }.frame(maxWidth:.infinity,alignment:.leading).padding(14)
                 .background(Color.mocha,in:RoundedRectangle(cornerRadius:16))
             }

@@ -1,0 +1,146 @@
+{
+ "sourceLanguage": "en",
+ "strings": {
+  "NSCameraUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew benutzt deine Kamera nicht. Die Bibliothek, die Brew zum gemeinsamen Hören verwendet, kann mit Kameras umgehen, deshalb verlangt Apple diesen Text. Brew schaltet die Kamera nie ein."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Brew não usa a tua câmara. A biblioteca que o Brew usa para ouvir em conjunto funciona com câmaras, por isso a Apple pede este texto, mas o Brew nunca liga a câmara."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew n’utilise pas ton appareil photo. La bibliothèque utilisée pour écouter ensemble sait gérer les caméras, c’est pourquoi Apple demande ce texte, mais Brew ne l’active jamais."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew no usa tu cámara. La biblioteca que usa Brew para escuchar juntos puede trabajar con cámaras, por eso Apple pide este texto, pero Brew nunca la enciende."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew doesn't use your camera. The library Brew uses for listening together can work with cameras, so Apple asks for this text, but Brew never turns the camera on."
+     }
+    }
+   }
+  },
+  "NSLocalNetworkUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew empfängt Musik von deinem Computer über dein WLAN, wenn du „Vom Computer kopieren“ wählst. Nichts davon geht ins Internet."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Brew recebe música do teu computador pela rede Wi-Fi de casa quando escolhes Copiar do computador. Nada é enviado para a internet."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew reçoit la musique de ton ordinateur via ton Wi-Fi quand tu choisis Copier depuis l’ordinateur. Rien n’est envoyé sur Internet."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew recibe música de tu ordenador por el Wi-Fi de casa cuando eliges Copiar desde el ordenador. No se envía nada a internet."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew receives music from your computer over your home Wi-Fi when you choose Copy from computer. Nothing is sent to the internet."
+     }
+    }
+   }
+  },
+  "NSMicrophoneUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew nimmt dich nicht auf. Beim gemeinsamen Hören sendet Brew die laufende Musik, nie dein Mikrofon."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O Brew não te grava. Quando ouvem em conjunto, o Brew envia a música que está a tocar, nunca o teu microfone."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew ne t’enregistre pas. Quand vous écoutez ensemble, Brew envoie la musique en cours, jamais ton micro."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew no te graba. Cuando escucháis juntos, Brew envía la música que suena, nunca tu micrófono."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Brew doesn't record you. When you listen together, Brew sends the music that's playing, never your microphone."
+     }
+    }
+   }
+  },
+  "Synced lyrics": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Synchronisierter Songtext"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Letra sincronizada"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paroles synchronisées"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Letra sincronizada"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Synced lyrics"
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}

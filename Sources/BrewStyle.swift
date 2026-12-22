@@ -64,7 +64,7 @@ struct WrappedBanner:View {
                         .animation(reduce ? nil : .easeInOut(duration:1.2).repeatForever(),value:floating)
                     VStack(alignment:.leading,spacing:3) {
                         Text("IT'S HERE").tracking(1.2).font(.brew(12,"ExtraBold")).opacity(0.7)
-                        Text(verbatim:"your \(year) in Brew").font(.custom("BagelFatOne-Regular",size:22)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(verbatim:String(format:L("your %@ in Brew"),String(year))).font(.custom("BagelFatOne-Regular",size:22)).lineLimit(1).minimumScaleFactor(0.7)
                         Text("top songs, favorite artist and a picture to share").font(.brew(13.5)).opacity(0.8).fixedSize(horizontal:false,vertical:true)
                     }.multilineTextAlignment(.leading)
                 }.frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,16).contentShape(Rectangle())
@@ -73,7 +73,7 @@ struct WrappedBanner:View {
                 Image(systemName:"xmark").font(.system(size:11,weight:.bold)).frame(width:26,height:26)
                     .background(Color.ink.opacity(0.13),in:Circle()).frame(width:42,height:44)
             }.accessibilityLabel("Hide Wrapped")
-        }.foregroundStyle(Color.ink).padding(.leading,16)
+        }.foregroundStyle(Color(red:0.165,green:0.06,blue:0.11)).padding(.leading,16)
         .background {
             ZStack {
                 LinearGradient(colors:[Color(brew:0xff8fc0),Color(brew:0xffb3d4),Color(brew:0xe8c39a)],startPoint:.topLeading,endPoint:.bottomTrailing)
@@ -142,7 +142,7 @@ struct ListeningSettings:View {
                     Text(p.name).font(.brew(22,"ExtraBold"))
                     if p.sample { Text(p.visitor ? "Samples · Temporary session" : "Sample collection").font(.brew(13)).foregroundStyle(Color.rose) }
                     else if let user = p.username { Text("@" + user).font(.brew(13)).foregroundStyle(Color.rose) }
-                    Text(CollectionCard.count(p.songs.count)+" · \(p.mixes.count) \(p.mixes.count == 1 ? "playlist" : "playlists")").font(.brew(14)).foregroundStyle(Color.latte)
+                    Text(CollectionCard.count(p.songs.count)+" · \(p.mixes.count == 1 ? L("1 playlist") : String(format:L("%lld playlists"),p.mixes.count))").font(.brew(14)).foregroundStyle(Color.latte)
                 }
                 Spacer()
                 Button { Task { await p.refresh() } } label: {

@@ -286,8 +286,9 @@ import CryptoKit
     }
     // Removes the copy Brew keeps (the original in the Files app is not touched).
     func remove(_ ids:Set<String>) {
-        for item in saved.items where ids.contains(item.id) { wipe(item) }
-        saved.items.removeAll { ids.contains($0.id) }
+        let gone = saved.items.filter { ids.contains($0.id) }
+        saved.items.removeAll { ids.contains($0.id) }   // first, so a cover that only these songs shared goes with them
+        for item in gone { wipe(item) }
         store()
     }
     func removeAll() {
@@ -571,9 +572,14 @@ import CryptoKit
     /// (1.0.1) Saves a cover, unless this picture is here already: then the song uses the one that's there.
     nonisolated static func keepCover(_ data:Data,key:String) async -> String? {
         let print = await Task.detached(priority:.utility) { CoverPrint.make(data) }.value
-        if let print, let there = await CoverPrints.shared.find(print) { return there }
+        if let print, let there = await CoverPrints.shared.find(print) {
+            // Brew keeps covers at up to 900 px. A clearly sharper one takes the place of the one that's there, for every song with it
+            let was = await CoverPrints.shared.size(there)
+            if min(print.size,900) > was * 5 / 4, await saveCover(data,key:there) { await CoverPrints.shared.keep(there,print.kept); await CoverStore.shared.drop() }
+            return there
+        }
         guard await saveCover(data,key:key) else { return nil }
-        if let print { await CoverPrints.shared.keep(key,print) }
+        if let print { await CoverPrints.shared.keep(key,print.kept) }
         return key
     }
     /// copy → the cover to use instead; the copies' files are removed once no song uses them

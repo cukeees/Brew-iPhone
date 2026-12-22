@@ -119,13 +119,13 @@ struct FriendsScreen:View {
     }
     private func heading(_ t:String,_ n:Int? = nil) -> some View {
         HStack(alignment:.firstTextBaseline,spacing:8) {
-            Text(t).font(.brew(19,"ExtraBold"))
+            Text(L(t)).font(.brew(19,"ExtraBold"))
             if let n { Text("\(n)").font(.brew(14,"Bold")).foregroundStyle(Color.faded) }
         }.padding(.top,6)
     }
     private func pill(_ label:String,on:Bool,_ action:@escaping () -> Void) -> some View {
         Button(action:action) {
-            Text(label).font(.brew(13,"Bold")).padding(.horizontal,12).padding(.vertical,7)
+            Text(L(label)).font(.brew(13,"Bold")).padding(.horizontal,12).padding(.vertical,7)
                 .foregroundStyle(on ? Color.ink : Color.cream)
                 .background(on ? Color.rose : Color.cream.opacity(0.08),in:Capsule())
         }.buttonStyle(BrewPress())
@@ -421,7 +421,7 @@ struct ProfileScreen:View {
         } message: { Text("You stop being friends and can't see or find each other.") }
     }
     private func stat(_ n:String,_ label:String) -> some View {
-        VStack(alignment:.leading) { Text(n).font(.brew(20,"ExtraBold")); Text(label).font(.brew(12)).foregroundStyle(Color.latte) }.frame(maxWidth:.infinity,alignment:.leading)
+        VStack(alignment:.leading) { Text(n).font(.brew(20,"ExtraBold")); Text(L(label)).font(.brew(12)).foregroundStyle(Color.latte) }.frame(maxWidth:.infinity,alignment:.leading)
     }
 }
 

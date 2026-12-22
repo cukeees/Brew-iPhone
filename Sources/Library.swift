@@ -244,7 +244,7 @@ struct CollectionCard: Identifiable {
     // What the tile shows: the picture chosen on the web, else the first song.
     var faceSong: Song? { face ?? tracks.first }
     var round: Bool { id.hasPrefix("artist:") }
-    static func count(_ n: Int) -> String { "\(n) song" + (n == 1 ? "" : "s") }
+    static func count(_ n: Int) -> String { n == 1 ? L("1 song") : String(format:L("%lld songs"),n) }
 }
 
 struct Catalog {

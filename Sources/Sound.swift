@@ -143,13 +143,16 @@ actor Loudness {
     static let target = -16.0, up = 9.0, down = -12.0
     private let key = "brewLoudness"
     private lazy var known:[String:Double] = UserDefaults.standard.dictionary(forKey:key) as? [String:Double] ?? [:]
-    private var running = Set<String>()
+    private var running = [String:Task<Double?,Never>]()
     /// the change in dB for this song, or nil when it can't be measured
     func gain(_ id:String,_ file:URL) async -> Double? {
         if let v = known[id] { return Loudness.change(v) }
-        guard running.insert(id).inserted else { return nil }
-        defer { running.remove(id) }
-        guard let level = await Loudness.measure(file) else { return nil }
+        // measured once, also when the queue asks for the same song twice in a row
+        let work = running[id] ?? Task.detached(priority:.utility) { await Loudness.measure(file) }
+        running[id] = work
+        let level = await work.value
+        running[id] = nil
+        guard let level else { return nil }
         if known.count > 4000 { for k in known.keys.prefix(500) { known[k] = nil } }
         known[id] = level
         UserDefaults.standard.set(known,forKey:key)

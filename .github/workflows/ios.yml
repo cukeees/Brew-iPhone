@@ -64,7 +64,7 @@ jobs:
           capture Checkup -checkup
           capture Milk -brewLook milk -brewLookApplied milk
           capture MilkPlayer -player -brewLook milk -brewLookApplied milk
-          for l in de fr es pt-PT; do capture "Home-$l" -AppleLanguages "($l)" -AppleLocale "$l"; capture "Settings-$l" -settings -AppleLanguages "($l)" -AppleLocale "$l"; done
+          for l in de fr es pt-PT; do capture "Home-$l" -AppleLanguages "($l)" -AppleLocale "$l"; capture "Settings-$l" -settings -AppleLanguages "($l)" -AppleLocale "$l"; capture "Player-$l" -player -AppleLanguages "($l)" -AppleLocale "$l"; done
           for file in brew-{tick,untick,sparkle,pop,whoosh}.wav Clock.mp4; do
             test -s "build/Build/Products/Debug-iphonesimulator/Brew.app/$file"
           done

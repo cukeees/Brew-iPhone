@@ -1,0 +1,260 @@
+251|Neues Passwort|Nova palavra-passe|Nouveau mot de passe|Nueva contraseña
+252|Neues Passwort wiederholen|Repetir nova palavra-passe|Répéter le nouveau mot de passe|Repetir nueva contraseña
+253|Neue Playlist|Nova playlist|Nouvelle playlist|Nueva playlist
+254|Neue Playlist…|Nova playlist…|Nouvelle playlist…|Nueva playlist…
+255|Neu bei Brew?|És novo no Brew?|Nouveau sur Brew ?|¿Nuevo en Brew?
+256|Weiter|Seguinte|Suivant|Siguiente
+257|Nächster Song in Brew|Música seguinte no Brew|Titre suivant dans Brew|Siguiente canción en Brew
+258|Nachttisch|Mesa de cabeceira|Table de nuit|Mesita de noche
+259|Nachttischuhr|Relógio de cabeceira|Horloge de nuit|Reloj de mesita
+260|Noch keine %@|Ainda sem %@|Pas encore de %@|Aún no hay %@
+261|Kein Cover|Sem capa|Sans pochette|Sin portada
+262|Noch keine Downloads|Ainda sem descargas|Aucun téléchargement|Aún no hay descargas
+263|Nichts doppelt|Sem duplicados|Aucun doublon|Sin duplicados
+264|Noch keine Freunde. Frag einen Freund nach seinem Brew-Benutzernamen.|Ainda sem amigos. Pede a um amigo o nome de utilizador no Brew.|Pas encore d’amis. Demande à un ami son nom d’utilisateur Brew.|Aún no tienes amigos. Pide a un amigo su nombre de usuario de Brew.
+265|Keine eigenen Songs gefunden|Nenhuma música tua encontrada|Aucun titre local trouvé|No se encontraron canciones tuyas
+266|Kein Songtext|Sem letra|Sans paroles|Sin letra
+267|In diesem Zeitraum nichts gespielt|Nada tocado neste período|Aucune écoute sur cette période|Nada reproducido en este periodo
+268|In dieser Zeit noch nichts gespielt. Gezählt wird ab Brew 6.7.|Ainda nada tocado neste período. Conta a partir do Brew 6.7.|Aucune écoute sur cette période. Le comptage commence avec Brew 6.7.|Nada reproducido en este tiempo. Se cuenta desde Brew 6.7.
+269|Noch nichts gespielt|Ainda nada tocado|Aucune écoute|Nada reproducido aún
+270|Noch keine Songs. Tippe neben einem Song auf ••• und wähle „Zur Playlist hinzufügen“.|Ainda sem músicas. Toca em ••• ao lado de uma música e escolhe Adicionar à playlist.|Pas encore de titres. Touche ••• à côté d’un titre et choisis Ajouter à une playlist.|Aún no hay canciones. Toca ••• junto a una canción y elige Añadir a una playlist.
+271|Normal|Normal|Normal|Normal
+272|Nicht jetzt|Agora não|Pas maintenant|Ahora no
+273|Noch nicht gespielt|Ainda não tocada|Pas encore écouté|Aún no escuchada
+274|Hier braut noch nichts|Ainda nada a fazer-se|Rien ne mijote encore|Aún no se cuece nada
+275|Noch nichts gespielt.|Ainda nada tocado.|Rien d’écouté pour l’instant.|Aún no se ha puesto nada.
+276|Es läuft noch nichts|Nada a tocar ainda|Aucune lecture|No suena nada aún
+277|OK|OK|OK|OK
+278|Aus|Desligado|Non|No
+279|Aus: Jeder Song beginnt lückenlos, sobald der letzte endet. An: Der nächste Song blendet über das Ende von diesem (braucht mehr Daten).|Desligado: cada música começa assim que a última termina, sem pausa. Ligado: a música seguinte entra suavemente sobre o fim desta (usa mais dados).|Non : chaque titre démarre dès la fin du précédent, sans blanc. Oui : le suivant arrive en fondu sur la fin de celui-ci (plus de données).|No: cada canción empieza en cuanto acaba la anterior, sin pausa. Sí: la siguiente entra fundida sobre el final de esta (usa más datos).
+280|An|Ligado|Oui|Sí
+281|Öffne diese Adresse am Computer in einem Browser (Chrome, Edge, Firefox, Safari):|No computador, abre este endereço num navegador (Chrome, Edge, Firefox, Safari):|Sur ton ordinateur, ouvre cette adresse dans un navigateur (Chrome, Edge, Firefox, Safari) :|En tu ordenador, abre esta dirección en un navegador (Chrome, Edge, Firefox, Safari):
+282|Eine App auf iPhone, Windows und im Web. Melde dich ab jetzt mit deinem @Benutzernamen an.|Uma só app no iPhone, no Windows e na web. A partir de agora entra com o teu @utilizador.|Une seule app sur iPhone, Windows et le web. Connecte-toi désormais avec ton @nom.|Una sola app en iPhone, Windows y la web. Entra a partir de ahora con tu @usuario.
+283|Nur Brews Kopien werden entfernt. Deine Originale in der Dateien-App bleiben, wo sie sind, und Likes und Playlists bleiben in deinem Konto.|Só as cópias do Brew são removidas. Os originais na app Ficheiros ficam onde estão, e os gostos e playlists ficam na tua conta.|Seules les copies de Brew sont supprimées. Tes originaux dans Fichiers restent en place, et tes likes et playlists restent dans ton compte.|Solo se quitan las copias de Brew. Tus originales en Archivos se quedan donde están, y tus me gusta y playlists siguen en tu cuenta.
+284|Nur Brews Kopie auf diesem iPhone wird entfernt. Die Originaldatei in der Dateien-App bleibt.|Só a cópia do Brew neste iPhone é removida. O ficheiro original na app Ficheiros fica.|Seule la copie de Brew sur cet iPhone disparaît. Le fichier d’origine dans Fichiers reste.|Solo se quita la copia de Brew en este iPhone. El archivo original en Archivos se queda.
+285|Brew-Uploads öffnen|Abrir envios do Brew|Ouvrir les envois Brew|Abrir subidas de Brew
+286|Öffne zuerst Brew, melde dich an und füge ein paar Songs hinzu.|Primeiro abre o Brew, inicia sessão e adiciona músicas.|Ouvre d’abord Brew, connecte-toi et ajoute des titres.|Primero abre Brew, inicia sesión y añade canciones.
+287|Brew wird geöffnet…|A abrir o Brew…|Ouverture de Brew…|Abriendo Brew…
+288|Animationen beim Start|Animações de abertura|Animations d’ouverture|Animaciones de inicio
+290|Passwort|Palavra-passe|Mot de passe|Contraseña
+291|Pause|Pausa|Pause|Pausa
+292|Pause nach diesem Song|Pausa depois desta música|Pause après ce titre|Pausa tras esta canción
+293|Bei Pause verschwindet dein Status. Songs, die am PC mit „Cover auf Discord verbergen“ markiert sind, zeigen ihr Cover nie. Die Taste öffnet den Raum des Bären auf cukees.com. Discord zeigt dir deine eigene Taste nicht, deinen Freunden schon.|Ao pausar, o teu estado desaparece. As músicas marcadas “Ocultar capa no Discord” no PC nunca mostram a capa. O botão abre a sala do urso em cukees.com. O Discord esconde-te o teu próprio botão, mas os amigos veem-no.|En pause, ton statut disparaît. Les titres marqués « Masquer la pochette sur Discord » sur ton PC ne la montrent jamais. Le bouton ouvre la salle de l’ours sur cukees.com. Discord te cache ton propre bouton, mais tes amis le voient.|Al pausar se borra tu estado. Las canciones marcadas «Ocultar portada en Discord» en tu PC nunca la muestran. El botón abre la sala del oso en cukees.com. Discord te oculta tu propio botón, pero tus amigos lo ven.
+294|Neu wählen|Escolher outra vez|Rechoisir|Elegir otra vez
+295|Bild|Imagem|Image|Imagen
+296|Titel in Rosa und Latte|Títulos em rosa e latte|Titres rose et latte|Títulos en rosa y latte
+297|Rosa Hervorhebung|Realce cor-de-rosa|Surlignage rose|Resaltado rosa
+298|Abspielen|Tocar|Lire|Reproducir
+299|Einen Mix in Brew spielen|Tocar um mix no Brew|Lire un mix dans Brew|Poner un mix en Brew
+300|Einen Song spielen|Tocar uma música|Lire un titre|Poner una canción
+301|Einen Song in Brew spielen|Tocar uma música no Brew|Lire un titre dans Brew|Poner una canción en Brew
+302|Verknüpfte Musikvideos abspielen|Reproduzir vídeos ligados|Lire les clips liés|Reproducir videoclips enlazados
+303|Als Nächstes spielen|Tocar a seguir|Lire ensuite|Reproducir a continuación
+304|Jetzt spielen|Tocar agora|Lire maintenant|Reproducir ahora
+305|Abspielen oder Pause|Tocar ou pausar|Lecture ou pause|Reproducir o pausar
+306|Brew abspielen oder pausieren|Tocar ou pausar o Brew|Lire ou mettre Brew en pause|Reproducir o pausar Brew
+307|Die Beispielsammlung anhören|Ouvir a coleção de amostra|Écouter la collection d’exemple|Escuchar la colección de muestra
+308|Top-Songs spielen|Tocar as mais ouvidas|Lire les meilleurs titres|Poner las más escuchadas
+309|Wiedergabeposition|Posição da reprodução|Position de lecture|Posición de reproducción
+310|Es läuft aus|A tocar de|Lecture depuis|Sonando desde
+311|Läuft gerade|A tocar agora|En cours|Sonando ahora
+312|Läuft gerade · %1$@ — %2$@|A tocar · %1$@ — %2$@|En cours · %1$@ — %2$@|Sonando · %1$@ — %2$@
+313|Playlist|Playlist|Playlist|Playlist
+314|Name der Playlist|Nome da playlist|Nom de la playlist|Nombre de la playlist
+315|Spielt deine Lieblingssongs, alles gemischt oder was du zuletzt gehört hast.|Toca as tuas favoritas, tudo misturado ou o que ouviste por último.|Lit tes titres likés, tout en aléatoire ou ce que tu as écouté en dernier.|Pone tus favoritas, todo en aleatorio o lo último que escuchaste.
+316|Diese Zeile üben|Praticar este verso|Répéter cette phrase|Practicar este verso
+317|Diese und die nächste Zeile üben|Praticar este verso e o seguinte|Répéter cette phrase et la suivante|Practicar este verso y el siguiente
+318|Du übst Zeile %lld|A praticar o verso %lld|Phrase %lld en boucle|Practicando el verso %lld
+319|Du übst die Zeilen %1$lld–%2$lld|A praticar os versos %1$lld–%2$lld|Phrases %1$lld–%2$lld en boucle|Practicando los versos %1$lld–%2$lld
+320|Dateien werden vorbereitet…|A preparar ficheiros…|Préparation des fichiers…|Preparando archivos…
+321|Vorschau|Pré-visualização|Aperçu|Vista previa
+322|Zurück|Anterior|Précédent|Anterior
+323|Privatsphäre und was Freunde sehen|Privacidade e o que os amigos veem|Confidentialité et ce que voient tes amis|Privacidad y qué ven tus amigos
+324|Datenschutz|Política de privacidade|Politique de confidentialité|Política de privacidad
+325|Privat hören|Audição privada|Écoute privée|Escucha privada
+326|Privat hören: Solange es an ist, wird nichts gezeigt oder gezählt, was du spielst.|Audição privada: enquanto estiver ligada, nada do que tocas é mostrado ou contado.|Écoute privée : tant qu’elle est active, rien n’est montré ni compté.|Escucha privada: mientras está activa, nada de lo que pones se muestra ni se cuenta.
+327|Leise und laute Songs spielen gleich laut. Funktioniert mit Songs auf diesem iPhone. Deine Dateien werden nicht verändert.|Músicas baixas e altas tocam ao mesmo nível. Funciona com músicas neste iPhone. Os teus ficheiros não são alterados.|Les titres doux et forts jouent au même niveau. Fonctionne avec les titres de cet iPhone. Tes fichiers ne changent pas.|Las canciones suaves y fuertes suenan al mismo nivel. Funciona con canciones de este iPhone. Tus archivos no cambian.
+328|Grund|Motivo|Raison|Motivo
+329|Kürzlich hinzugefügt|Adicionadas recentemente|Ajoutés récemment|Añadido hace poco
+330|Zuletzt gespielt|Tocadas recentemente|Écoutés récemment|Escuchado hace poco
+331|Bibliothek aktualisieren|Atualizar biblioteca|Actualiser la bibliothèque|Actualizar biblioteca
+332|Entfernen|Remover|Retirer|Quitar
+333|%lld geladene Songs entfernen?|Remover %lld músicas descarregadas?|Retirer %lld titres téléchargés ?|¿Quitar %lld canciones descargadas?
+334|Alle entfernen|Remover todas|Tout retirer|Quitar todas
+335|Alle %lld geladenen Songs entfernen?|Remover todas as %lld músicas descarregadas?|Retirer les %lld titres téléchargés ?|¿Quitar las %lld canciones descargadas?
+336|Alle %lld Songs aus Brew auf diesem iPhone entfernen?|Remover todas as %lld músicas do Brew neste iPhone?|Retirer les %lld titres de Brew sur cet iPhone ?|¿Quitar las %lld canciones de Brew en este iPhone?
+337|Alle Downloads entfernen|Remover todas as descargas|Retirer tous les téléchargements|Quitar todas las descargas
+338|Alle Musik von diesem iPhone entfernen|Remover toda a música deste iPhone|Retirer toute la musique de cet iPhone|Quitar toda la música de este iPhone
+339|Download entfernen|Remover descarga|Retirer le téléchargement|Quitar descarga
+340|Downloads entfernen|Remover descargas|Retirer les téléchargements|Quitar descargas
+341|Downloads von diesem iPhone entfernen|Remover descargas deste iPhone|Retirer les téléchargements de cet iPhone|Quitar descargas de este iPhone
+342|Freund entfernen|Remover amigo|Retirer cet ami|Eliminar amigo
+343|Aus Brew entfernen|Remover do Brew|Retirer de Brew|Quitar de Brew
+344|Aus der Warteschlange entfernen|Remover da fila|Retirer de la file|Quitar de la cola
+345|Aus dieser Playlist entfernen|Remover desta playlist|Retirer de cette playlist|Quitar de esta playlist
+346|Bild entfernen|Remover imagem|Retirer l’image|Quitar imagen
+347|Diese Downloads von deinem iPhone entfernen?|Remover estas descargas do teu iPhone?|Retirer ces téléchargements de ton iPhone ?|¿Quitar estas descargas de tu iPhone?
+348|„%@“ aus Brew entfernen?|Remover “%@” do Brew?|Retirer « %@ » de Brew ?|¿Quitar «%@» de Brew?
+349|Umbenennen|Mudar o nome|Renommer|Cambiar nombre
+350|Playlist umbenennen|Mudar o nome da playlist|Renommer la playlist|Cambiar nombre de la playlist
+351|Songs neu ordnen|Reordenar músicas|Réordonner les titres|Reordenar canciones
+352|Alles wiederholen|Repetir tudo|Tout répéter|Repetir todo
+353|Wiederholen aus|Repetição desligada|Répétition désactivée|Repetición desactivada
+354|Einen wiederholen|Repetir uma|Répéter un titre|Repetir una
+355|Ersetzen|Substituir|Remplacer|Reemplazar
+356|Vorhandenes %@ ersetzen?|Substituir %@ existente?|Remplacer %@ existant ?|¿Reemplazar %@ existente?
+357|Musikvideo ersetzen|Substituir vídeo musical|Remplacer le clip|Reemplazar videoclip
+358|Melden|Denunciar|Signaler|Denunciar
+359|Problem melden oder etwas wünschen (Discord)|Comunicar um problema ou pedir uma função (Discord)|Signaler un problème ou demander une fonction (Discord)|Informar de un problema o pedir una función (Discord)
+360|Melden: %@|Denunciar: %@|Signaler : %@|Denunciar: %@
+361|Anfrage gesendet|Pedido enviado|Demande envoyée|Solicitud enviada
+362|Text-Timing zurücksetzen|Repor tempo da letra|Réinitialiser la synchro des paroles|Restablecer tiempo de la letra
+363|Beispielsammlung|Coleção de amostra|Collection d’exemple|Colección de muestra
+364|Beispiele · Vorübergehende Sitzung|Amostras · Sessão temporária|Exemples · Session temporaire|Muestras · Sesión temporal
+365|Sichern|Guardar|Enregistrer|Guardar
+366|Warteschlange als Playlist sichern|Guardar fila como playlist|Enregistrer la file en playlist|Guardar la cola como playlist
+367|Wird gesichert…|A guardar…|Enregistrement…|Guardando…
+368|Sag Hallo. Nur die Leute in dieser Session sehen es.|Diz olá. Só as pessoas nesta sessão veem.|Dis bonjour. Seules les personnes de cette session le voient.|Saluda. Solo lo ven las personas de esta sesión.
+369|Schreib etwas…|Diz alguma coisa…|Dis quelque chose…|Di algo…
+370|Saisonale Deko|Decoração da época|Décorations de saison|Decoración de temporada
+371|Mein Profil ansehen|Ver o meu perfil|Voir mon profil|Ver mi perfil
+372|Senden|Enviar|Envoyer|Enviar
+373|Absturzberichte senden|Enviar relatórios de falhas|Envoyer les rapports de plantage|Enviar informes de fallos
+374|Meldung senden|Enviar denúncia|Envoyer le signalement|Enviar denuncia
+375|Einstellungen|Definições|Réglages|Ajustes
+376|Einstellungen → Discord. Dein Song in deinem Profil, ganz ohne PC.|Definições → Discord. A tua música no teu perfil, sem precisar de PC.|Réglages → Discord. Ton titre sur ton profil, sans PC.|Ajustes → Discord. Tu canción en tu perfil, sin PC.
+377|Einstellungen → Bibliothek prüfen findet fehlende Cover und Songtexte und doppelte Songs. Dasselbe Cover wird nur einmal gespeichert.|Definições → Verificar biblioteca encontra capas e letras em falta e músicas repetidas. A mesma capa é guardada uma só vez.|Réglages → Vérifier la bibliothèque trouve les pochettes et paroles manquantes et les doublons. Une même pochette n’est gardée qu’une fois.|Ajustes → Revisar biblioteca encuentra portadas y letras que faltan y canciones repetidas. La misma portada se guarda una vez.
+378|Einstellungen → Klang: mehr Bass, wärmer, klarere Stimmen und gleiche Lautstärke für jeden Song.|Definições → Som: mais graves, mais quente, vozes mais claras e o mesmo volume em todas as músicas.|Réglages → Son : plus de basses, plus chaud, des voix plus claires et le même volume pour chaque titre.|Ajustes → Sonido: más graves, más cálido, voces más claras y el mismo volumen en todas las canciones.
+379|Einstellungen → Vinyl-Cover. Das Cover dreht sich wie eine Schallplatte.|Definições → Capa em vinil. A capa gira como um disco.|Réglages → Pochette vinyle. La pochette tourne comme un disque.|Ajustes → Portada de vinilo. La portada gira como un disco.
+380|Teilen|Partilhar|Partager|Compartir
+381|Eine Playlist teilen|Partilhar uma playlist|Partager une playlist|Compartir una playlist
+382|Als Songliste teilen|Partilhar como lista de músicas|Partager comme liste de titres|Compartir como lista de canciones
+383|Songtext als Bild teilen|Partilhar letra como imagem|Partager les paroles en image|Compartir letra como imagen
+384|Meine Charts teilen|Partilhar o meu top|Partager mon classement|Compartir mi lista
+385|Link teilen|Partilhar o link|Partager le lien|Compartir el enlace
+386|Diese Zeile teilen|Partilhar este verso|Partager cette phrase|Compartir este verso
+387|Geteilt von @%@|Partilhada por @%@|Partagée par @%@|Compartida por @%@
+388|Beim Teilen sehen angemeldete Hörer deinen Benutzernamen, den aktuellen und letzten Song und bis zu 50 deiner meistgespielten Songs mit Künstler und Anzahl. Die Musik bleibt auf deinem Gerät.|Ao partilhar, os ouvintes com sessão iniciada veem o teu nome, a música atual e a última, e até 50 músicas mais tocadas com artista e contagem. O áudio fica no teu dispositivo.|En partageant, les auditeurs connectés voient ton nom, le titre en cours et le dernier, et jusqu’à 50 titres les plus écoutés avec artiste et nombre. Le son reste sur ton appareil.|Al compartir, los oyentes con sesión ven tu nombre, la canción actual y la última, y hasta 50 canciones más escuchadas con artista y número. El audio se queda en tu dispositivo.
+389|%lld Versionen zeigen|Mostrar %lld versões|Afficher %lld versions|Mostrar %lld versiones
+390|Albumcover zeigen|Mostrar capa do álbum|Afficher la pochette|Mostrar portada
+391|Alle zeigen|Mostrar tudo|Tout afficher|Mostrar todo
+392|Alle %lld Songs zeigen|Mostrar todas as %lld músicas|Afficher les %lld titres|Mostrar las %lld canciones
+393|Freunden zeigen, was ich höre|Mostrar aos amigos o que estou a ouvir|Montrer à mes amis ce que j’écoute|Mostrar a mis amigos lo que escucho
+394|Musikvideo zeigen|Mostrar vídeo musical|Afficher le clip|Mostrar videoclip
+395|Cover zeigen|Mostrar a capa|Afficher la pochette|Mostrar la portada
+396|Zeig den laufenden Song in deinem Discord-Profil, mit Cover und Zeitleiste. Klappt überall, ohne Computer.|Mostra a música que estás a ouvir no teu perfil do Discord, com capa e barra de tempo. Funciona em qualquer lado, sem computador.|Affiche le titre en cours sur ton profil Discord, avec la pochette et la barre de temps. Partout, sans ordinateur.|Muestra la canción que suena en tu perfil de Discord, con portada y barra de tiempo. En cualquier sitio, sin ordenador.
+397|Zeigen, was ich höre|Mostrar o que estou a ouvir|Montrer ce que j’écoute|Mostrar lo que escucho
+398|Zeigt weniger|Mostra menos|Affiche moins|Muestra menos
+399|Zeigt mehr|Mostra mais|Affiche plus|Muestra más
+400|Zufällig|Aleatório|Aléatoire|Aleatorio
+401|Alles zufällig|Tudo aleatório|Tout en aléatoire|Todo aleatorio
+402|Downloads zufällig|Descargas em aleatório|Téléchargements en aléatoire|Descargas en aleatorio
+403|Songs zufällig|Músicas em aleatório|Titres en aléatoire|Canciones en aleatorio
+404|Anmelden|Iniciar sessão|Se connecter|Iniciar sesión
+405|Melde dich zuerst an und öffne die Datei dann noch einmal.|Inicia sessão primeiro e abre o ficheiro outra vez.|Connecte-toi d’abord, puis rouvre le fichier.|Inicia sesión primero y vuelve a abrir el archivo.
+406|Melde dich zuerst an und öffne den Link dann noch einmal.|Inicia sessão primeiro e abre o link outra vez.|Connecte-toi d’abord, puis rouvre le lien.|Inicia sesión primero y vuelve a abrir el enlace.
+407|Abmelden|Terminar sessão|Se déconnecter|Cerrar sesión
+408|Von Brew abmelden?|Terminar sessão no Brew?|Se déconnecter de Brew ?|¿Cerrar sesión en Brew?
+409|Siri und Kurzbefehle spielen deine Lieblingssongs, alles gemischt oder einen Song nach Namen.|A Siri e os Atalhos tocam as tuas favoritas, tudo misturado ou uma música pelo nome.|Siri et Raccourcis lisent tes titres likés, tout en aléatoire ou un titre par son nom.|Siri y Atajos ponen tus favoritas, todo en aleatorio o una canción por su nombre.
+410|Grösse|Tamanho|Taille|Tamaño
+411|Überspringen (noch %lld)|Saltar (faltam %lld)|Passer (reste %lld)|Saltar (quedan %lld)
+412|Schlaftimer|Temporizador para dormir|Minuteur de sommeil|Temporizador de sueño
+413|Klein|Pequeno|Petit|Pequeño
+414|Leises Ticken und Klingen, während die Musik pausiert.|Toques e sons suaves enquanto a música está em pausa.|Petits sons doux quand la musique est en pause.|Toques y sonidos suaves mientras la música está en pausa.
+415|Song|Música|Titre|Canción
+416|Song-Aura|Aura da música|Aura du titre|Aura de la canción
+417|Song, Künstler oder Dateiname|Música, artista ou ficheiro|Titre, artiste ou fichier|Canción, artista o archivo
+418|Songs & Ordner  ·  JSON- & LRC-Texte  ·  MP4- & MOV-Videos  ·  Coverbilder|Músicas e pastas  ·  Letras JSON e LRC  ·  Vídeos MP4 e MOV  ·  Capas|Titres et dossiers  ·  Paroles JSON et LRC  ·  Vidéos MP4 et MOV  ·  Pochettes|Canciones y carpetas  ·  Letras JSON y LRC  ·  Vídeos MP4 y MOV  ·  Portadas
+419|Songs, die sich nur durch (…) oder […] im Titel unterscheiden, wie (v1) oder [Sessions], erscheinen als ein Song. Tippe auf „Versionen“, um alle zu sehen.|As músicas que só diferem por (…) ou […] no título, como (v1) ou [Sessions], aparecem como uma só. Toca em “versões” para ver todas.|Les titres qui ne diffèrent que par (…) ou […], comme (v1) ou [Sessions], s’affichent comme un seul. Touche « versions » pour tous les voir.|Las canciones que solo se diferencian por (…) o […] en el título, como (v1) o [Sessions], aparecen como una. Toca «versiones» para verlas todas.
+420|Songs, die du ab jetzt hinzufügst, liegen in der Dateien-App: Auf meinem iPhone → Brew → Brew Music. Früher hinzugefügte liegen in Brew selbst. Beide zählen zur Grösse von Brew unter Einstellungen → Allgemein → iPhone-Speicher und sind nicht im iCloud-Backup. Wenn du Brew löschst, sind sie weg: Behalte deine Originale. Wenn du eine Datei in Brew Music löschst, verschwindet der Song aus Brew.|As músicas que adicionares a partir de agora estão na app Ficheiros: No meu iPhone → Brew → Brew Music. As anteriores ficam dentro do Brew. Ambas contam para o tamanho do Brew em Definições → Geral → Armazenamento do iPhone e não estão na cópia iCloud; apagar o Brew remove-as, por isso guarda os originais. Apagar um ficheiro em Brew Music remove a música do Brew.|Les titres ajoutés désormais sont dans l’app Fichiers : Sur mon iPhone → Brew → Brew Music. Les plus anciens sont gardés dans Brew. Les deux comptent dans la taille de Brew (Réglages → Général → Stockage iPhone) et ne sont pas dans les sauvegardes iCloud ; supprimer Brew les efface, garde donc tes originaux. Supprimer un fichier dans Brew Music retire le titre de Brew.|Las canciones que añadas desde ahora están en la app Archivos: En mi iPhone → Brew → Brew Music. Las anteriores se guardan dentro de Brew. Ambas cuentan en el tamaño de Brew en Ajustes → General → Almacenamiento del iPhone y no están en la copia de iCloud; borrar Brew las elimina, así que conserva tus originales. Borrar un archivo en Brew Music quita la canción de Brew.
+421|Songs, die du doppelt hast|Músicas repetidas|Titres en double|Canciones repetidas
+422|Klang|Som|Son|Sonido
+423|Töne & Bewegung|Sons e movimento|Sons et mouvement|Sonidos y movimiento
+424|Lautsprecher und Kopfhörer|Altifalantes e auscultadores|Haut-parleurs et écouteurs|Altavoces y auriculares
+425|Session starten|Iniciar uma sessão|Lancer une session|Iniciar una sesión
+426|Tippe den Anfang des Benutzernamens|Começa a escrever o nome de utilizador|Commence à taper son nom d’utilisateur|Empieza a escribir su nombre de usuario
+427|Laden stoppen|Parar descarga|Arrêter le téléchargement|Detener descarga
+428|Üben beenden|Parar de praticar|Arrêter la répétition|Dejar de practicar
+429|Nicht mehr teilen|Parar de partilhar|Arrêter le partage|Dejar de compartir
+430|Wisch auf dem Home-Bildschirm nach unten und tippe einen Song, ein Album oder eine Playlist.|Desliza para baixo no ecrã principal e escreve uma música, álbum ou playlist.|Balaie vers le bas sur l’écran d’accueil et tape un titre, un album ou une playlist.|Desliza hacia abajo en la pantalla de inicio y escribe una canción, álbum o playlist.
+431|Jetzt synchronisieren|Sincronizar agora|Synchroniser|Sincronizar ahora
+432|Auf allen Geräten gleich|Sincronizado em todos os dispositivos|Synchronisé sur tous tes appareils|Sincronizado en tus dispositivos
+433|TOP-SONGS|MAIS TOCADAS|TOP TITRES|TOP CANCIONES
+434|Tippen zum Verlassen|Toca para sair|Touche pour quitter|Toca para salir
+435|Tippe bis zu vier Zeilen an|Toca em até quatro versos|Touche jusqu’à quatre phrases|Toca hasta cuatro versos
+436|Tippe bei einem Album oder einer Playlist auf ⬇︎, oder auf Laden im ⋯-Menü eines Songs. Geladene Songs spielen ohne Internet.|Toca em ⬇︎ num álbum ou playlist, ou em Descarregar no menu ⋯ de uma música. As descarregadas tocam sem internet.|Touche ⬇︎ sur un album ou une playlist, ou Télécharger dans le menu ⋯ d’un titre. Les titres téléchargés se lisent sans Internet.|Toca ⬇︎ en un álbum o playlist, o Descargar en el menú ⋯ de una canción. Las descargadas suenan sin internet.
+437|Gemeinsamer Geschmack|Gostos em comum|Goûts en commun|Gustos en común
+438|Die Kopie vom Host|A cópia do anfitrião|La copie de l’hôte|La copia del anfitrión
+439|Die Kopie vom Host: nur für diese Session|A cópia do anfitrião: só nesta sessão|La copie de l’hôte : cette session seulement|La copia del anfitrión: solo esta sesión
+440|Die gesungene Zeile steht gross im Player auf dem Sperrbildschirm, im Kontrollzentrum, im Auto und auf der Apple Watch, darunter Song und Künstler. Klappt bei Songs mit Text im Takt.|O verso a ser cantado aparece em grande no ecrã bloqueado, na Central de controlo, no carro e no Apple Watch, com a música e o artista por baixo. Funciona com letras sincronizadas.|La phrase chantée s’affiche en grand sur l’écran verrouillé, dans le centre de contrôle, en voiture et sur l’Apple Watch, avec le titre et l’artiste dessous. Pour les titres aux paroles synchronisées.|El verso que suena se ve grande en la pantalla bloqueada, el centro de control, el coche y el Apple Watch, con la canción y el artista debajo. Funciona con letras sincronizadas.
+441|Der Link funktioniert nicht mehr.|O link já não funciona.|Le lien ne fonctionne plus.|El enlace ya no funciona.
+442|Die Musik, die Brew auf dieses iPhone kopiert hat, wird auch entfernt. Die Originale in der Dateien-App bleiben unberührt.|A música que o Brew copiou para este iPhone também é removida. Os originais na app Ficheiros não são tocados.|La musique copiée par Brew sur cet iPhone est aussi retirée. Les originaux dans Fichiers ne sont pas touchés.|La música que Brew copió a este iPhone también se quita. Los originales en Archivos no se tocan.
+443|Dasselbe Brew auf Windows (cukees.com/download/windows) und in jedem Browser auf cukees.com.|O mesmo Brew no Windows (cukees.com/download/windows) e em qualquer navegador em cukees.com.|Le même Brew sur Windows (cukees.com/download/windows) et dans tout navigateur sur cukees.com.|El mismo Brew en Windows (cukees.com/download/windows) y en cualquier navegador en cukees.com.
+444|Der Himmel nimmt die Farbe jedes Covers an, und was fällt, passt dazu: Herzen, Sterne, Blüten, Schnee, Blasen oder Noten.|O céu ganha a cor de cada capa e o que cai combina: corações, estrelas, pétalas, neve, bolhas ou notas.|Le ciel prend la couleur de chaque pochette, et ce qui tombe s’accorde : cœurs, étoiles, pétales, neige, bulles ou notes.|El cielo toma el color de cada portada y lo que cae combina: corazones, estrellas, pétalos, nieve, burbujas o notas.
+445|Die Songs in deiner Cloud werden auch gelöscht, und ein laufendes Abo wird gekündigt.|As músicas na tua nuvem também são apagadas e uma subscrição ativa é cancelada.|Les titres de ton cloud sont aussi supprimés, et un abonnement en cours est résilié.|También se eliminan las canciones de tu nube y se cancela una suscripción activa.
+446|Die Songs bleiben in deiner Bibliothek.|As músicas ficam na tua biblioteca.|Les titres restent dans ta bibliothèque.|Las canciones se quedan en tu biblioteca.
+447|Zieh dann Songs, Alben oder Ordner auf die Seite. Lass Brew auf diesem Bildschirm offen, bis alles da ist: iPhones halten Übertragungen im Hintergrund an.|Depois larga músicas, álbuns ou pastas na página. Mantém o Brew aberto neste ecrã até terminar: os iPhones param as transferências em segundo plano.|Dépose ensuite titres, albums ou dossiers sur la page. Laisse Brew ouvert sur cet écran jusqu’à la fin : l’iPhone met les transferts en pause en arrière-plan.|Después suelta canciones, álbumes o carpetas en la página. Deja Brew abierto en esta pantalla hasta que acabe: el iPhone pausa las transferencias en segundo plano.
+448|Sie sind jetzt in Brew: Start und Suche zeigen sie. Die Dateien liegen in der Dateien-App unter Auf meinem iPhone → Brew → Brew Music, und die Einstellungen zeigen, wie viel Platz deine Musik braucht. Deine Originale bleiben auf dem Computer.|Já estão no Brew: aparecem no Início e na Pesquisa. Os ficheiros estão na app Ficheiros em No meu iPhone → Brew → Brew Music, e as Definições mostram o espaço que a tua música ocupa. Os originais ficam no computador.|Ils sont maintenant dans Brew : l’accueil et la recherche les montrent. Les fichiers sont dans Fichiers, sous Sur mon iPhone → Brew → Brew Music, et les réglages indiquent la place prise. Tes originaux restent sur l’ordinateur.|Ya están en Brew: Inicio y Buscar las muestran. Los archivos están en Archivos, en En mi iPhone → Brew → Brew Music, y Ajustes muestra cuánto ocupa tu música. Tus originales se quedan en el ordenador.
+449|Diese Person behält ihre Charts für sich.|Esta pessoa guarda os seus tops para si.|Cette personne garde ses classements pour elle.|Esta persona se guarda sus listas.
+450|Sie bleiben in deiner Cloud und werden weiter gestreamt.|Ficam na tua nuvem e continuam a ser transmitidas.|Ils restent dans ton cloud et en streaming.|Se quedan en tu nube y se siguen transmitiendo.
+451|Damit wird dein Brew-Konto endgültig geschlossen: Benutzername, Likes, Wiedergaben, Playlists und synchronisierte Songtexte werden von cukees.com gelöscht.|Isto fecha a tua conta Brew para sempre: o nome de utilizador, gostos, reproduções, playlists e letras sincronizadas são apagados de cukees.com.|Ton compte Brew est fermé pour de bon : nom d’utilisateur, likes, écoutes, playlists et paroles synchronisées sont supprimés de cukees.com.|Esto cierra tu cuenta de Brew para siempre: tu nombre de usuario, me gusta, reproducciones, playlists y letras sincronizadas se eliminan de cukees.com.
+452|Dieses iPhone ist nicht im WLAN|Este iPhone não está ligado ao Wi-Fi|Cet iPhone n’est pas en Wi-Fi|Este iPhone no está en Wi-Fi
+453|Dieses Profil ist privat. Werdet Freunde, um die Charts zu sehen.|Este perfil é privado. Tornem-se amigos para ver os tops.|Ce profil est privé. Devenez amis pour voir ses classements.|Este perfil es privado. Haceos amigos para ver sus listas.
+454|Diese Session endet in %lld Min. (Sessions dauern höchstens 4 Stunden).|Esta sessão termina em %lld min (as sessões duram no máximo 4 horas).|Cette session se termine dans %lld min (4 heures maximum).|Esta sesión termina en %lld min (duran 4 horas como máximo).
+455|Dieser Song hat auf diesem iPhone noch keinen Text.|Esta música ainda não tem letra neste iPhone.|Ce titre n’a pas encore de paroles sur cet iPhone.|Esta canción aún no tiene letra en este iPhone.
+456|Drei Instrumentals, Songtext im Takt und ein Video. Kein Konto nötig. In der Beispielsitzung wird nichts gesichert.|Três instrumentais, letra sincronizada e um vídeo. Não é preciso conta. As sessões de amostra não guardam alterações.|Trois instrumentaux, des paroles synchronisées et une vidéo. Sans compte. Les sessions d’exemple n’enregistrent rien.|Tres instrumentales, letra sincronizada y un vídeo. Sin cuenta. Las sesiones de muestra no guardan cambios.
+457|Cover neigen|Inclinar a capa|Incliner la pochette|Inclinar la portada
+458|Zeit|Tempo|Heure|Hora
+459|Timing|Tempo|Synchro|Tiempo
+460|Titel|Título|Titre|Título
+461|Top-Alben|Álbuns mais ouvidos|Top albums|Top álbumes
+462|Top-Künstler|Artistas mais ouvidos|Top artistes|Top artistas
+463|Top-Songs|Músicas mais ouvidas|Top titres|Top canciones
+464|Nochmals versuchen|Tentar de novo|Réessayer|Reintentar
+465|Ausschalten|Desligar|Désactiver|Desactivar
+466|Gefällt mir nicht mehr|Já não gosto|Je n’aime plus|Ya no me gusta
+467|Video trennen|Desligar vídeo|Dissocier la vidéo|Desenlazar vídeo
+468|Als Nächstes|A seguir|À suivre|A continuación
+469|Musik hochladen|Enviar música|Envoyer de la musique|Subir música
+470|Nimm ein Video als Musikvideo oder ein Foto als Cover. Beides bleibt auf diesem iPhone.|Usa um vídeo como vídeo musical ou uma foto como capa. Ambos ficam neste iPhone.|Utilise une vidéo comme clip ou une photo comme pochette. Les deux restent sur cet iPhone.|Usa un vídeo como videoclip o una foto como portada. Ambos se quedan en este iPhone.
+471|Benutzername|Nome de utilizador|Nom d’utilisateur|Nombre de usuario
+472|VIDEO|VÍDEO|VIDÉO|VÍDEO
+473|Video zu Ende|O vídeo terminou|Vidéo terminée|Vídeo terminado
+474|Video startet in %lld s|O vídeo começa em %lld s|La vidéo commence dans %lld s|El vídeo empieza en %lld s
+475|Video nicht verfügbar · Ton läuft weiter|Vídeo indisponível · o áudio continua|Vidéo indisponible · le son continue|Vídeo no disponible · el audio sigue
+476|Videos brauchen mehr Daten. Im Player kannst du zum Cover zurückwechseln.|Os vídeos usam mais dados. No leitor podes voltar à capa.|Les vidéos consomment plus de données. Tu peux revenir à la pochette dans le lecteur.|Los vídeos usan más datos. En el reproductor puedes volver a la portada.
+477|Vinyl|Vinil|Vinyle|Vinilo
+478|Vinyl-Cover|Capa em vinil|Pochette vinyle|Portada de vinilo
+479|Stimmen|Vozes|Voix|Voces
+480|Warm|Quente|Chaud|Cálido
+481|Willkommen bei Brew|Bem-vindo ao Brew|Bienvenue dans Brew|Te damos la bienvenida a Brew
+482|Was möchtest du hören?|O que queres ouvir?|Que veux-tu écouter ?|¿Qué quieres escuchar?
+483|Was Freunde hören, ihre Charts, zusammen hören|O que os amigos ouvem, os seus tops, ouvir em conjunto|Ce qu’écoutent tes amis, leurs classements, écouter ensemble|Lo que escuchan tus amigos, sus listas, escuchar juntos
+484|Was läuft in Dauerschleife?|O que não pára de tocar?|Qu’est-ce qui tourne en boucle ?|¿Qué tienes en bucle?
+485|Wer dein Profil und deine Charts sieht|Quem vê o teu perfil e os teus tops|Qui voit ton profil et tes classements|Quién ve tu perfil y tus listas
+486|Mit %lld Songs darin|Com %lld músicas|Avec %lld titres dedans|Con %lld canciones
+487|Per Kabel: Apple-Geräte (Windows) oder Finder (Mac) → dein iPhone → Dateien → Brew. Oder leg Musik in Dateien → Auf meinem iPhone → Brew. Brew nimmt sie beim nächsten Öffnen auf.|Com cabo: Dispositivos Apple (Windows) ou Finder (Mac) → o teu iPhone → Ficheiros → Brew. Ou larga música em Ficheiros → No meu iPhone → Brew. O Brew adiciona-a na próxima vez que abrir.|Avec un câble : Appareils Apple (Windows) ou Finder (Mac) → ton iPhone → Fichiers → Brew. Ou dépose la musique dans Fichiers → Sur mon iPhone → Brew. Brew l’ajoute à la prochaine ouverture.|Con cable: Dispositivos Apple (Windows) o Finder (Mac) → tu iPhone → Archivos → Brew. O deja música en Archivos → En mi iPhone → Brew. Brew la añade la próxima vez que se abra.
+488|Mit diesem Song darin|Com esta música|Avec ce titre dedans|Con esta canción
+490|Du hast %1$lld von %2$lld Songs. Die anderen kommen dazu, sobald du sie in Brew hinzufügst.|Tens %1$lld de %2$lld músicas. As outras entram na playlist quando as adicionares ao Brew.|Tu as %1$lld titres sur %2$lld. Les autres rejoignent la playlist dès que tu les ajoutes à Brew.|Tienes %1$lld de %2$lld canciones. Las demás se unen a la playlist cuando las añadas a Brew.
+491|Ihr seid dann keine Freunde mehr und könnt euch nicht mehr sehen oder finden.|Deixam de ser amigos e não se podem ver nem encontrar.|Vous ne serez plus amis et ne pourrez plus vous voir ni vous trouver.|Dejáis de ser amigos y no podéis veros ni encontraros.
+492|Ihr seht euch nicht mehr in den Community-Charts.|Deixam de se ver nos tops da comunidade.|Vous ne vous verrez plus dans les classements de la communauté.|Ya no os veréis en las listas de la comunidad.
+493|Du bist Host|És o anfitrião|Tu es l’hôte|Eres el anfitrión
+494|Du hostest von einem anderen Gerät. Was hier läuft, wird nicht geteilt.|Estás a organizar noutro dispositivo. O que toca aqui não é partilhado.|Tu animes depuis un autre appareil. Ce qui joue ici n’est pas partagé.|Estás organizando desde otro dispositivo. Lo que suena aquí no se comparte.
+495|Du bist offline|Estás offline|Tu es hors ligne|Estás sin conexión
+496|Deine %lld geladenen Songs spielen trotzdem.|As tuas %lld músicas descarregadas continuam a tocar.|Tes %lld titres téléchargés restent disponibles.|Tus %lld canciones descargadas siguen sonando.
+497|Deine Cloud|A tua nuvem|Ton cloud|Tu nube
+498|Deine Cloud-Songs bleiben bis %@. Lade die, die du auf diesem iPhone behalten willst.|As músicas da nuvem ficam até %@. Descarrega as que queres manter neste iPhone.|Tes titres du cloud restent jusqu’au %@. Télécharge ceux que tu veux garder sur cet iPhone.|Tus canciones de la nube se quedan hasta el %@. Descarga las que quieras conservar en este iPhone.
+499|Deine Dateien bleiben auf deinen Geräten. Die einzige Ausnahme ist eine Hör-Session, die du veranstaltest: Die Songs, die du spielst, werden zu den Leuten darin kopiert und am Ende gelöscht. Likes, Wiedergaben, Playlists und Songtexte werden mit deinem Konto synchronisiert, also teilt sie derselbe Song auf PC und iPhone. Willst du einen Song auf beiden haben, füge die Datei auf beiden hinzu.|Os teus ficheiros ficam nos teus dispositivos. A única exceção é uma sessão que organizes: as músicas que tocas são copiadas para as pessoas e apagadas no fim. Gostos, reproduções, playlists e letras sincronizam com a tua conta, por isso a mesma música no PC e aqui partilha-os. Para teres uma música nos dois, adiciona o ficheiro nos dois.|Tes fichiers restent sur tes appareils. Seule exception : une session que tu animes. Les titres que tu joues sont copiés chez les participants puis supprimés à la fin. Likes, écoutes, playlists et paroles se synchronisent avec ton compte : le même titre sur PC et ici les partage. Pour avoir un titre sur les deux, ajoute le fichier sur les deux.|Tus archivos se quedan en tus dispositivos. La única excepción es una sesión que organices: las canciones que pones se copian a los participantes y se borran al terminar. Me gusta, reproducciones, playlists y letras se sincronizan con tu cuenta, así que la misma canción en el PC y aquí los comparte. Para tener una canción en ambos, añade el archivo en ambos.
+500|Dein Monat & Jahr in Brew|O teu mês e ano no Brew|Ton mois et ton année dans Brew|Tu mes y tu año en Brew
+501|Deine Musik|A tua música|Ta musique|Tu música
+502|Deine Musikdateien, wunderschön gespielt.|Os teus ficheiros de música, lindamente tocados.|Tes fichiers de musique, joliment lus.|Tus archivos de música, bellamente reproducidos.
+503|Deine Musik bleibt auf diesem iPhone. Likes, Playlists und Songtexte bleiben in deinem Konto.|A tua música fica neste iPhone. Gostos, playlists e letras ficam na tua conta.|Ta musique reste sur cet iPhone. Likes, playlists et paroles restent dans ton compte.|Tu música se queda en este iPhone. Los me gusta, playlists y letras se guardan en tu cuenta.
+504|Deine Musik, deine Dateien|A tua música, os teus ficheiros|Ta musique, tes fichiers|Tu música, tus archivos
+505|Dein Passwort|A tua palavra-passe|Ton mot de passe|Tu contraseña
+506|Deine Songs auf diesem iPhone spielen trotzdem.|As tuas músicas neste iPhone continuam a tocar.|Tes titres sur cet iPhone restent disponibles.|Tus canciones en este iPhone siguen sonando.
+507|Dein Klang|O teu som|Ton son|Tu sonido
+508|Deinen Benutzernamen kann nur cookie ändern.|Só o cookie pode mudar o teu nome de utilizador.|Seul cookie peut changer ton nom d’utilisateur.|Solo cookie puede cambiar tu nombre de usuario.
+511|Top-Songs, Lieblingskünstler und ein Bild zum Teilen|músicas e artista favoritos e uma imagem para partilhar|top titres, artiste préféré et une image à partager|tus canciones y artista favoritos y una imagen para compartir
+512|Taste „Mithören“|Botão “Ouvir também”|Bouton « Écouter aussi »|Botón «Escuchar también»
+514|🔥 %lld Tage am Stück|🔥 %lld dias seguidos|🔥 %lld jours d’affilée|🔥 %lld días seguidos
+515|🔥 %1$lld Tage · längste Serie %2$lld|🔥 %1$lld dias · recorde %2$lld|🔥 %1$lld jours · record %2$lld|🔥 %1$lld días · récord %2$lld

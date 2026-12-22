@@ -5,7 +5,7 @@ struct SectionTitle:View {
     var showAll:(() -> Void)? = nil
     var body:some View {
         HStack {
-            Text(title).font(.brew(20,"ExtraBold")).tracking(-0.2)
+            Text(L(title)).font(.brew(20,"ExtraBold")).tracking(-0.2)
             Spacer()
             if let showAll { Button("Show all",action:showAll).font(.brew(13)).foregroundStyle(Color.faded) }
         }.padding(.top,26).padding(.bottom,12)
@@ -72,7 +72,7 @@ struct LibraryPage:View {
         ScrollView(.horizontal,showsIndicators:false) {
             HStack(spacing:8) {
                 ForEach((p.guest || (p.own && !p.hasCloud) ? ["Playlists","Albums","Artists","Songs"] : ["Playlists","Albums","Artists","Songs","Downloads"]) + (p.sample ? [] : ["Charts"]),id:\.self) { name in
-                    Button { if category != name { Haptics.tick() }; withAnimation(.snappy(duration:0.2)) { category = name } } label: { Text(name).font(.brew(14)).padding(.horizontal,14).frame(height:34).foregroundStyle(category == name ? Color.ink : .latte).background(category == name ? Color.rose : .mocha,in:Capsule()) }
+                    Button { if category != name { Haptics.tick() }; withAnimation(.snappy(duration:0.2)) { category = name } } label: { Text(L(name)).font(.brew(14)).padding(.horizontal,14).frame(height:34).foregroundStyle(category == name ? Color.ink : .latte).background(category == name ? Color.rose : .mocha,in:Capsule()) }
                 }
             }
         }.padding(.bottom,16)
@@ -105,7 +105,7 @@ struct LibraryPage:View {
             ScrollView(.horizontal,showsIndicators:false) {
                 HStack(spacing:2) {
                     ForEach(["Recently added","A–Z","Most played"],id:\.self) { name in
-                        Button { sort = name } label: { Text(name).font(.brew(13)).padding(.horizontal,12).padding(.vertical,7).foregroundStyle(sort == name ? Color.cream : .faded).background(sort == name ? Color.rose.opacity(0.16) : .clear,in:RoundedRectangle(cornerRadius:8)) }
+                        Button { sort = name } label: { Text(L(name)).font(.brew(13)).padding(.horizontal,12).padding(.vertical,7).foregroundStyle(sort == name ? Color.cream : .faded).background(sort == name ? Color.rose.opacity(0.16) : .clear,in:RoundedRectangle(cornerRadius:8)) }
                     }
                     Button { p.begin(tracks,at:0,from:"Songs",shuffle:true) } label: { Glyph("shuffle").frame(width:44,height:44) }
                         .accessibilityLabel("Shuffle songs")

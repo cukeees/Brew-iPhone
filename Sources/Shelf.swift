@@ -87,7 +87,7 @@ struct Shelf: View {
         .overlay(alignment:.top) { Garland().offset(y:-8) }
         .overlay(alignment:.bottom) {
             if let notice = p.notice {
-                Text(notice).font(.brew(14,"Bold")).foregroundStyle(Color.ink)
+                Text(L(notice)).font(.brew(14,"Bold")).foregroundStyle(Color.ink)
                     .padding(.horizontal,16).padding(.vertical,10)
                     .background(Color.cream,in:Capsule())
                     .shadow(color:.black.opacity(0.35),radius:12,y:6)
@@ -236,11 +236,11 @@ struct Shelf: View {
     }
     var greeting:String {
         let h = Calendar.current.component(.hour,from:Date())
-        return (h < 5 ? "up late" : h < 12 ? "morning" : h < 18 ? "afternoon" : "evening") + ", " + p.name
+        return L(h < 5 ? "up late" : h < 12 ? "morning" : h < 18 ? "afternoon" : "evening") + ", " + p.name
     }
     var header:some View {
         HStack {
-            Text(tab == .home ? greeting : tab == .upload && p.own ? "Your music" : tab.rawValue.capitalized).font(.brew(28,"ExtraBold")).tracking(-0.55).lineLimit(1).minimumScaleFactor(0.7)
+            Text(tab == .home ? greeting : L(tab == .upload && p.own ? "Your music" : tab.rawValue.capitalized)).font(.brew(28,"ExtraBold")).tracking(-0.55).lineLimit(1).minimumScaleFactor(0.7)
             Spacer()
             if tab != .settings {
                 Button { tab = .settings } label: {
@@ -264,7 +264,7 @@ struct Shelf: View {
                             else { Glyph(item.rawValue) }
                         }.symbolEffect(.bounce,value:!reduce && tab == item).foregroundStyle(tab == item ? Color.rose : .faded)
                         .overlay(alignment:.topTrailing) { if item == .friends && together.id != nil { Circle().fill(Color.rose).frame(width:8,height:8).offset(x:6,y:-3) } }
-                        Text(item == .upload && p.own ? "Add" : item.rawValue.capitalized).font(.brew(11)).foregroundStyle(tab == item ? Color.cream : .faded)
+                        Text(L(item == .upload && p.own ? "Add" : item.rawValue.capitalized)).font(.brew(11)).foregroundStyle(tab == item ? Color.cream : .faded)
                     }.frame(maxWidth:.infinity).frame(height:62).contentShape(Rectangle())
                     .background {
                         if item == tab {

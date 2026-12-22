@@ -19,27 +19,27 @@ extension MyMusic {
         return out.sorted { $0[0].title.localizedStandardCompare($1[0].title) == .orderedAscending }
     }
     private func nrmAlbum(_ i:Item) -> String { MyMusic.nrm(i.album) }
-    /// Songs whose covers are the same picture share one file from now on. Returns how many copies went.
-    func shareCovers() async -> Int {
+    /// Covers that are the same picture: copy → the one to use instead. Nothing changes until `useCovers`.
+    func sameCovers() async -> [String:String] {
         while working { try? await Task.sleep(for:.milliseconds(150)) }
         let owner = account
         let keys = Array(NSOrderedSet(array:saved.items.compactMap(\.cover)).array as? [String] ?? [])
         let same = await CoverPrints.shared.twins(keys)
-        guard owner == account, !same.isEmpty else { return 0 }
-        useCovers(same)
-        return same.count
+        return owner == account ? same : [:]
     }
 }
 struct CheckupSheet:View {
     @EnvironmentObject private var p:Player
     @ObservedObject private var mine = MyMusic.shared
     @Environment(\.dismiss) private var dismiss
-    @State private var copies:Int?
+    @State private var same:[String:String]?
+    @State private var shared = 0
     @State private var looking = false
     @State private var found = 0
     @State private var drawing = false
     @State private var painted = 0
     @State private var editing:Song?
+    @State private var deleting:[MyMusic.Item]?
     var body:some View {
         let twins = mine.twins
         let bare = p.songs.filter { MyMusic.isLocal($0.id) && $0.cover == nil }
@@ -47,7 +47,12 @@ struct CheckupSheet:View {
         NavigationStack {
             List {
                 Section {
-                    row("photo.on.rectangle",copies == nil ? "Looking at your covers…" : copies == 0 ? "Every cover is stored once" : "\(copies ?? 0) covers were stored twice. They now share one picture.",done:copies != nil)
+                    if let same, !same.isEmpty {
+                        Text("\(same.count) covers are stored more than once. Songs with the same picture can share one; the sharpest stays.").font(.brew(14)).foregroundStyle(Color.latte)
+                        Button { mine.useCovers(same); shared = same.count; self.same = [:]; p.applyOwn(changed:true); Haptics.success() } label: {
+                            Label("Share covers",systemImage:"photo.on.rectangle").font(.brew(15,"ExtraBold")).foregroundStyle(Color.rose)
+                        }
+                    } else { row("photo.on.rectangle",same == nil ? "Looking at your covers…" : shared > 0 ? "\(shared) covers now share a picture." : "Every cover is stored once",done:same != nil) }
                 }.listRowBackground(Color.mocha)
                 Section("Songs you have twice") {
                     if twins.isEmpty { row("checkmark.circle.fill","No duplicates",done:true) }
@@ -56,8 +61,7 @@ struct CheckupSheet:View {
                             Text(g[0].title).font(.brew(15,"Bold")).foregroundStyle(Color.cream)
                             Text(g[0].artist + " · \(g.count)×").font(.brew(13)).foregroundStyle(Color.latte)
                             Button("Keep the best copy") {
-                                let extra = Set(g.dropFirst().map(\.id))
-                                p.ask = nil; p.keepOne(g[0].id,of:g.map(\.id)); mine.remove(extra); p.applyOwn(); Haptics.success()
+                                deleting = g
                             }.font(.brew(14,"ExtraBold")).foregroundStyle(Color.rose)
                         }
                     }
@@ -85,8 +89,13 @@ struct CheckupSheet:View {
             .navigationTitle("Library check").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement:.confirmationAction) { Button("Done") { dismiss() } } }
         }.tint(.rose)
-        .task { copies = await mine.shareCovers(); p.applyOwn() }
+        .task { same = await mine.sameCovers() }
         .sheet(item:$editing) { EditSongSheet(song:$0).environmentObject(p) }
+        // shown by this sheet itself: the app's own question host is covered by it
+        .alert("Delete the other copies?",isPresented:Binding(get:{ deleting != nil },set:{ if !$0 { deleting = nil } }),presenting:deleting) { g in
+            Button("Delete",role:.destructive) { p.keepOne(g[0].id,of:g.map(\.id)); mine.remove(Set(g.dropFirst().map(\.id))); p.applyOwn(changed:true); Haptics.success() }
+            Button("Cancel",role:.cancel) {}
+        } message: { g in Text("“\(g[0].title)” stays once. \(g.count - 1) music files are deleted from this iPhone. If one is a clean and one an explicit version, listen first.") }
     }
     private func row(_ icon:String,_ text:LocalizedStringKey,done:Bool) -> some View {
         Label { Text(text).font(.brew(15)) } icon: { if done { Image(systemName:icon).foregroundStyle(Color.rose) } else { ProgressView().tint(.rose) } }
@@ -178,7 +187,8 @@ extension Player {
     func keepOne(_ keep:String,of ids:[String]) {
         let gone = Set(ids).subtracting([keep])
         if let now = current, gone.contains(now.id) { next() }
-        for g in gone { if let i = queue.firstIndex(where:{ $0.id == g }), i > index { queue.remove(at:i) } }
+        let ahead = index + 1
+        if ahead < queue.count { queue = Array(queue[..<ahead]) + queue[ahead...].filter { !gone.contains($0.id) } }
         reloadUpcoming()
     }
 }

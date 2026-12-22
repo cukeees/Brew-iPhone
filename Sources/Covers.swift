@@ -65,35 +65,45 @@ struct CoverPicture<Blank:View>:View {
 // in another size or quality), the song simply uses the one that's there.
 struct CoverPrint:Codable,Equatable {
     var sha:String
-    var look:[UInt8]      // the picture shrunk to 16 × 16, colours only
+    var look:[UInt8]      // the picture shrunk to 32 × 32, colours only
     var ratio:Double      // width / height
-    /// The same picture? Tiny differences come from saving it again; a sticker or other text changes at least one spot clearly.
+    var size:Int          // the shorter side of the original
+    /// The same picture? Saving a picture again changes every spot a little; another word on it ("Vol. 1", "Vol. 2") changes few
+    /// spots, but more than the rest. So the worst spot may only differ about as much as the whole picture does. When in
+    /// doubt, two covers are two covers. The same rule as on the website (example.js), measured on 876 pairs of covers.
     func same(_ o:CoverPrint) -> Bool {
         if sha == o.sha { return true }
-        guard look.count == 768, o.look.count == 768, abs(ratio - o.ratio) < 0.02 else { return false }
+        guard look.count == 3072, o.look.count == 3072, abs(ratio - o.ratio) < 0.02 else { return false }
         var total = 0, worst = 0
-        for i in 0..<768 { let d = abs(Int(look[i]) - Int(o.look[i])); total += d; if d > worst { worst = d } }
-        guard total <= 768 * 2 && worst <= 14 else { return false }
+        for i in 0..<3072 { let d = abs(Int(look[i]) - Int(o.look[i])); total += d; if d > worst { worst = d } }
+        let mean = Double(total) / 3072
+        guard mean <= 2, Double(worst) <= 6 + 4 * mean else { return false }
         // an almost empty picture (one flat colour) says too little: only the same file counts there
-        let lo = look.min() ?? 0, hi = look.max() ?? 0
-        return hi - lo > 40
+        return Int(look.max() ?? 0) - Int(look.min() ?? 0) > 40
     }
+    /// as it is stored: at most 900 px
+    var kept:CoverPrint { var c = self; c.size = min(size,900); return c }
     static func make(_ data:Data) -> CoverPrint? {
         guard let source = CGImageSourceCreateWithData(data as CFData,nil),
               let cg = CGImageSourceCreateThumbnailAtIndex(source,0,[kCGImageSourceCreateThumbnailFromImageAlways:true,kCGImageSourceCreateThumbnailWithTransform:true,
-                  kCGImageSourceThumbnailMaxPixelSize:256] as CFDictionary) else { return nil }
-        var px = [UInt8](repeating:0,count:16 * 16 * 4)
+                  kCGImageSourceThumbnailMaxPixelSize:480] as CFDictionary) else { return nil }
+        let info = CGImageSourceCopyPropertiesAtIndex(source,0,nil) as? [CFString:Any]
+        let w = info?[kCGImagePropertyPixelWidth] as? Int ?? cg.width, h = info?[kCGImagePropertyPixelHeight] as? Int ?? cg.height
+        // 480 × 480, then the average of every 15 × 15 square
+        let n = 480, k = 15
+        var px = [UInt8](repeating:0,count:n * n * 4)
         let ok = px.withUnsafeMutableBytes { raw -> Bool in
-            guard let c = CGContext(data:raw.baseAddress,width:16,height:16,bitsPerComponent:8,bytesPerRow:64,space:CGColorSpaceCreateDeviceRGB(),
+            guard let c = CGContext(data:raw.baseAddress,width:n,height:n,bitsPerComponent:8,bytesPerRow:n * 4,space:CGColorSpaceCreateDeviceRGB(),
                                     bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
             c.interpolationQuality = .high
-            c.draw(cg,in:CGRect(x:0,y:0,width:16,height:16)); return true
+            c.draw(cg,in:CGRect(x:0,y:0,width:n,height:n)); return true
         }
         guard ok else { return nil }
-        var look = [UInt8](); look.reserveCapacity(768)
-        for i in 0..<256 { look.append(px[i*4]); look.append(px[i*4+1]); look.append(px[i*4+2]) }
+        var sum = [Int](repeating:0,count:3072)
+        for y in 0..<n { for x in 0..<n { let o = (y / k * 32 + x / k) * 3, q = (y * n + x) * 4; sum[o] += Int(px[q]); sum[o + 1] += Int(px[q + 1]); sum[o + 2] += Int(px[q + 2]) } }
+        let look = sum.map { UInt8(min(255,($0 + k * k / 2) / (k * k))) }
         let sha = SHA256.hash(data:data).map { String(format:"%02x",$0) }.joined()
-        return CoverPrint(sha:sha,look:look,ratio:Double(cg.width) / Double(max(1,cg.height)))
+        return CoverPrint(sha:sha,look:look,ratio:Double(cg.width) / Double(max(1,cg.height)),size:min(w,h))
     }
 }
 /// What every cover on this iPhone looks like: key → print, in a small file next to the covers.
@@ -113,17 +123,19 @@ actor CoverPrints {
         }
         return nil
     }
+    func size(_ key:String) -> Int { all()[key]?.size ?? 0 }
     func keep(_ key:String,_ print:CoverPrint) { var m = all(); m[key] = print; map = m; save() }
     /// covers saved before 1.0.1 get their print from the stored picture; returns which keys show the same picture (copy → the one to keep)
     func twins(_ keys:[String]) -> [String:String] {
         var m = all(); let live = Set(keys)
         for k in m.keys where !live.contains(k) { m[k] = nil }
-        for k in keys where m[k] == nil {
+        for k in keys where m[k]?.look.count != 3072 {
             autoreleasepool { if let url = BrewFiles.coverURL(k,large:true), let d = try? Data(contentsOf:url), let p = CoverPrint.make(d) { m[k] = p } }
         }
         map = m; save()
+        // the sharpest copy of a picture is the one that stays
         var kept = [(String,CoverPrint)](), out = [String:String]()
-        for k in keys { guard let p = m[k] else { continue }
+        for k in keys.filter({ m[$0] != nil }).sorted(by:{ (m[$0]?.size ?? 0,$1) > (m[$1]?.size ?? 0,$0) }) { guard let p = m[k] else { continue }
             if let hit = kept.first(where:{ $0.1.same(p) }) { out[k] = hit.0 } else { kept.append((k,p)) } }
         return out
     }

@@ -1,0 +1,189 @@
+{
+ "sourceLanguage": "en",
+ "strings": {
+  "Play my liked songs in ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Play my liked songs in ${applicationName}",
+       "Play my favourites in ${applicationName}"
+      ]
+     }
+    },
+    "de": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Spiele meine Lieblingssongs in ${applicationName}"
+      ]
+     }
+    },
+    "pt-PT": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Toca as minhas músicas favoritas no ${applicationName}"
+      ]
+     }
+    },
+    "fr": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Lis mes titres likés dans ${applicationName}"
+      ]
+     }
+    },
+    "es": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Pon mis canciones favoritas en ${applicationName}"
+      ]
+     }
+    }
+   }
+  },
+  "Shuffle ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Shuffle ${applicationName}",
+       "Shuffle my music in ${applicationName}"
+      ]
+     }
+    },
+    "de": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Zufallswiedergabe in ${applicationName}"
+      ]
+     }
+    },
+    "pt-PT": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Modo aleatório no ${applicationName}"
+      ]
+     }
+    },
+    "fr": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Lecture aléatoire dans ${applicationName}"
+      ]
+     }
+    },
+    "es": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Aleatorio en ${applicationName}"
+      ]
+     }
+    }
+   }
+  },
+  "Play ${song} in ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Play ${song} in ${applicationName}"
+      ]
+     }
+    },
+    "de": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Spiele ${song} in ${applicationName}"
+      ]
+     }
+    },
+    "pt-PT": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Toca ${song} no ${applicationName}"
+      ]
+     }
+    },
+    "fr": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Lis ${song} dans ${applicationName}"
+      ]
+     }
+    },
+    "es": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Pon ${song} en ${applicationName}"
+      ]
+     }
+    }
+   }
+  },
+  "Pause ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "en": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Pause ${applicationName}",
+       "Play or pause ${applicationName}"
+      ]
+     }
+    },
+    "de": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "${applicationName} pausieren"
+      ]
+     }
+    },
+    "pt-PT": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Pausa o ${applicationName}"
+      ]
+     }
+    },
+    "fr": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Mets ${applicationName} en pause"
+      ]
+     }
+    },
+    "es": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Pausa ${applicationName}"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}
