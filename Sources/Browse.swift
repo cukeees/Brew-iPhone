@@ -69,13 +69,13 @@ struct LibraryPage:View {
         }
     }
     var body:some View {
-        ScrollView(.horizontal,showsIndicators:false) {
+        ScrollViewReader { tabs in ScrollView(.horizontal,showsIndicators:false) {
             HStack(spacing:8) {
                 ForEach((p.guest || (p.own && !p.hasCloud) ? ["Playlists","Albums","Artists","Songs"] : ["Playlists","Albums","Artists","Songs","Downloads"]) + (p.sample ? [] : ["Charts"]),id:\.self) { name in
-                    Button { if category != name { Haptics.tick() }; withAnimation(.snappy(duration:0.2)) { category = name } } label: { Text(L(name)).font(.brew(14)).padding(.horizontal,14).frame(height:34).foregroundStyle(category == name ? Color.ink : .latte).background(category == name ? Color.rose : .mocha,in:Capsule()) }
+                    Button { if category != name { Haptics.tick() }; withAnimation(.snappy(duration:0.2)) { category = name } } label: { Text(L(name)).font(.brew(14)).padding(.horizontal,14).frame(height:34).foregroundStyle(category == name ? Color.ink : .latte).background(category == name ? Color.rose : .mocha,in:Capsule()) }.id(name)
                 }
             }
-        }.padding(.bottom,16)
+        }.onChange(of:category,initial:true) { withAnimation(.snappy(duration:0.25)) { tabs.scrollTo(category,anchor:.center) } } }.padding(.bottom,16)
         if category == "Playlists" {
             ForEach(playlists) { card in
                 Button { detail = card } label: {

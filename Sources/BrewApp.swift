@@ -58,7 +58,7 @@ struct Root: View {
                                     SecureField("Password",text:$password)
                                         .textContentType(.password).submitLabel(.go).focused($focus,equals:.pass).onSubmit { signIn() }
                                 }.padding()
-                            }.background(Color.mocha,in:RoundedRectangle(cornerRadius:18))
+                            }.multilineTextAlignment(.leading).background(Color.mocha,in:RoundedRectangle(cornerRadius:18))
                             Text("Had an account before usernames? Leave the username empty.").font(.brew(12.5)).foregroundStyle(Color.latte)
                             Button(action:signIn) {
                                 Text(p.busy ? "Opening Brew…" : "Sign in").font(.brew(17,"ExtraBold")).frame(maxWidth:.infinity).padding()

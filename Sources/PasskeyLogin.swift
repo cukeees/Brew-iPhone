@@ -4,7 +4,8 @@ import SwiftUI
 
 /// (1.0.1) Signing in with a passkey. The passkey belongs to cukees.com, so the iPhone's own sign-in window opens that page.
 /// Brew keeps a secret and shows the page only its fingerprint; the page hands back a code that works once, for a few
-/// minutes, and only together with that secret.
+/// minutes, and only together with that secret. (Another app could start the same page for itself; the person would still have to
+/// say yes to cukees.com with their face there. An https callback, iOS 17.4 and later, would rule that out too.)
 @MainActor final class PasskeyLogin:NSObject,ObservableObject,ASWebAuthenticationPresentationContextProviding {
     @Published var working = false
     private var window:ASWebAuthenticationSession?
