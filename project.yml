@@ -104,8 +104,24 @@ targets:
       path: Generated/Widgets.entitlements
       properties:
         com.apple.security.application-groups: [group.com.cukees.brew]
+  # (1.0.1) presses the real buttons in the simulator; never part of the app
+  BrewUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [UITests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cukees.brew.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Brew
+    dependencies:
+      - target: Brew
 schemes:
   Brew:
     build:
       targets:
         Brew: all
+    test:
+      targets: [BrewUITests]

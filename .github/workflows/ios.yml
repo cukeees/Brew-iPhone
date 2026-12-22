@@ -7,11 +7,11 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 permissions:
-  contents: read
+  contents: write # only for the pictures on the branch "screens"
 jobs:
   simulator:
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode 26.3 (the same as the TestFlight build)
@@ -61,6 +61,10 @@ jobs:
           capture Lyrics -player -lyrics
           capture Queue -player -queue
           capture Video -player -video
+          capture Checkup -checkup
+          capture Milk -brewLook milk -brewLookApplied milk
+          capture MilkPlayer -player -brewLook milk -brewLookApplied milk
+          for l in de fr es pt-PT; do capture "Home-$l" -AppleLanguages "($l)" -AppleLocale "$l"; capture "Settings-$l" -settings -AppleLanguages "($l)" -AppleLocale "$l"; done
           for file in brew-{tick,untick,sparkle,pop,whoosh}.wav Clock.mp4; do
             test -s "build/Build/Products/Debug-iphonesimulator/Brew.app/$file"
           done
@@ -73,8 +77,27 @@ jobs:
           wait "$recorder" || true
           xcrun simctl terminate "$device" com.cukees.brew
           test -s Screens/Motion.mp4
+      - name: Press the buttons
+        run: |
+          set -o pipefail
+          xcodebuild test -project Brew.xcodeproj -scheme Brew -destination "platform=iOS Simulator,id=$(xcrun simctl list devices booted -j | python3 -c 'import json,sys; print(next(d["udid"] for v in json.load(sys.stdin)["devices"].values() for d in v))')" -derivedDataPath build -resultBundlePath UITests.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|Test Case|passed|failed|XCTAssert" | tail -40
+      - name: Words to translate
+        if: always()
+        run: |
+          mkdir -p Screens
+          xcodebuild -exportLocalizations -project Brew.xcodeproj -localizationPath Loc -exportLanguage en > loc.log 2>&1 || tail -20 loc.log
+          find Loc -name "*.xliff" -exec cp {} Screens/en.xliff \; || true
+          xcrun xcresulttool export attachments --path UITests.xcresult --output-path Screens/ui || true
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: Brew-preview
           path: Screens/
           if-no-files-found: error
+      # the same pictures on the branch "screens", so they can be looked at with git alone
+      - name: Put the pictures on the screens branch
+        if: always()
+        run: |
+          rm -f Screens/*.mp4; cd Screens && git init -q -b screens && git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Screens of ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screens

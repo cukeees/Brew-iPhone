@@ -156,13 +156,28 @@ struct VinylCover:View {
 
 // ---------------- what's new ----------------
 struct WhatsNew:View {
-    static let version = "1.0"
+    static let version = "1.0.1"
+    /// someone who had Brew already sees what changed; a new person sees what Brew is
+    static var updating:Bool { UserDefaults.standard.string(forKey:"brewNews") != nil }
+    @State private var update = WhatsNew.updating
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var p:Player
     @State private var shown = false
     // 6.0 / iOS 1.0: Brew is a player for your own music files, the same app as cukees.com.
-    private var items:[(String,String,String)] {
-        var list:[(String,String,String)] = [
+    private var items:[(String,LocalizedStringKey,LocalizedStringKey)] {
+        if update {
+            return [
+                ("slider.horizontal.3","Your sound","Settings → Sound: more bass, warmer, clearer voices, and the same loudness for every song."),
+                ("waveform.circle.fill","Hey Siri, shuffle Brew","Siri and Shortcuts play your liked songs, everything shuffled, or one song by name."),
+                ("magnifyingglass","In the iPhone's search","Swipe down on the Home Screen and type a song, album or playlist."),
+                ("checklist","Library check","Settings → Library check finds missing covers and lyrics and songs you have twice. The same cover is kept once."),
+                ("quote.bubble.fill","Lyrics as a picture","Hold a song and choose Share lyrics as a picture."),
+                ("link","Share a playlist","A link with the names of the songs, never your files."),
+                ("sun.max.fill","Milk","A light look, and an app icon for every look."),
+                ("globe","New languages","Deutsch, Português, Français and Español.")
+            ]
+        }
+        var list:[(String,LocalizedStringKey,LocalizedStringKey)] = [
             ("folder.fill","Your music, your files","Brew plays the songs you own. Add files or whole folders from the Files app: MP3, M4A, FLAC, WAV and more."),
             ("text.quote","Lyrics that follow along",".lrc files with the same name come along and light up line by line. Synced lyrics from your PC show up here too."),
             ("arrow.triangle.2.circlepath","Synced across devices","Likes, plays, playlists and lyrics sync with your cukees.com account. The music itself stays on your devices, unless you host a listening session."),
@@ -184,7 +199,7 @@ struct WhatsNew:View {
                 BrewArt.image("cup").resizable().scaledToFit().frame(width:58,height:58)
                     .rotationEffect(.degrees(shown ? -5 : 5)).animation(.easeInOut(duration:1.2).repeatForever(),value:shown)
                 VStack(alignment:.leading,spacing:0) {
-                    Text("Welcome to Brew").font(.custom("BagelFatOne-Regular",size:34)).foregroundStyle(Color.rose)
+                    Text(update ? "New in Brew" : "Welcome to Brew").font(.custom("BagelFatOne-Regular",size:34)).foregroundStyle(Color.rose)
                     Link("cukees.com",destination:API.root).font(.brew(13,"ExtraBold")).tracking(2.2).foregroundStyle(Color.latte)
                 }
                 ForEach(Array(items.enumerated()),id:\.offset) { i,item in

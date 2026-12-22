@@ -138,6 +138,15 @@ struct Root: View {
                 }
                 return
             }
+            // (1.0.1) a shared list of songs: cukeesbrew://list/<id> (from cukees.com/p/<id>)
+            if route == "list", url.pathComponents.count > 1 {
+                let id = url.lastPathComponent
+                Task {
+                    for _ in 0..<60 where !p.signedIn { try? await Task.sleep(for:.milliseconds(250)) }
+                    if p.signedIn { await SongLists.shared.open(id,player:p) } else { p.message = String(localized:"Sign in first, then open the link again.") }
+                }
+                return
+            }
             guard ["home","search","liked","shuffle","lyrics"].contains(route) else { return }
             p.route = route
         }

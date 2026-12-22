@@ -61,7 +61,14 @@ private struct NowFace:View {
     var body:some View {
         Group {
             if let now = entry.snapshot?.now {
-                if family == .systemSmall { small(now) } else { medium(now) }
+                switch family {
+                case .accessoryInline: Label(now.title + " · " + now.artist,systemImage:now.playing ? "music.note" : "pause.fill")
+                case .accessoryRectangular: lock(now)
+                case .systemSmall: small(now)
+                default: medium(now)
+                }
+            } else if family == .accessoryInline || family == .accessoryRectangular {
+                Label("Open Brew and play a song",systemImage:"cup.and.saucer.fill")
             } else {
                 VStack(spacing:8) {
                     Image(systemName:"cup.and.saucer.fill").font(.system(size:30,weight:.bold)).foregroundStyle(nowPink)
@@ -71,14 +78,29 @@ private struct NowFace:View {
             }
         }
         .containerBackground(for:.widget) {
-            ZStack {
+            // on the Lock Screen the system draws its own background
+            if family != .accessoryInline && family != .accessoryRectangular { ZStack {
                 nowCoffee
                 if let file = entry.snapshot?.now?.cover, let url = BrewShared.imageFile(file), let image = UIImage(contentsOfFile:url.path) {
                     Image(uiImage:image).resizable().scaledToFill().blur(radius:22).opacity(0.55)
                 }
                 LinearGradient(colors:[.clear,nowCoffee.opacity(0.85)],startPoint:.top,endPoint:.bottom)
-            }
+            } }
         }
+    }
+    /// (1.0.1) the Lock Screen: the song and a play button
+    private func lock(_ now:BrewShared.Now) -> some View {
+        HStack(spacing:8) {
+            Button(intent:BrewTogglePlayback()) {
+                Image(systemName:now.playing ? "pause.fill" : "play.fill").font(.system(size:16,weight:.heavy)).frame(width:34,height:34)
+                    .background(.white.opacity(0.18),in:Circle())
+            }.buttonStyle(.plain).widgetAccentable()
+            VStack(alignment:.leading,spacing:1) {
+                Text(now.title).font(.system(size:14,weight:.heavy,design:.rounded)).lineLimit(1)
+                Text(now.artist).font(.system(size:12,weight:.semibold,design:.rounded)).opacity(0.75).lineLimit(1)
+            }
+            Spacer(minLength:0)
+        }.widgetURL(URL(string:"cukeesbrew://lyrics"))
     }
     private func small(_ now:BrewShared.Now) -> some View {
         VStack(alignment:.leading,spacing:6) {
@@ -154,7 +176,7 @@ struct BrewNowWidget:Widget {
         StaticConfiguration(kind:"BrewNow",provider:ShelfProvider()) { NowFace(entry:$0) }
             .configurationDisplayName("Now brewing")
             .description("The song that's playing, with play, pause and next.")
-            .supportedFamilies([.systemSmall,.systemMedium])
+            .supportedFamilies([.systemSmall,.systemMedium,.accessoryRectangular,.accessoryInline])
     }
 }
 struct BrewRecentWidget:Widget {

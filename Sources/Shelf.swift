@@ -112,6 +112,7 @@ struct Shelf: View {
             .fullScreenCover(isPresented: $expanded, onDismiss: { p.showLyrics = false }) {
                 NowPlaying().environmentObject(p)
             }
+            .modifier(ListSheets()) // (1.0.1) shared song lists
             .sheet(isPresented: $p.checkup) { CheckupSheet().environmentObject(p) } // (1.0.1)
             .sheet(isPresented: $news) { WhatsNew().environmentObject(p) }
             .onChange(of: p.friendsOpen) { if p.friendsOpen { p.friendsOpen = false; detail = nil; tab = .friends } } // (build 34) "Friends" anywhere goes to the tab
@@ -194,6 +195,7 @@ struct Shelf: View {
         if args.contains("-songs") { tab = .library; category = "Songs" }
         if args.contains("-settings") { tab = .settings }
         if args.contains("-search") { tab = .search }
+        if args.contains("-checkup") { tab = .settings; p.checkup = true }
         if args.contains("-library") { tab = .library }
         if args.contains("-player") { p.begin(p.songs,at:0,from:"New in Brew"); expanded = true }
         #endif
@@ -486,6 +488,7 @@ struct Shelf: View {
                         if !p.guest && !p.sample, card.id.hasPrefix("mix:"), let mix = p.mixes.first(where:{ "mix:" + $0.id == card.id }) {
                             Menu {
                                 Button("Rename",systemImage:"pencil") { renaming = mix }
+                                if !card.tracks.isEmpty { Button("Share as a song list",systemImage:"link") { Task { await SongLists.shared.share(mix,songs:card.tracks,player:p) } } }
                                 if card.tracks.count > 1 {   // (build 48)
                                     Button("Reorder songs",systemImage:"arrow.up.arrow.down") {
                                         let shown = card.tracks.map(\.id)

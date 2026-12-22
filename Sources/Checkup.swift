@@ -37,6 +37,8 @@ struct CheckupSheet:View {
     @State private var copies:Int?
     @State private var looking = false
     @State private var found = 0
+    @State private var drawing = false
+    @State private var painted = 0
     @State private var editing:Song?
     var body:some View {
         let twins = mine.twins
@@ -62,6 +64,11 @@ struct CheckupSheet:View {
                 }.listRowBackground(Color.mocha)
                 Section("No cover") {
                     if bare.isEmpty { row("checkmark.circle.fill","Every song has a cover",done:true) }
+                    else {
+                        Button { Task { await covers(bare) } } label: {
+                            Label(drawing ? "Looking… \(painted) found" : "Find covers for \(bare.count) songs",systemImage:"photo.badge.magnifyingglass").font(.brew(15,"ExtraBold")).foregroundStyle(Color.rose)
+                        }.disabled(drawing)
+                    }
                     ForEach(bare.prefix(60)) { s in Button { editing = s } label: { TrackLabel(song:s) } }
                 }.listRowBackground(Color.mocha)
                 Section("No lyrics") {
@@ -83,6 +90,25 @@ struct CheckupSheet:View {
     }
     private func row(_ icon:String,_ text:LocalizedStringKey,done:Bool) -> some View {
         Label { Text(text).font(.brew(15)) } icon: { if done { Image(systemName:icon).foregroundStyle(Color.rose) } else { ProgressView().tint(.rose) } }
+    }
+    /// Titles and artists go to cukees.com, which asks Deezer; only a sure match is taken.
+    private func covers(_ songs:[Song]) async {
+        drawing = true; painted = 0
+        let all = Array(songs.prefix(400))
+        for start in stride(from:0,to:all.count,by:8) {
+            if Task.isCancelled { break }
+            let part = Array(all[start..<min(start + 8,all.count)])
+            guard let data = try? await API.call("/api/covers",["items":part.map { ["title":$0.title,"artist":$0.artist] }]),
+                  let j = try? JSONSerialization.jsonObject(with:data) as? [String:Any], let urls = j["covers"] as? [Any] else { break }
+            for (s,u) in zip(part,urls) {
+                guard let u = u as? String, let big = u.replacingOccurrences(of:"/[0-9]+x[0-9]+-",with:"/1000x1000-",options:.regularExpression).addingPercentEncoding(withAllowedCharacters:.alphanumerics),
+                      let pic = try? await API.call("/api/cover-file?u=" + big), UIImage(data:pic) != nil else { continue }
+                await mine.edit(s.id,title:s.title,artist:s.artist,album:s.m.album ?? "",picture:pic)
+                painted += 1; p.applyOwn(changed:true)
+            }
+        }
+        drawing = false
+        p.note(String(localized:"\(painted) covers found"))
     }
     private func find(_ songs:[Song]) async {
         looking = true; found = 0
