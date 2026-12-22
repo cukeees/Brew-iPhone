@@ -34,6 +34,11 @@ def groups(project, rights, path, name):
 
 def prepare(root,with_widgets):
     project = pathlib.Path("project.yml").read_text()
+    # (1.0.1) the button tests only run in the simulator: they don't belong in the App Store project
+    start = project.index("  BrewUITests:\n"); project = project[:start] + project[project.index("\nschemes:",start) + 1:]
+    project = project.replace("    test:\n      targets: [BrewUITests]\n","")
+    if "BrewUITests" in project:
+        raise ValueError("The test target is still in the release project")
     bundle = "com.cukees.brew"
     team,uuid,prints,rights = load_profile(root,"profile",bundle)
     project = groups(project,rights,"Generated/Brew.entitlements","Brew")

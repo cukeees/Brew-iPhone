@@ -24,7 +24,7 @@ struct Sprinkles {
         remaining -= 1
         guard remaining <= 0 else { return nil }
         remaining = 2 + Int(random()*2)
-        return random() < 0.5 ? .pale : Color(brew:0xd7a98a)
+        return random() < 0.5 ? .pale : BrewLook.current == .milk ? Color(brew:0x96602f) : Color(brew:0xd7a98a) // readable on the light look too
     }
 }
 struct SongTitle:View {
