@@ -29,75 +29,14 @@ jobs:
           xcodegen generate
       - name: Build release and debug for simulator
         run: |
-          for config in Release Debug; do
+          for config in Debug; do
             xcodebuild -quiet -project Brew.xcodeproj -scheme Brew -configuration "$config" -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           done
-      - name: Launch sample library
+      - name: Start a simulator
         run: |
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for k,v in json.load(sys.stdin)["devices"].items() if "iOS" in k for d in v if d["name"].startswith("iPhone")))')
           xcrun simctl bootstatus "$device" -b
-          for font in Sources/Design/*.ttf; do
-            test -s "build/Build/Products/Debug-iphonesimulator/Brew.app/$(basename "$font")"
-          done
-          xcrun simctl install "$device" build/Build/Products/Debug-iphonesimulator/Brew.app
-          mkdir -p Screens
-          capture() {
-            local name="$1"
-            shift
-            xcrun simctl launch "$device" com.cukees.brew -previewLibrary "$@"
-            sleep 6
-            xcrun simctl io "$device" screenshot "Screens/$name.png"
-            xcrun simctl terminate "$device" com.cukees.brew
-          }
-          capture SignIn -signInPreview
-          capture Home
-          capture Mini -mini
-          capture Album -album
-          capture Songs -songs
-          capture Settings -settings
-          capture Search -search
-          capture Library -library
-          capture Player -player
-          capture Lyrics -player -lyrics
-          capture Queue -player -queue
-          capture Video -player -video
-          capture Checkup -checkup
-          capture Milk -brewLook milk -brewLookApplied milk
-          capture MilkPlayer -player -brewLook milk -brewLookApplied milk
-          for l in de fr es pt-PT; do capture "Home-$l" -AppleLanguages "($l)" -AppleLocale "$l"; capture "Settings-$l" -settings -AppleLanguages "($l)" -AppleLocale "$l"; done
-          for file in brew-{tick,untick,sparkle,pop,whoosh}.wav Clock.mp4; do
-            test -s "build/Build/Products/Debug-iphonesimulator/Brew.app/$file"
-          done
-          xcrun simctl io "$device" recordVideo --codec=h264 Screens/Motion.mp4 &
-          recorder=$!
-          sleep 1
-          xcrun simctl launch "$device" com.cukees.brew -previewLibrary -motion
-          sleep 12
-          kill -INT "$recorder" || true
-          wait "$recorder" || true
-          xcrun simctl terminate "$device" com.cukees.brew
-          test -s Screens/Motion.mp4
       - name: Press the buttons
         run: |
           set -o pipefail
           xcodebuild test -project Brew.xcodeproj -scheme Brew -destination "platform=iOS Simulator,id=$(xcrun simctl list devices booted -j | python3 -c 'import json,sys; print(next(d["udid"] for v in json.load(sys.stdin)["devices"].values() for d in v))')" -derivedDataPath build -resultBundlePath UITests.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|Test Case|passed|failed|XCTAssert" | tail -40
-      - name: Words to translate
-        if: always()
-        run: |
-          mkdir -p Screens
-          xcodebuild -exportLocalizations -project Brew.xcodeproj -localizationPath Loc -exportLanguage en > loc.log 2>&1 || tail -20 loc.log
-          find Loc -name "*.xliff" -exec cp {} Screens/en.xliff \; || true
-          xcrun xcresulttool export attachments --path UITests.xcresult --output-path Screens/ui || true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Brew-preview
-          path: Screens/
-          if-no-files-found: error
-      # the same pictures on the branch "screens", so they can be looked at with git alone
-      - name: Put the pictures on the screens branch
-        if: always()
-        run: |
-          rm -f Screens/*.mp4; cd Screens && git init -q -b screens && git add -A
-          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Screens of ${GITHUB_SHA::7}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screens

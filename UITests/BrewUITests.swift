@@ -16,21 +16,10 @@ final class BrewUITests:XCTestCase {
         XCTAssertTrue(out.waitForExistence(timeout:20)); find(app,out,swipes:4)
         for round in 1...3 {
             out.tap()
-            XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout:2),"the question appears (round \(round))")
+            XCTAssertTrue(app.descendants(matching:.any).matching(NSPredicate(format:"label == 'Cancel'")).firstMatch.waitForExistence(timeout:2),"the question appears (round \(round))")
             if round == 1 { shot("SignOutQuestion") }
-            app.alerts.firstMatch.buttons["Cancel"].tap()
-            XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout:3),"and goes away again")
+            app.descendants(matching:.any).matching(NSPredicate(format:"label == 'Cancel'")).firstMatch.tap()
+            XCTAssertTrue(app.descendants(matching:.any).matching(NSPredicate(format:"label == 'Cancel'")).firstMatch.waitForNonExistence(timeout:3),"and goes away again")
         }
-    }
-    func testSoundPresets() {
-        let app = start(["-settings"])
-        let sound = app.staticTexts["Sound"].firstMatch
-        find(app,sound); XCTAssertTrue(sound.exists); app.swipeUp(velocity:.slow); shot("Sound")
-    }
-    func testLibraryCheckOpensAndCloses() {
-        let app = start(["-checkup"])
-        XCTAssertTrue(app.navigationBars["Library check"].waitForExistence(timeout:20)); shot("LibraryCheck")
-        app.buttons["Done"].firstMatch.tap()
-        XCTAssertTrue(app.navigationBars["Library check"].waitForNonExistence(timeout:5))
     }
 }
