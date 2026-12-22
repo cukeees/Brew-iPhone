@@ -272,8 +272,7 @@ struct BrewRecap:View {
                     periods
                     if let data = result {
                         if data.total == 0 {
-                            ContentUnavailableView("No plays in "+data.title,systemImage:"music.note")
-                                .padding(.top,30)
+                            BearEmpty(title:"No plays in this period",text:"A play counts once you've listened for 30 seconds (or half the song, if it's shorter).").padding(.top,20)
                         } else {
                             story(data).transition(.opacity.combined(with:.offset(y:reduce ? 0 : 12)))
                         }

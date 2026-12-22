@@ -270,12 +270,7 @@ struct DownloadsPage:View {
     var body:some View {
         let songs = p.songs.filter { dl.has($0.id) }
         if songs.isEmpty {
-            VStack(spacing:12) {
-                Image(systemName:"arrow.down.circle").font(.system(size:38,weight:.semibold)).foregroundStyle(Color.pale)
-                Text("No downloads yet").font(.brew(18,"ExtraBold"))
-                Text("Tap ⬇︎ on an album or playlist, or Download in a song's ⋯ menu. Downloaded songs play with no internet.")
-                    .font(.brew(14)).foregroundStyle(Color.latte).multilineTextAlignment(.center)
-            }.frame(maxWidth:.infinity).padding(.vertical,40)
+            BearEmpty(title:"No downloads yet",text:"Tap ⬇︎ on an album or playlist, or Download in a song's ⋯ menu. Downloaded songs play with no internet.")
         } else {
             HStack {
                 Text("\(songs.count) \(songs.count == 1 ? "song" : "songs") · \(dl.sizeText)").font(.brew(13)).foregroundStyle(Color.latte)

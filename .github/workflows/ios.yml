@@ -57,6 +57,7 @@ jobs:
           capture Settings -settings
           capture Search -search
           capture Library -library
+          capture Charts -charts
           capture Player -player
           capture Lyrics -player -lyrics
           capture Queue -player -queue

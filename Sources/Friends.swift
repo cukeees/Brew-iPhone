@@ -264,7 +264,7 @@ struct FriendsScreen:View {
             }
         }
         heading("Friends",d.friends.isEmpty ? nil : d.friends.count)
-        if d.friends.isEmpty { Text("No friends yet. Ask a friend for their Brew username.").font(.brew(14)).foregroundStyle(Color.latte) }
+        if d.friends.isEmpty { BearEmpty(title:"No friends yet",text:"Ask a friend for their Brew username.") }
         ForEach(d.friends) { f in
             // (build 32) the whole row is one button (no button inside a link, which sometimes swallowed the tap)
             Button { path.append(f.username) } label: {

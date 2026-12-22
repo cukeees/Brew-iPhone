@@ -193,6 +193,7 @@ struct Shelf: View {
         if args.contains("-mini") { p.begin(p.songs,at:1,from:"Recently played") }
         if args.contains("-album") { detail = p.catalog.albums.first }
         if args.contains("-songs") { tab = .library; category = "Songs" }
+        if args.contains("-charts") { tab = .library; category = "Charts" }
         if args.contains("-settings") { tab = .settings }
         if args.contains("-search") { tab = .search }
         if args.contains("-checkup") { tab = .settings; p.checkup = true }
@@ -537,7 +538,7 @@ struct Shelf: View {
                 }
             } else {
                 if card.tracks.isEmpty && card.id.hasPrefix("mix:") {
-                    Text("No songs yet. Tap ••• next to any song and choose Add to playlist.").font(.brew(14)).foregroundStyle(Color.latte).padding(.top,8)
+                    BearEmpty(title:"No songs yet",text:"Tap ••• next to any song and choose Add to playlist.")
                 }
                 SongRows(tracks:card.tracks,label:card.name,entrance:true,numbered:card.id.hasPrefix("album:"))
                     .environment(\.brewMix,card.id.hasPrefix("mix:") ? String(card.id.dropFirst(4)) : nil)

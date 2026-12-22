@@ -14,6 +14,7 @@ struct QueuePage:View {
                             HStack {
                                 heading("Up next")
                                 Spacer()
+                                if !p.guest && !p.sample { Button { saveQueue() } label: { Text("Save as playlist").font(.brew(13,"Bold")).foregroundStyle(Color.pale).padding(.top,6) }.padding(.trailing,14) }
                                 Button { withAnimation(.snappy(duration:0.25)) { p.clearUpcoming() } } label: { Text("Clear").font(.brew(13,"Bold")).foregroundStyle(Color.pale).padding(.top,6) }
                             }
                         }
@@ -28,6 +29,12 @@ struct QueuePage:View {
                 }.padding(.vertical,10)
             }.onChange(of:p.index,initial:true) { proxy.scrollTo("current",anchor:.top) }
         }
+    }
+    /// (1.0.1) the song that plays and everything after it, kept as a playlist
+    private func saveQueue() {
+        var seen = Set<String>()
+        let ids = p.queue.dropFirst(p.index).map(\.id).filter { seen.insert($0).inserted }, day = Date().formatted(.dateTime.day().month(.wide))
+        Task { if let mix = await p.createPlaylist(String(format:L("Queue of %@"),day),including:ids) { p.note(String(format:L("Saved as “%@”"),mix.name)) } }
     }
     func heading(_ name:String) -> some View {
         Text(name).font(.brew(17,"ExtraBold")).foregroundStyle(Color.cream).padding(.top,6)

@@ -124,7 +124,7 @@ struct LibraryPage:View {
                 }
             }
             let cards = category == "Artists" ? p.catalog.artists : albums
-            if cards.isEmpty { Text("No \(category.lowercased()) yet").foregroundStyle(Color.latte) }
+            if cards.isEmpty { BearEmpty(title:category == "Artists" ? "No artists yet" : "No albums yet",text:"They show up here as soon as you add songs.") }
             LazyVGrid(columns:[GridItem(.adaptive(minimum:136),spacing:14)],spacing:18) {
                 ForEach(cards) { card in
                     Button { detail = card } label: { Tile(song:card.faceSong,name:card.name,subtitle:card.subtitle,round:card.round) }
@@ -196,7 +196,7 @@ struct SearchPage:View {
                 }
             }
         } else if !searching && songs.isEmpty && artists.isEmpty && albums.isEmpty {
-            ContentUnavailableView.search(text:q)
+            BearEmpty(title:"Nothing found",text:"Try fewer letters, or another spelling.")
         }
     }
     func searchLyrics(_ q:String) async {

@@ -53,12 +53,13 @@ struct Song: Identifiable, Decodable {
     static func main(_ value:String) -> String? { all(value).first }
     // Every artist on the tag: "slayr, lucy bedroque" → slayr and lucy bedroque; "X feat. Y" → X and Y.
     // Names that contain "&" but are one artist stay together (like the web's ONE_ARTIST list).
-    static let oneArtist = ["Them & I"]
+    static let oneArtist = ["Them & I", "Tyler, The Creator", "Earth, Wind & Fire", "Simon & Garfunkel", "Florence + The Machine", "Florence & The Machine", "Mumford & Sons", "Hall & Oates", "Daryl Hall & John Oates", "Kool & The Gang", "Nick Cave & The Bad Seeds", "Bob Marley & The Wailers", "Crosby, Stills, Nash & Young", "Crosby, Stills & Nash", "Emerson, Lake & Palmer", "Blood, Sweat & Tears", "Peter, Paul & Mary", "Peter, Paul and Mary", "Captain & Tennille", "Ike & Tina Turner", "Sam & Dave", "Belle & Sebastian", "Iron & Wine", "Angus & Julia Stone", "Matt & Kim", "Chase & Status", "Above & Beyond", "Dan + Shay", "Brooks & Dunn", "Big & Rich", "Eric B. & Rakim", "Jack & Jack", "Huey Lewis & The News", "Derek & The Dominos", "Prince & The Revolution", "Joan Jett & The Blackhearts", "KC & The Sunshine Band", "Sly & The Family Stone", "Gladys Knight & The Pips", "Smokey Robinson & The Miracles", "Marina & The Diamonds", "Nico & Vinz", "Siouxsie & The Banshees", "Echo & The Bunnymen", "Hootie & The Blowfish", "Bill Haley & His Comets", "Milk & Bone", "Now, Now", "Seals & Crofts", "Zager & Evans"]
+    private static let oneArtistPattern = "(?i)(?<![\\p{L}\\p{N}])(?:" + oneArtist.map { NSRegularExpression.escapedPattern(for:$0) }.joined(separator:"|") + "|[^,;&+]+ & (?:co|sons|daughters|company|his orchestra))(?![\\p{L}\\p{N}])"
     static func all(_ value:String) -> [String] {
         var text = value
         var kept = [String]()
-        for name in oneArtist {
-            while let r = text.range(of:name,options:.caseInsensitive) {
+        if text.contains(where:{ $0 == "&" || $0 == "," || $0 == "+" }) {
+            while let r = text.range(of:oneArtistPattern,options:.regularExpression) {
                 kept.append(String(text[r]))
                 text.replaceSubrange(r,with:"\u{2}\(kept.count-1)\u{2}")
             }

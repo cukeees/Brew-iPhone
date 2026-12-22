@@ -38,7 +38,7 @@ struct ChartsPage:View {
             if !p.preview && !p.visitor { FriendsLink() } // (6.7) friends and their charts replace the community chart
             if p.own { SectionTitle(title:"All time") } else { ranges }
             if let data {
-                if data.songs.isEmpty { empty } else { charts(data) }
+                if data.songs.isEmpty { empty; calendar } else { charts(data) }
             } else if let errorText {
                 VStack(spacing:12) {
                     Text(errorText).multilineTextAlignment(.center).foregroundStyle(Color.latte)
@@ -53,6 +53,14 @@ struct ChartsPage:View {
     }
 
     private func load() async {
+        #if DEBUG
+        if p.preview {
+            let now = Date().timeIntervalSince1970*1000
+            let rows:[[Any]] = p.songs.enumerated().map { i,s in let t = (0..<330).filter { ($0*7+i*5) % (4+i) == 0 }.map { now-Double($0)*86400_000 }; return [s.id,t.count,t] }
+            if let raw = try? JSONSerialization.data(withJSONObject:["id":0,"rows":rows] as [String:Any]) { log = try? JSONDecoder().decode(ChartLog.self,from:raw); regrow() }
+            return
+        }
+        #endif
         guard let id = p.accountID else { errorText = "Sign in and refresh your library to see your charts."; return }
         do {
             let raw:Data
@@ -100,17 +108,19 @@ struct ChartsPage:View {
         }.padding(.bottom,16)
     }
 
+    // (1.0.1) the year as squares; plays without a date (counted before Brew kept dates) aren't in it
+    @ViewBuilder private var calendar:some View {
+        let days = log.map(ListenCalendar.days) ?? [:]
+        if !days.isEmpty { SectionTitle(title:"Your year of listening"); ListenCalendar(days:days) }
+    }
+
     private var empty:some View {
-        VStack(spacing:10) {
-            Image(systemName:"chart.bar.fill").font(.system(size:38)).foregroundStyle(Color.rose.opacity(0.8))
-            Text(p.own || range == .all ? "No plays yet" : "No plays in this period").font(.brew(18,"ExtraBold"))
-            Text("A play counts once you've listened for 30 seconds (or half the song, if it's shorter).")
-                .font(.brew(14)).foregroundStyle(Color.latte).multilineTextAlignment(.center)
-        }.frame(maxWidth:.infinity).padding(.vertical,44).padding(.horizontal,20)
+        BearEmpty(title:p.own || range == .all ? "No plays yet" : "No plays in this period",text:"A play counts once you've listened for 30 seconds (or half the song, if it's shorter).")
     }
 
     @ViewBuilder private func charts(_ d:ChartsData) -> some View {
         stats(d)
+        calendar
         SectionTitle(title:"Top 10 songs")
         let top = d.songs.map(\.song)
         let most = max(1,d.songs.first?.plays ?? 1)

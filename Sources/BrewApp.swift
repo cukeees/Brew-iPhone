@@ -64,6 +64,7 @@ struct Root: View {
                                 Text(p.busy ? "Opening Brew…" : "Sign in").font(.brew(17,"ExtraBold")).frame(maxWidth:.infinity).padding()
                                     .background(Color.rose,in:Capsule()).foregroundStyle(Color.roast)
                             }.disabled(password.isEmpty || p.busy)
+                            PasskeyButton()
                             // (6.4) forgot password: a recovery code on cukees.com sets a new one
                             Button { inApp = URL(string:"https://cukees.com/login?app=ios#forgot")! } label: {
                                 Text("Forgot your password?").font(.brew(14,"Bold")).underline()

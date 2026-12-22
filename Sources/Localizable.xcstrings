@@ -2003,6 +2003,35 @@
     }
    }
   },
+  "Ask a friend for their Brew username.": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frag einen Freund nach seinem Brew-Benutzernamen."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pede a um amigo o nome de utilizador dele no Brew."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Demande à un ami son nom d’utilisateur Brew."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pídele a un amigo su nombre de usuario de Brew."
+     }
+    }
+   }
+  },
   "Asked": {
    "extractionState": "manual",
    "localizations": {
@@ -7577,6 +7606,64 @@
     }
    }
   },
+  "No albums yet": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noch keine Alben"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ainda não há álbuns"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas encore d’albums"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aún no hay álbumes"
+     }
+    }
+   }
+  },
+  "No artists yet": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noch keine Künstler"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ainda não há artistas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas encore d’artistes"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aún no hay artistas"
+     }
+    }
+   }
+  },
   "No cover": {
    "extractionState": "manual",
    "localizations": {
@@ -7660,6 +7747,35 @@
      "stringUnit": {
       "state": "translated",
       "value": "Sin duplicados"
+     }
+    }
+   }
+  },
+  "No friends yet": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noch keine Freunde"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ainda não tens amigos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas encore d’amis"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aún no tienes amigos"
      }
     }
    }
@@ -7838,6 +7954,35 @@
     }
    }
   },
+  "No songs yet": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noch keine Songs"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ainda não há músicas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas encore de titres"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aún no hay canciones"
+     }
+    }
+   }
+  },
   "No songs yet. Tap ••• next to any song and choose Add to playlist.": {
    "extractionState": "manual",
    "localizations": {
@@ -7979,6 +8124,35 @@
      "stringUnit": {
       "state": "translated",
       "value": "Aún no se cuece nada"
+     }
+    }
+   }
+  },
+  "Nothing found": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nichts gefunden"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nada encontrado"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rien trouvé"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se encontró nada"
      }
     }
    }
@@ -9085,6 +9259,35 @@
     }
    }
   },
+  "Play this day": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diesen Tag abspielen"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tocar este dia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lire cette journée"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reproducir este día"
+     }
+    }
+   }
+  },
   "Play top songs": {
    "extractionState": "manual",
    "localizations": {
@@ -9731,6 +9934,35 @@
      "stringUnit": {
       "state": "translated",
       "value": "Escucha privada: mientras está activa, nada de lo que pones se muestra ni se cuenta."
+     }
+    }
+   }
+  },
+  "Queue of %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Warteschlange vom %@"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fila de %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "File du %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cola del %@"
      }
     }
    }
@@ -10895,6 +11127,35 @@
     }
    }
   },
+  "Save as playlist": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Als Playlist sichern"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardar como playlist"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enregistrer en playlist"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardar como playlist"
+     }
+    }
+   }
+  },
   "Save queue as playlist": {
    "extractionState": "manual",
    "localizations": {
@@ -10920,6 +11181,35 @@
      "stringUnit": {
       "state": "translated",
       "value": "Guardar la cola como playlist"
+     }
+    }
+   }
+  },
+  "Saved as “%@”": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gesichert als „%@“"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardado como “%@”"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enregistré sous « %@ »"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardado como “%@”"
      }
     }
    }
@@ -12142,6 +12432,35 @@
     }
    }
   },
+  "Sign in with a passkey": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mit Passkey anmelden"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entrar com uma chave de acesso"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se connecter avec une clé d’accès"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entrar con una llave de acceso"
+     }
+    }
+   }
+  },
   "Sign in with your own account to make playlists.": {
    "extractionState": "manual",
    "localizations": {
@@ -13070,6 +13389,35 @@
     }
    }
   },
+  "Tap ••• next to any song and choose Add to playlist.": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tippe neben einem Song auf ••• und wähle „Zur Playlist hinzufügen“."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toca em ••• ao lado de uma música e escolhe Adicionar à playlist."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Touche ••• à côté d’un titre et choisis Ajouter à une playlist."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toca ••• junto a una canción y elige Añadir a la playlist."
+     }
+    }
+   }
+  },
   "Tap ⬇︎ on an album or playlist, or Download in a song's ⋯ menu. Downloaded songs play with no internet.": {
    "extractionState": "manual",
    "localizations": {
@@ -13472,6 +13820,35 @@
      "stringUnit": {
       "state": "translated",
       "value": "Esta persona se guarda sus listas."
+     }
+    }
+   }
+  },
+  "They show up here as soon as you add songs.": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sie erscheinen hier, sobald du Songs hinzufügst."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aparecem aqui assim que adicionares músicas."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ils apparaissent ici dès que tu ajoutes des titres."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aparecen aquí en cuanto añadas canciones."
      }
     }
    }
@@ -13994,6 +14371,35 @@
      "stringUnit": {
       "state": "translated",
       "value": "Reintentar"
+     }
+    }
+   }
+  },
+  "Try fewer letters, or another spelling.": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Versuch weniger Buchstaben oder eine andere Schreibweise."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tenta com menos letras ou outra grafia."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Essaie moins de lettres ou une autre orthographe."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prueba con menos letras u otra forma de escribirlo."
      }
     }
    }
@@ -15367,6 +15773,35 @@
     }
    }
   },
+  "Your year of listening": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Musikjahr"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O teu ano de música"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton année en musique"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu año de música"
+     }
+    }
+   }
+  },
   "afternoon": {
    "extractionState": "manual",
    "localizations": {
@@ -15392,6 +15827,93 @@
      "stringUnit": {
       "state": "translated",
       "value": "buenas tardes"
+     }
+    }
+   }
+  },
+  "best day": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "bester Tag"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "melhor dia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "meilleur jour"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mejor día"
+     }
+    }
+   }
+  },
+  "days in a row": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tage am Stück"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dias seguidos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jours d’affilée"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "días seguidos"
+     }
+    }
+   }
+  },
+  "days with music": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tage mit Musik"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dias com música"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jours avec musique"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "días con música"
      }
     }
    }
