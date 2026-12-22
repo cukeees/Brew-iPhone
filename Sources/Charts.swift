@@ -56,7 +56,12 @@ struct ChartsPage:View {
         #if DEBUG
         if p.preview {
             let now = Date().timeIntervalSince1970*1000
-            let rows:[[Any]] = p.songs.enumerated().map { i,s in let t = (0..<330).filter { ($0*7+i*5) % (4+i) == 0 }.map { now-Double($0)*86400_000 }; return [s.id,t.count,t] }
+            var rows = [[Any]]()
+            for (i,s) in p.songs.enumerated() {
+                var times = [Double]()
+                for d in 0..<330 where (d*7 + i*5) % (4 + i) == 0 { times.append(now - Double(d)*86400000.0) }
+                rows.append([s.id,times.count,times])
+            }
             if let raw = try? JSONSerialization.data(withJSONObject:["id":0,"rows":rows] as [String:Any]) { log = try? JSONDecoder().decode(ChartLog.self,from:raw); regrow() }
             return
         }
