@@ -1,0 +1,3670 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 http://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd">
+  <file original="Generated/en.lproj/Widgets-InfoPlist.strings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Brew</source>
+        <target>Brew</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>BrewWidgets</source>
+        <target>BrewWidgets</target>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Sources/AppShortcuts.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="Pause ${applicationName}" xml:space="preserve">
+        <source>
+          <mrk mtype="x-set" mid="0">Pause ${applicationName}</mrk>
+          <mrk mtype="x-set" mid="1">Play or pause ${applicationName}</mrk>
+        </source>
+        <target state="translated">
+          <mrk mtype="x-set" mid="0">Pause ${applicationName}</mrk>
+          <mrk mtype="x-set" mid="1">Play or pause ${applicationName}</mrk>
+        </target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play ${song} in ${applicationName}" xml:space="preserve">
+        <source>
+          <mrk mtype="x-set" mid="0">Play ${song} in ${applicationName}</mrk>
+        </source>
+        <target state="translated">
+          <mrk mtype="x-set" mid="0">Play ${song} in ${applicationName}</mrk>
+        </target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play my liked songs in ${applicationName}" xml:space="preserve">
+        <source>
+          <mrk mtype="x-set" mid="0">Play my liked songs in ${applicationName}</mrk>
+          <mrk mtype="x-set" mid="1">Play my favourites in ${applicationName}</mrk>
+        </source>
+        <target state="translated">
+          <mrk mtype="x-set" mid="0">Play my liked songs in ${applicationName}</mrk>
+          <mrk mtype="x-set" mid="1">Play my favourites in ${applicationName}</mrk>
+        </target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shuffle ${applicationName}" xml:space="preserve">
+        <source>
+          <mrk mtype="x-set" mid="0">Shuffle ${applicationName}</mrk>
+          <mrk mtype="x-set" mid="1">Shuffle my music in ${applicationName}</mrk>
+        </source>
+        <target state="translated">
+          <mrk mtype="x-set" mid="0">Shuffle ${applicationName}</mrk>
+          <mrk mtype="x-set" mid="1">Shuffle my music in ${applicationName}</mrk>
+        </target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Sources/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>Brew</source>
+        <target state="new">Brew</target>
+        <note>Bundle name</note>
+      </trans-unit>
+      <trans-unit id="NSCameraUsageDescription" xml:space="preserve">
+        <source>Brew doesn't use your camera. The library Brew uses for listening together can work with cameras, so Apple asks for this text, but Brew never turns the camera on.</source>
+        <target state="translated">Brew doesn't use your camera. The library Brew uses for listening together can work with cameras, so Apple asks for this text, but Brew never turns the camera on.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="NSLocalNetworkUsageDescription" xml:space="preserve">
+        <source>Brew receives music from your computer over your home Wi-Fi when you choose Copy from computer. Nothing is sent to the internet.</source>
+        <target state="translated">Brew receives music from your computer over your home Wi-Fi when you choose Copy from computer. Nothing is sent to the internet.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="NSMicrophoneUsageDescription" xml:space="preserve">
+        <source>Brew doesn't record you. When you listen together, Brew sends the music that's playing, never your microphone.</source>
+        <target state="translated">Brew doesn't record you. When you listen together, Brew sends the music that's playing, never your microphone.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Synced lyrics" xml:space="preserve">
+        <source>Synced lyrics</source>
+        <target state="translated">Synced lyrics</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Sources/Localizable.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.3" build-num="17C529"/>
+    </header>
+    <body>
+      <trans-unit id="" xml:space="preserve">
+        <source/>
+        <target state="new"/>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%1$@ reacted %2$@ to “%3$@”" xml:space="preserve">
+        <source>%1$@ reacted %2$@ to “%3$@”</source>
+        <target state="new">%1$@ reacted %2$@ to “%3$@”</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%1$@ wants a duel: “%2$@”" xml:space="preserve">
+        <source>%1$@ wants a duel: “%2$@”</source>
+        <target state="new">%1$@ wants a duel: “%2$@”</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@" xml:space="preserve">
+        <source>%@</source>
+        <target state="new">%@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ look, %@" xml:space="preserve">
+        <source>%1$@ look, %2$@</source>
+        <target state="translated">%1$@ look, %2$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ of %@ used · %@ free" xml:space="preserve">
+        <source>%1$@ of %2$@ used · %3$@ free</source>
+        <target state="translated">%1$@ of %2$@ used · %3$@ free</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ opened a room. Join and listen along." xml:space="preserve">
+        <source>%@ opened a room. Join and listen along.</source>
+        <target state="new">%@ opened a room. Join and listen along.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ wants to be your friend" xml:space="preserve">
+        <source>%@ wants to be your friend</source>
+        <target state="new">%@ wants to be your friend</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · %@&#10;%@" xml:space="preserve">
+        <source>%1$@ · %2$@
+%3$@</source>
+        <target state="new">%1$@ · %2$@
+%3$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ — %@" xml:space="preserve">
+        <source>%1$@ — %2$@</source>
+        <target state="new">%1$@ — %2$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld" xml:space="preserve">
+        <source>%lld</source>
+        <target state="new">%lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld %@ in your cloud" xml:space="preserve">
+        <source>%1$lld %2$@ in your cloud</source>
+        <target state="translated">%1$lld %2$@ in your cloud</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld %@ on this iPhone" xml:space="preserve">
+        <source>%1$lld %2$@ on this iPhone</source>
+        <target state="translated">%1$lld %2$@ on this iPhone</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld %@ · %@" xml:space="preserve">
+        <source>%1$lld %2$@ · %3$@</source>
+        <target state="new">%1$lld %2$@ · %3$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld / %lld" xml:space="preserve">
+        <source>%1$lld / %2$lld</source>
+        <target state="new">%1$lld / %2$lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld VERSIONS" xml:space="preserve">
+        <source>%lld VERSIONS</source>
+        <target state="new">%lld VERSIONS</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld covers are stored more than once. Songs with the same picture can share one; the sharpest stays." xml:space="preserve">
+        <source>%lld covers are stored more than once. Songs with the same picture can share one; the sharpest stays.</source>
+        <target state="new">%lld covers are stored more than once. Songs with the same picture can share one; the sharpest stays.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld covers found" xml:space="preserve">
+        <source>%lld covers found</source>
+        <target state="new">%lld covers found</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld covers now share a picture." xml:space="preserve">
+        <source>%lld covers now share a picture.</source>
+        <target state="new">%lld covers now share a picture.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld lyrics found" xml:space="preserve">
+        <source>%lld lyrics found</source>
+        <target state="new">%lld lyrics found</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld minutes" xml:space="preserve">
+        <source>%lld minutes</source>
+        <target state="new">%lld minutes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld" xml:space="preserve">
+        <source>%1$lld of %2$lld</source>
+        <target state="translated">%1$lld of %2$lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld playlists" xml:space="preserve">
+        <source>%lld playlists</source>
+        <target state="new">%lld playlists</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld plays" xml:space="preserve">
+        <source>%lld plays</source>
+        <target state="new">%lld plays</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld seconds" xml:space="preserve">
+        <source>%lld seconds</source>
+        <target state="new">%lld seconds</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld songs" xml:space="preserve">
+        <source>%lld songs</source>
+        <target state="new">%lld songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld songs couldn't be copied." xml:space="preserve">
+        <source>%lld songs couldn't be copied.</source>
+        <target state="new">%lld songs couldn't be copied.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld songs in both your libraries" xml:space="preserve">
+        <source>%lld songs in both your libraries</source>
+        <target state="new">%lld songs in both your libraries</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld unavailable on this device" xml:space="preserve">
+        <source>%lld unavailable on this device</source>
+        <target state="new">%lld unavailable on this device</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld%%" xml:space="preserve">
+        <source>%lld%%</source>
+        <target state="new">%lld%%</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld. %@ · %@" xml:space="preserve">
+        <source>%1$lld. %2$@ · %3$@</source>
+        <target state="new">%1$lld. %2$@ · %3$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%llds" xml:space="preserve">
+        <source>%llds</source>
+        <target state="new">%llds</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="+%lld" xml:space="preserve">
+        <source>+%lld</source>
+        <target state="new">+%lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id=".lrc files with the same name come along and light up line by line. Synced lyrics from your PC show up here too." xml:space="preserve">
+        <source>.lrc files with the same name come along and light up line by line. Synced lyrics from your PC show up here too.</source>
+        <target state="new">.lrc files with the same name come along and light up line by line. Synced lyrics from your PC show up here too.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 day" xml:space="preserve">
+        <source>1 day</source>
+        <target state="new">1 day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 hour" xml:space="preserve">
+        <source>1 hour</source>
+        <target state="new">1 hour</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 play" xml:space="preserve">
+        <source>1 play</source>
+        <target state="new">1 play</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 playlist" xml:space="preserve">
+        <source>1 playlist</source>
+        <target state="new">1 playlist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="1 song" xml:space="preserve">
+        <source>1 song</source>
+        <target state="new">1 song</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="2 VERSIONS" xml:space="preserve">
+        <source>2 VERSIONS</source>
+        <target state="new">2 VERSIONS</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="7 days" xml:space="preserve">
+        <source>7 days</source>
+        <target state="new">7 days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="8 hours" xml:space="preserve">
+        <source>8 hours</source>
+        <target state="new">8 hours</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="8 to 128 characters. Don't reuse a password from another site." xml:space="preserve">
+        <source>8 to 128 characters. Don't reuse a password from another site.</source>
+        <target state="new">8 to 128 characters. Don't reuse a password from another site.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="10,000 is every syllable hit perfectly." xml:space="preserve">
+        <source>10,000 is every syllable hit perfectly.</source>
+        <target state="new">10,000 is every syllable hit perfectly.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="12 months" xml:space="preserve">
+        <source>12 months</source>
+        <target state="new">12 months</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="30 days" xml:space="preserve">
+        <source>30 days</source>
+        <target state="new">30 days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="@%@ can't right now" xml:space="preserve">
+        <source>@%@ can't right now</source>
+        <target state="new">@%@ can't right now</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="@%@ doesn't have that song" xml:space="preserve">
+        <source>@%@ doesn't have that song</source>
+        <target state="new">@%@ doesn't have that song</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="@%@ is listening" xml:space="preserve">
+        <source>@%@ is listening</source>
+        <target state="new">@%@ is listening</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="@%@ left the duel" xml:space="preserve">
+        <source>@%@ left the duel</source>
+        <target state="new">@%@ left the duel</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="@%@ wants a duel" xml:space="preserve">
+        <source>@%@ wants a duel</source>
+        <target state="new">@%@ wants a duel</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="@%@'s session" xml:space="preserve">
+        <source>@%@'s session</source>
+        <target state="new">@%@'s session</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A draw!" xml:space="preserve">
+        <source>A draw!</source>
+        <target state="new">A draw!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A friend opens a room" xml:space="preserve">
+        <source>A friend opens a room</source>
+        <target state="new">A friend opens a room</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A light look, and an app icon for every look." xml:space="preserve">
+        <source>A light look, and an app icon for every look.</source>
+        <target state="new">A light look, and an app icon for every look.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A line about you" xml:space="preserve">
+        <source>A line about you</source>
+        <target state="new">A line about you</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A line or two about you" xml:space="preserve">
+        <source>A line or two about you</source>
+        <target state="new">A line or two about you</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A link with the names of the songs, never your files." xml:space="preserve">
+        <source>A link with the names of the songs, never your files.</source>
+        <target state="new">A link with the names of the songs, never your files.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A play counts once you've listened for 30 seconds (or half the song, if it's shorter)." xml:space="preserve">
+        <source>A play counts once you've listened for 30 seconds (or half the song, if it's shorter).</source>
+        <target state="new">A play counts once you've listened for 30 seconds (or half the song, if it's shorter).</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A session ends after 15 minutes with nobody else in it." xml:space="preserve">
+        <source>A session ends after 15 minutes with nobody else in it.</source>
+        <target state="new">A session ends after 15 minutes with nobody else in it.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="About you" xml:space="preserve">
+        <source>About you</source>
+        <target state="new">About you</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Accept" xml:space="preserve">
+        <source>Accept</source>
+        <target state="new">Accept</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Accept request" xml:space="preserve">
+        <source>Accept request</source>
+        <target state="new">Accept request</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Account" xml:space="preserve">
+        <source>Account</source>
+        <target state="new">Account</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add" xml:space="preserve">
+        <source>Add</source>
+        <target state="new">Add</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add a friend" xml:space="preserve">
+        <source>Add a friend</source>
+        <target state="new">Add a friend</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add a friend first: the duel needs two." xml:space="preserve">
+        <source>Add a friend first: the duel needs two.</source>
+        <target state="new">Add a friend first: the duel needs two.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add a local song first to link a video or cover." xml:space="preserve">
+        <source>Add a local song first to link a video or cover.</source>
+        <target state="new">Add a local song first to link a video or cover.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add a local song first, then select the file again." xml:space="preserve">
+        <source>Add a local song first, then select the file again.</source>
+        <target state="new">Add a local song first, then select the file again.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add a picture" xml:space="preserve">
+        <source>Add a picture</source>
+        <target state="new">Add a picture</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add files" xml:space="preserve">
+        <source>Add files</source>
+        <target state="new">Add files</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add friend" xml:space="preserve">
+        <source>Add friend</source>
+        <target state="new">Add friend</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add playlist" xml:space="preserve">
+        <source>Add playlist</source>
+        <target state="new">Add playlist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add songs in Brew on the web or your computer, then pull down here." xml:space="preserve">
+        <source>Add songs in Brew on the web or your computer, then pull down here.</source>
+        <target state="new">Add songs in Brew on the web or your computer, then pull down here.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add songs or folders, then choose a song for each video, cover or lyric file." xml:space="preserve">
+        <source>Add songs or folders, then choose a song for each video, cover or lyric file.</source>
+        <target state="new">Add songs or folders, then choose a song for each video, cover or lyric file.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add songs to this library in Brew on your computer." xml:space="preserve">
+        <source>Add songs to this library in Brew on your computer.</source>
+        <target state="new">Add songs to this library in Brew on your computer.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add songs, lyrics and videos in Brew on the web, then pull down to refresh your library here." xml:space="preserve">
+        <source>Add songs, lyrics and videos in Brew on the web, then pull down to refresh your library here.</source>
+        <target state="new">Add songs, lyrics and videos in Brew on the web, then pull down to refresh your library here.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add to playlist" xml:space="preserve">
+        <source>Add to playlist</source>
+        <target state="new">Add to playlist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add to queue" xml:space="preserve">
+        <source>Add to queue</source>
+        <target state="new">Add to queue</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add your music" xml:space="preserve">
+        <source>Add your music</source>
+        <target state="new">Add your music</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Added to queue" xml:space="preserve">
+        <source>Added to queue</source>
+        <target state="new">Added to queue</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Adds %@ to your iCloud backup. Free iCloud has 5 GB." xml:space="preserve">
+        <source>Adds %@ to your iCloud backup. Free iCloud has 5 GB.</source>
+        <target state="new">Adds %@ to your iCloud backup. Free iCloud has 5 GB.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Album" xml:space="preserve">
+        <source>Album</source>
+        <target state="new">Album</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Album order" xml:space="preserve">
+        <source>Album order</source>
+        <target state="new">Album order</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Albums" xml:space="preserve">
+        <source>Albums</source>
+        <target state="new">Albums</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="All" xml:space="preserve">
+        <source>All</source>
+        <target state="new">All</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="All time" xml:space="preserve">
+        <source>All time</source>
+        <target state="new">All time</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Another pick" xml:space="preserve">
+        <source>Another pick</source>
+        <target state="new">Another pick</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Anyone with this link sees the song names and can take the list into their own Brew. Your music files are never shared." xml:space="preserve">
+        <source>Anyone with this link sees the song names and can take the list into their own Brew. Your music files are never shared.</source>
+        <target state="new">Anyone with this link sees the song names and can take the list into their own Brew. Your music files are never shared.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="App icon" xml:space="preserve">
+        <source>App icon</source>
+        <target state="new">App icon</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Appearance" xml:space="preserve">
+        <source>Appearance</source>
+        <target state="new">Appearance</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Appears on" xml:space="preserve">
+        <source>Appears on</source>
+        <target state="new">Appears on</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Arrows" xml:space="preserve">
+        <source>Arrows</source>
+        <target state="new">Arrows</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Artist" xml:space="preserve">
+        <source>Artist</source>
+        <target state="new">Artist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Artists" xml:space="preserve">
+        <source>Artists</source>
+        <target state="new">Artists</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Artwork background" xml:space="preserve">
+        <source>Artwork background</source>
+        <target state="new">Artwork background</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ask a friend for their Brew username." xml:space="preserve">
+        <source>Ask a friend for their Brew username.</source>
+        <target state="new">Ask a friend for their Brew username.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Asked" xml:space="preserve">
+        <source>Asked</source>
+        <target state="new">Asked</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="At once while Brew is open, within minutes while music plays. When Brew is closed, the iPhone looks a few times a day." xml:space="preserve">
+        <source>At once while Brew is open, within minutes while music plays. When Brew is closed, the iPhone looks a few times a day.</source>
+        <target state="new">At once while Brew is open, within minutes while music plays. When Brew is closed, the iPhone looks a few times a day.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Auto" xml:space="preserve">
+        <source>Auto</source>
+        <target state="new">Auto</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A–Z" xml:space="preserve">
+        <source>A–Z</source>
+        <target state="new">A–Z</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="BREW" xml:space="preserve">
+        <source>BREW</source>
+        <target state="new">BREW</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="BREW  /  SEARCH" xml:space="preserve">
+        <source>BREW  /  SEARCH</source>
+        <target state="new">BREW  /  SEARCH</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Back" xml:space="preserve">
+        <source>Back</source>
+        <target state="new">Back</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Back on rotation" xml:space="preserve">
+        <source>Back on rotation</source>
+        <target state="new">Back on rotation</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Back to the song" xml:space="preserve">
+        <source>Back to the song</source>
+        <target state="new">Back to the song</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Back up with my iPhone" xml:space="preserve">
+        <source>Back up with my iPhone</source>
+        <target state="new">Back up with my iPhone</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Backup of your songs" xml:space="preserve">
+        <source>Backup of your songs</source>
+        <target state="new">Backup of your songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Banner" xml:space="preserve">
+        <source>Banner</source>
+        <target state="new">Banner</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Banners, frames and moods on every profile, the same as on the computer." xml:space="preserve">
+        <source>Banners, frames and moods on every profile, the same as on the computer.</source>
+        <target state="new">Banners, frames and moods on every profile, the same as on the computer.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Bass boost" xml:space="preserve">
+        <source>Bass boost</source>
+        <target state="new">Bass boost</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Bear’s pick" xml:space="preserve">
+        <source>Bear’s pick</source>
+        <target state="new">Bear’s pick</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Block" xml:space="preserve">
+        <source>Block</source>
+        <target state="new">Block</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Block @%@" xml:space="preserve">
+        <source>Block @%@</source>
+        <target state="new">Block @%@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Block @%@?" xml:space="preserve">
+        <source>Block @%@?</source>
+        <target state="new">Block @%@?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Block or report" xml:space="preserve">
+        <source>Block or report</source>
+        <target state="new">Block or report</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Blocked listeners" xml:space="preserve">
+        <source>Blocked listeners</source>
+        <target state="new">Blocked listeners</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Both devices must be on the same Wi-Fi. Guest networks often keep devices apart: use your main network. Nothing goes over the internet and no account is needed for the copy." xml:space="preserve">
+        <source>Both devices must be on the same Wi-Fi. Guest networks often keep devices apart: use your main network. Nothing goes over the internet and no account is needed for the copy.</source>
+        <target state="new">Both devices must be on the same Wi-Fi. Guest networks often keep devices apart: use your main network. Nothing goes over the internet and no account is needed for the copy.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Brew" xml:space="preserve">
+        <source>Brew</source>
+        <target state="new">Brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Brew Recap" xml:space="preserve">
+        <source>Brew Recap</source>
+        <target state="new">Brew Recap</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Brew everywhere" xml:space="preserve">
+        <source>Brew everywhere</source>
+        <target state="new">Brew everywhere</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Brew for Windows ↗" xml:space="preserve">
+        <source>Brew for Windows ↗</source>
+        <target state="new">Brew for Windows ↗</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Brew is cukees.com" xml:space="preserve">
+        <source>Brew is cukees.com</source>
+        <target state="new">Brew is cukees.com</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Brew matches songs between your devices by title and artist. If you change them here, change them on your PC too, so likes and lyrics stay together." xml:space="preserve">
+        <source>Brew matches songs between your devices by title and artist. If you change them here, change them on your PC too, so likes and lyrics stay together.</source>
+        <target state="new">Brew matches songs between your devices by title and artist. If you change them here, change them on your PC too, so likes and lyrics stay together.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Brew on the web · cukees.com ↗" xml:space="preserve">
+        <source>Brew on the web · cukees.com ↗</source>
+        <target state="new">Brew on the web · cukees.com ↗</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Brew plays the songs you own. Add files or whole folders from the Files app: MP3, M4A, FLAC, WAV and more." xml:space="preserve">
+        <source>Brew plays the songs you own. Add files or whole folders from the Files app: MP3, M4A, FLAC, WAV and more.</source>
+        <target state="new">Brew plays the songs you own. Add files or whole folders from the Files app: MP3, M4A, FLAC, WAV and more.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Bright" xml:space="preserve">
+        <source>Bright</source>
+        <target state="new">Bright</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Bubbles" xml:space="preserve">
+        <source>Bubbles</source>
+        <target state="new">Bubbles</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Bubbly" xml:space="preserve">
+        <source>Bubbly</source>
+        <target state="new">Bubbly</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="new">Cancel</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel timer" xml:space="preserve">
+        <source>Cancel timer</source>
+        <target state="new">Cancel timer</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Change password" xml:space="preserve">
+        <source>Change password</source>
+        <target state="new">Change password</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Change picture" xml:space="preserve">
+        <source>Change picture</source>
+        <target state="new">Change picture</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Charts" xml:space="preserve">
+        <source>Charts</source>
+        <target state="new">Charts</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Choose a cover" xml:space="preserve">
+        <source>Choose a cover</source>
+        <target state="new">Choose a cover</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Choose a picture" xml:space="preserve">
+        <source>Choose a picture</source>
+        <target state="new">Choose a picture</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Choose from Files" xml:space="preserve">
+        <source>Choose from Files</source>
+        <target state="new">Choose from Files</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Choose from Photos" xml:space="preserve">
+        <source>Choose from Photos</source>
+        <target state="new">Choose from Photos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Choose iCloud Drive, a USB stick or any folder in Files. Lyrics and covers go along. To bring them back, add that folder in Brew." xml:space="preserve">
+        <source>Choose iCloud Drive, a USB stick or any folder in Files. Lyrics and covers go along. To bring them back, add that folder in Brew.</source>
+        <target state="new">Choose iCloud Drive, a USB stick or any folder in Files. Lyrics and covers go along. To bring them back, add that folder in Brew.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Clear" xml:space="preserve">
+        <source>Clear</source>
+        <target state="new">Clear</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Clear search" xml:space="preserve">
+        <source>Clear search</source>
+        <target state="new">Clear search</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Close" xml:space="preserve">
+        <source>Close</source>
+        <target state="new">Close</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Close Brew or lock the iPhone, the songs keep coming." xml:space="preserve">
+        <source>Close Brew or lock the iPhone, the songs keep coming.</source>
+        <target state="new">Close Brew or lock the iPhone, the songs keep coming.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cloud songs stream without taking space here. Tap ⬇︎ on an album or playlist, or Download in a song's ⋯ menu, to play them with no internet. To add songs to your cloud, use Brew on your computer." xml:space="preserve">
+        <source>Cloud songs stream without taking space here. Tap ⬇︎ on an album or playlist, or Download in a song's ⋯ menu, to play them with no internet. To add songs to your cloud, use Brew on your computer.</source>
+        <target state="new">Cloud songs stream without taking space here. Tap ⬇︎ on an album or playlist, or Download in a song's ⋯ menu, to play them with no internet. To add songs to your cloud, use Brew on your computer.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Colour" xml:space="preserve">
+        <source>Colour</source>
+        <target state="new">Colour</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Colour %@" xml:space="preserve">
+        <source>Colour %@</source>
+        <target state="new">Colour %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Colours for the whole app and what falls behind it. Same looks as Brew on your computer. Your pick is used when you close Settings." xml:space="preserve">
+        <source>Colours for the whole app and what falls behind it. Same looks as Brew on your computer. Your pick is used when you close Settings.</source>
+        <target state="new">Colours for the whole app and what falls behind it. Same looks as Brew on your computer. Your pick is used when you close Settings.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Community charts" xml:space="preserve">
+        <source>Community charts</source>
+        <target state="new">Community charts</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Connect Discord" xml:space="preserve">
+        <source>Connect Discord</source>
+        <target state="new">Connect Discord</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Continue" xml:space="preserve">
+        <source>Continue</source>
+        <target state="new">Continue</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Continue here" xml:space="preserve">
+        <source>Continue here</source>
+        <target state="new">Continue here</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cookie" xml:space="preserve">
+        <source>Cookie</source>
+        <target state="new">Cookie</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cookies" xml:space="preserve">
+        <source>Cookies</source>
+        <target state="new">Cookies</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Copy from computer" xml:space="preserve">
+        <source>Copy from computer</source>
+        <target state="new">Copy from computer</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Copy from computer couldn't start" xml:space="preserve">
+        <source>Copy from computer couldn't start</source>
+        <target state="new">Copy from computer couldn't start</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Copy from computer over Wi-Fi" xml:space="preserve">
+        <source>Copy from computer over Wi-Fi</source>
+        <target state="new">Copy from computer over Wi-Fi</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Couldn't link video. Choose a playable MP4 or MOV and check free space." xml:space="preserve">
+        <source>Couldn't link video. Choose a playable MP4 or MOV and check free space.</source>
+        <target state="new">Couldn't link video. Choose a playable MP4 or MOV and check free space.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Couldn't open that photo or video. Check iCloud and free space." xml:space="preserve">
+        <source>Couldn't open that photo or video. Check iCloud and free space.</source>
+        <target state="new">Couldn't open that photo or video. Check iCloud and free space.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Couldn't unlink video" xml:space="preserve">
+        <source>Couldn't unlink video</source>
+        <target state="new">Couldn't unlink video</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Create" xml:space="preserve">
+        <source>Create</source>
+        <target state="new">Create</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Create a free account" xml:space="preserve">
+        <source>Create a free account</source>
+        <target state="new">Create a free account</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Crossfade" xml:space="preserve">
+        <source>Crossfade</source>
+        <target state="new">Crossfade</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Crown" xml:space="preserve">
+        <source>Crown</source>
+        <target state="new">Crown</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Current password" xml:space="preserve">
+        <source>Current password</source>
+        <target state="new">Current password</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Customize" xml:space="preserve">
+        <source>Customize</source>
+        <target state="new">Customize</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete" xml:space="preserve">
+        <source>Delete</source>
+        <target state="new">Delete</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete account" xml:space="preserve">
+        <source>Delete account</source>
+        <target state="new">Delete account</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete my account" xml:space="preserve">
+        <source>Delete my account</source>
+        <target state="new">Delete my account</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete playlist" xml:space="preserve">
+        <source>Delete playlist</source>
+        <target state="new">Delete playlist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete the other copies?" xml:space="preserve">
+        <source>Delete the other copies?</source>
+        <target state="new">Delete the other copies?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete your Brew account? This can't be undone." xml:space="preserve">
+        <source>Delete your Brew account? This can't be undone.</source>
+        <target state="new">Delete your Brew account? This can't be undone.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete “%@”?" xml:space="preserve">
+        <source>Delete “%@”?</source>
+        <target state="new">Delete “%@”?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Deleting…" xml:space="preserve">
+        <source>Deleting…</source>
+        <target state="new">Deleting…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Deutsch, Português, Français and Español." xml:space="preserve">
+        <source>Deutsch, Português, Français and Español.</source>
+        <target state="new">Deutsch, Português, Français and Español.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Disconnect" xml:space="preserve">
+        <source>Disconnect</source>
+        <target state="new">Disconnect</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Disconnect Discord" xml:space="preserve">
+        <source>Disconnect Discord</source>
+        <target state="new">Disconnect Discord</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Disconnect Discord?" xml:space="preserve">
+        <source>Disconnect Discord?</source>
+        <target state="new">Disconnect Discord?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Discord" xml:space="preserve">
+        <source>Discord</source>
+        <target state="new">Discord</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Discord from your iPhone" xml:space="preserve">
+        <source>Discord from your iPhone</source>
+        <target state="new">Discord from your iPhone</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Discord isn't in this build of Brew yet." xml:space="preserve">
+        <source>Discord isn't in this build of Brew yet.</source>
+        <target state="new">Discord isn't in this build of Brew yet.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Done" xml:space="preserve">
+        <source>Done</source>
+        <target state="new">Done</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Download" xml:space="preserve">
+        <source>Download</source>
+        <target state="new">Download</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Download all cloud songs" xml:space="preserve">
+        <source>Download all cloud songs</source>
+        <target state="new">Download all cloud songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Download all liked songs" xml:space="preserve">
+        <source>Download all liked songs</source>
+        <target state="new">Download all liked songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Download liked cloud songs" xml:space="preserve">
+        <source>Download liked cloud songs</source>
+        <target state="new">Download liked cloud songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Download on Wi-Fi only" xml:space="preserve">
+        <source>Download on Wi-Fi only</source>
+        <target state="new">Download on Wi-Fi only</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Download songs to play them without internet." xml:space="preserve">
+        <source>Download songs to play them without internet.</source>
+        <target state="new">Download songs to play them without internet.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Downloaded songs play with no internet, with their lyrics and cover. Find them in Library → Downloads, or tap ⬇︎ on any album or playlist." xml:space="preserve">
+        <source>Downloaded songs play with no internet, with their lyrics and cover. Find them in Library → Downloads, or tap ⬇︎ on any album or playlist.</source>
+        <target state="new">Downloaded songs play with no internet, with their lyrics and cover. Find them in Library → Downloads, or tap ⬇︎ on any album or playlist.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Downloaded songs play with no internet, with their lyrics and cover. They keep coming when Brew is closed. Find them in Library → Downloads, or tap ⬇︎ on any album or playlist." xml:space="preserve">
+        <source>Downloaded songs play with no internet, with their lyrics and cover. They keep coming when Brew is closed. Find them in Library → Downloads, or tap ⬇︎ on any album or playlist.</source>
+        <target state="new">Downloaded songs play with no internet, with their lyrics and cover. They keep coming when Brew is closed. Find them in Library → Downloads, or tap ⬇︎ on any album or playlist.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Downloads" xml:space="preserve">
+        <source>Downloads</source>
+        <target state="new">Downloads</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Downloads that keep going" xml:space="preserve">
+        <source>Downloads that keep going</source>
+        <target state="new">Downloads that keep going</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Duel" xml:space="preserve">
+        <source>Duel</source>
+        <target state="new">Duel</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Duel a friend" xml:space="preserve">
+        <source>Duel a friend</source>
+        <target state="new">Duel a friend</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Duels" xml:space="preserve">
+        <source>Duels</source>
+        <target state="new">Duels</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ears" xml:space="preserve">
+        <source>Ears</source>
+        <target state="new">Ears</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Edit queue position" xml:space="preserve">
+        <source>Edit queue position</source>
+        <target state="new">Edit queue position</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Edit song" xml:space="preserve">
+        <source>Edit song</source>
+        <target state="new">Edit song</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="End" xml:space="preserve">
+        <source>End</source>
+        <target state="new">End</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="End of this song" xml:space="preserve">
+        <source>End of this song</source>
+        <target state="new">End of this song</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="End session" xml:space="preserve">
+        <source>End session</source>
+        <target state="new">End session</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="End session for everyone" xml:space="preserve">
+        <source>End session for everyone</source>
+        <target state="new">End session for everyone</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="End the session for everyone?" xml:space="preserve">
+        <source>End the session for everyone?</source>
+        <target state="new">End the session for everyone?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="End this link" xml:space="preserve">
+        <source>End this link</source>
+        <target state="new">End this link</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Even volume" xml:space="preserve">
+        <source>Even volume</source>
+        <target state="new">Even volume</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every cover is stored once" xml:space="preserve">
+        <source>Every cover is stored once</source>
+        <target state="new">Every cover is stored once</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every song has a cover" xml:space="preserve">
+        <source>Every song has a cover</source>
+        <target state="new">Every song has a cover</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every song has lyrics" xml:space="preserve">
+        <source>Every song has lyrics</source>
+        <target state="new">Every song has lyrics</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every syllable" xml:space="preserve">
+        <source>Every syllable</source>
+        <target state="new">Every syllable</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Everyone on Brew" xml:space="preserve">
+        <source>Everyone on Brew</source>
+        <target state="new">Everyone on Brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Everything is downloaded" xml:space="preserve">
+        <source>Everything is downloaded</source>
+        <target state="new">Everything is downloaded</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Everything, shuffled" xml:space="preserve">
+        <source>Everything, shuffled</source>
+        <target state="new">Everything, shuffled</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Falling things" xml:space="preserve">
+        <source>Falling things</source>
+        <target state="new">Falling things</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Fast" xml:space="preserve">
+        <source>Fast</source>
+        <target state="new">Fast</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Feel the beat" xml:space="preserve">
+        <source>Feel the beat</source>
+        <target state="new">Feel the beat</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Find a song, artist, album or even a line of lyrics." xml:space="preserve">
+        <source>Find a song, artist, album or even a line of lyrics.</source>
+        <target state="new">Find a song, artist, album or even a line of lyrics.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Find covers for %lld songs" xml:space="preserve">
+        <source>Find covers for %lld songs</source>
+        <target state="new">Find covers for %lld songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Find lyrics for %lld songs" xml:space="preserve">
+        <source>Find lyrics for %lld songs</source>
+        <target state="new">Find lyrics for %lld songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Flower" xml:space="preserve">
+        <source>Flower</source>
+        <target state="new">Flower</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="For the moments a copy is still on its way." xml:space="preserve">
+        <source>For the moments a copy is still on its way.</source>
+        <target state="new">For the moments a copy is still on its way.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Forgot your password?" xml:space="preserve">
+        <source>Forgot your password?</source>
+        <target state="new">Forgot your password?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Forgotten favourites" xml:space="preserve">
+        <source>Forgotten favourites</source>
+        <target state="new">Forgotten favourites</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Frame" xml:space="preserve">
+        <source>Frame</source>
+        <target state="new">Frame</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free account · your own music" xml:space="preserve">
+        <source>Free account · your own music</source>
+        <target state="new">Free account · your own music</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free accounts play their own music files. Your songs stay on your devices unless you host a listening session; likes, playlists and lyrics sync." xml:space="preserve">
+        <source>Free accounts play their own music files. Your songs stay on your devices unless you host a listening session; likes, playlists and lyrics sync.</source>
+        <target state="new">Free accounts play their own music files. Your songs stay on your devices unless you host a listening session; likes, playlists and lyrics sync.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Friend requests" xml:space="preserve">
+        <source>Friend requests</source>
+        <target state="new">Friend requests</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Friend requests, reactions, rooms and duels. Switch them on in Settings." xml:space="preserve">
+        <source>Friend requests, reactions, rooms and duels. Switch them on in Settings.</source>
+        <target state="new">Friend requests, reactions, rooms and duels. Switch them on in Settings.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Friends" xml:space="preserve">
+        <source>Friends</source>
+        <target state="new">Friends</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Friends hear what you play, at the same moment." xml:space="preserve">
+        <source>Friends hear what you play, at the same moment.</source>
+        <target state="new">Friends hear what you play, at the same moment.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From a shared library" xml:space="preserve">
+        <source>From a shared library</source>
+        <target state="new">From a shared library</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get ready…" xml:space="preserve">
+        <source>Get ready…</source>
+        <target state="new">Get ready…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get started" xml:space="preserve">
+        <source>Get started</source>
+        <target state="new">Get started</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Group versions" xml:space="preserve">
+        <source>Group versions</source>
+        <target state="new">Group versions</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Had an account before usernames? Leave the username empty." xml:space="preserve">
+        <source>Had an account before usernames? Leave the username empty.</source>
+        <target state="new">Had an account before usernames? Leave the username empty.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Halo" xml:space="preserve">
+        <source>Halo</source>
+        <target state="new">Halo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Haptics" xml:space="preserve">
+        <source>Haptics</source>
+        <target state="new">Haptics</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Haptics are the little taps you feel from the phone. Feel the beat knocks along with the kick drum while the player is open (songs with a bass map from Brew on your PC). Tilt the cover makes the player cover lean gently when you tilt the phone." xml:space="preserve">
+        <source>Haptics are the little taps you feel from the phone. Feel the beat knocks along with the kick drum while the player is open (songs with a bass map from Brew on your PC). Tilt the cover makes the player cover lean gently when you tilt the phone.</source>
+        <target state="new">Haptics are the little taps you feel from the phone. Feel the beat knocks along with the kick drum while the player is open (songs with a bass map from Brew on your PC). Tilt the cover makes the player cover lean gently when you tilt the phone.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Headphones" xml:space="preserve">
+        <source>Headphones</source>
+        <target state="new">Headphones</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hearts" xml:space="preserve">
+        <source>Hearts</source>
+        <target state="new">Hearts</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Help" xml:space="preserve">
+        <source>Help</source>
+        <target state="new">Help</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Help &amp; support" xml:space="preserve">
+        <source>Help &amp; support</source>
+        <target state="new">Help &amp; support</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hey Siri, shuffle Brew" xml:space="preserve">
+        <source>Hey Siri, shuffle Brew</source>
+        <target state="new">Hey Siri, shuffle Brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hide Get started" xml:space="preserve">
+        <source>Hide Get started</source>
+        <target state="new">Hide Get started</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hide Wrapped" xml:space="preserve">
+        <source>Hide Wrapped</source>
+        <target state="new">Hide Wrapped</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hide versions" xml:space="preserve">
+        <source>Hide versions</source>
+        <target state="new">Hide versions</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hold a song and choose Share lyrics as a picture." xml:space="preserve">
+        <source>Hold a song and choose Share lyrics as a picture.</source>
+        <target state="new">Hold a song and choose Share lyrics as a picture.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Home" xml:space="preserve">
+        <source>Home</source>
+        <target state="new">Home</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Host from here" xml:space="preserve">
+        <source>Host from here</source>
+        <target state="new">Host from here</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="IT'S HERE" xml:space="preserve">
+        <source>IT'S HERE</source>
+        <target state="new">IT'S HERE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="If Brew crashes, a technical report goes to cukees.com: where in the code it happened, your iPhone model and iOS version. No name, songs or files." xml:space="preserve">
+        <source>If Brew crashes, a technical report goes to cukees.com: where in the code it happened, your iPhone model and iOS version. No name, songs or files.</source>
+        <target state="new">If Brew crashes, a technical report goes to cukees.com: where in the code it happened, your iPhone model and iOS version. No name, songs or files.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="In the iPhone's search" xml:space="preserve">
+        <source>In the iPhone's search</source>
+        <target state="new">In the iPhone's search</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="In the lyrics: tap each syllable as it is sung. For songs with word-timed lyrics." xml:space="preserve">
+        <source>In the lyrics: tap each syllable as it is sung. For songs with word-timed lyrics.</source>
+        <target state="new">In the lyrics: tap each syllable as it is sung. For songs with word-timed lyrics.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="In the player: the clock button. A big calm clock with the line being sung." xml:space="preserve">
+        <source>In the player: the clock button. A big calm clock with the line being sung.</source>
+        <target state="new">In the player: the clock button. A big calm clock with the line being sung.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="In your cloud" xml:space="preserve">
+        <source>In your cloud</source>
+        <target state="new">In your cloud</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Interface sounds" xml:space="preserve">
+        <source>Interface sounds</source>
+        <target state="new">Interface sounds</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Issue or song title (optional)" xml:space="preserve">
+        <source>Issue or song title (optional)</source>
+        <target state="new">Issue or song title (optional)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Join" xml:space="preserve">
+        <source>Join</source>
+        <target state="new">Join</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Join the session" xml:space="preserve">
+        <source>Join the session</source>
+        <target state="new">Join the session</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Jump back in" xml:space="preserve">
+        <source>Jump back in</source>
+        <target state="new">Jump back in</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Keep playing" xml:space="preserve">
+        <source>Keep playing</source>
+        <target state="new">Keep playing</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Keep the best copy" xml:space="preserve">
+        <source>Keep the best copy</source>
+        <target state="new">Keep the best copy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="LYRICS" xml:space="preserve">
+        <source>LYRICS</source>
+        <target state="new">LYRICS</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Large" xml:space="preserve">
+        <source>Large</source>
+        <target state="new">Large</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Last played · %@ — %@" xml:space="preserve">
+        <source>Last played · %1$@ — %2$@</source>
+        <target state="translated">Last played · %1$@ — %2$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Late night" xml:space="preserve">
+        <source>Late night</source>
+        <target state="new">Late night</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Leave" xml:space="preserve">
+        <source>Leave</source>
+        <target state="new">Leave</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Leave session" xml:space="preserve">
+        <source>Leave session</source>
+        <target state="new">Leave session</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Leave the listening session first." xml:space="preserve">
+        <source>Leave the listening session first.</source>
+        <target state="new">Leave the listening session first.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Leave the samples" xml:space="preserve">
+        <source>Leave the samples</source>
+        <target state="new">Leave the samples</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Leave the samples?" xml:space="preserve">
+        <source>Leave the samples?</source>
+        <target state="new">Leave the samples?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Let the bear pick a song" xml:space="preserve">
+        <source>Let the bear pick a song</source>
+        <target state="new">Let the bear pick a song</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Let's brew" xml:space="preserve">
+        <source>Let's brew</source>
+        <target state="new">Let's brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Library" xml:space="preserve">
+        <source>Library</source>
+        <target state="new">Library</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Library check" xml:space="preserve">
+        <source>Library check</source>
+        <target state="new">Library check</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Like" xml:space="preserve">
+        <source>Like</source>
+        <target state="new">Like</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Liked Songs" xml:space="preserve">
+        <source>Liked Songs</source>
+        <target state="new">Liked Songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Likes you haven’t played in 2 weeks" xml:space="preserve">
+        <source>Likes you haven’t played in 2 weeks</source>
+        <target state="new">Likes you haven’t played in 2 weeks</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Likes, plays, playlists and lyrics sync with your cukees.com account. The music itself stays on your devices, unless you host a listening session." xml:space="preserve">
+        <source>Likes, plays, playlists and lyrics sync with your cukees.com account. The music itself stays on your devices, unless you host a listening session.</source>
+        <target state="new">Likes, plays, playlists and lyrics sync with your cukees.com account. The music itself stays on your devices, unless you host a listening session.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Link %@ to a song" xml:space="preserve">
+        <source>Link %@ to a song</source>
+        <target state="new">Link %@ to a song</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Link music video" xml:space="preserve">
+        <source>Link music video</source>
+        <target state="new">Link music video</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Linking…" xml:space="preserve">
+        <source>Linking…</source>
+        <target state="new">Linking…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Listen together" xml:space="preserve">
+        <source>Listen together</source>
+        <target state="new">Listen together</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Listening now" xml:space="preserve">
+        <source>Listening now</source>
+        <target state="new">Listening now</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Listening together" xml:space="preserve">
+        <source>Listening together</source>
+        <target state="new">Listening together</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Listening with @%@" xml:space="preserve">
+        <source>Listening with @%@</source>
+        <target state="new">Listening with @%@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lists on your profile" xml:space="preserve">
+        <source>Lists on your profile</source>
+        <target state="new">Lists on your profile</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lists you switch off are not sent to anyone else." xml:space="preserve">
+        <source>Lists you switch off are not sent to anyone else.</source>
+        <target state="new">Lists you switch off are not sent to anyone else.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Live sound as backup" xml:space="preserve">
+        <source>Live sound as backup</source>
+        <target state="new">Live sound as backup</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lock Screen" xml:space="preserve">
+        <source>Lock Screen</source>
+        <target state="new">Lock Screen</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Look" xml:space="preserve">
+        <source>Look</source>
+        <target state="new">Look</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Looking at your covers…" xml:space="preserve">
+        <source>Looking at your covers…</source>
+        <target state="new">Looking at your covers…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Looking… %lld found" xml:space="preserve">
+        <source>Looking… %lld found</source>
+        <target state="new">Looking… %lld found</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lyric search unavailable" xml:space="preserve">
+        <source>Lyric search unavailable</source>
+        <target state="new">Lyric search unavailable</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lyrics" xml:space="preserve">
+        <source>Lyrics</source>
+        <target state="new">Lyrics</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lyrics as a picture" xml:space="preserve">
+        <source>Lyrics as a picture</source>
+        <target state="new">Lyrics as a picture</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lyrics earlier" xml:space="preserve">
+        <source>Lyrics earlier</source>
+        <target state="new">Lyrics earlier</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lyrics later" xml:space="preserve">
+        <source>Lyrics later</source>
+        <target state="new">Lyrics later</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lyrics on the Lock Screen" xml:space="preserve">
+        <source>Lyrics on the Lock Screen</source>
+        <target state="new">Lyrics on the Lock Screen</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lyrics that follow along" xml:space="preserve">
+        <source>Lyrics that follow along</source>
+        <target state="new">Lyrics that follow along</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="MAIN" xml:space="preserve">
+        <source>MAIN</source>
+        <target state="new">MAIN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Made for you" xml:space="preserve">
+        <source>Made for you</source>
+        <target state="new">Made for you</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Make this the main version" xml:space="preserve">
+        <source>Make this the main version</source>
+        <target state="new">Make this the main version</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Making it…" xml:space="preserve">
+        <source>Making it…</source>
+        <target state="new">Making it…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Medium" xml:space="preserve">
+        <source>Medium</source>
+        <target state="new">Medium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Member of cookie's library" xml:space="preserve">
+        <source>Member of cookie's library</source>
+        <target state="new">Member of cookie's library</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Milk" xml:space="preserve">
+        <source>Milk</source>
+        <target state="new">Milk</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Minutes are estimated from logged plays and song lengths." xml:space="preserve">
+        <source>Minutes are estimated from logged plays and song lengths.</source>
+        <target state="new">Minutes are estimated from logged plays and song lengths.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Mix" xml:space="preserve">
+        <source>Mix</source>
+        <target state="new">Mix</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Mood" xml:space="preserve">
+        <source>Mood</source>
+        <target state="new">Mood</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More" xml:space="preserve">
+        <source>More</source>
+        <target state="new">More</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More for this album" xml:space="preserve">
+        <source>More for this album</source>
+        <target state="new">More for this album</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More for this playlist" xml:space="preserve">
+        <source>More for this playlist</source>
+        <target state="new">More for this playlist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More songs" xml:space="preserve">
+        <source>More songs</source>
+        <target state="new">More songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Most played" xml:space="preserve">
+        <source>Most played</source>
+        <target state="new">Most played</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Most played by you" xml:space="preserve">
+        <source>Most played by you</source>
+        <target state="new">Most played by you</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Move down" xml:space="preserve">
+        <source>Move down</source>
+        <target state="new">Move down</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Move up" xml:space="preserve">
+        <source>Move up</source>
+        <target state="new">Move up</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Music bear" xml:space="preserve">
+        <source>Music bear</source>
+        <target state="new">Music bear</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Music video linked on this iPhone" xml:space="preserve">
+        <source>Music video linked on this iPhone</source>
+        <target state="new">Music video linked on this iPhone</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Name" xml:space="preserve">
+        <source>Name</source>
+        <target state="new">Name</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New Friends page" xml:space="preserve">
+        <source>New Friends page</source>
+        <target state="new">New Friends page</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New in Brew" xml:space="preserve">
+        <source>New in Brew</source>
+        <target state="new">New in Brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New languages" xml:space="preserve">
+        <source>New languages</source>
+        <target state="new">New languages</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New password" xml:space="preserve">
+        <source>New password</source>
+        <target state="new">New password</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New password again" xml:space="preserve">
+        <source>New password again</source>
+        <target state="new">New password again</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New personal best!" xml:space="preserve">
+        <source>New personal best!</source>
+        <target state="new">New personal best!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New playlist" xml:space="preserve">
+        <source>New playlist</source>
+        <target state="new">New playlist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New playlist…" xml:space="preserve">
+        <source>New playlist…</source>
+        <target state="new">New playlist…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New to Brew?" xml:space="preserve">
+        <source>New to Brew?</source>
+        <target state="new">New to Brew?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="News from friends" xml:space="preserve">
+        <source>News from friends</source>
+        <target state="new">News from friends</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next" xml:space="preserve">
+        <source>Next</source>
+        <target state="new">Next</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Next song in Brew" xml:space="preserve">
+        <source>Next song in Brew</source>
+        <target state="new">Next song in Brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Night sky" xml:space="preserve">
+        <source>Night sky</source>
+        <target state="new">Night sky</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nightstand" xml:space="preserve">
+        <source>Nightstand</source>
+        <target state="new">Nightstand</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nightstand clock" xml:space="preserve">
+        <source>Nightstand clock</source>
+        <target state="new">Nightstand clock</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No %@ yet" xml:space="preserve">
+        <source>No %@ yet</source>
+        <target state="new">No %@ yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No albums yet" xml:space="preserve">
+        <source>No albums yet</source>
+        <target state="new">No albums yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No artists yet" xml:space="preserve">
+        <source>No artists yet</source>
+        <target state="new">No artists yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No cover" xml:space="preserve">
+        <source>No cover</source>
+        <target state="new">No cover</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No downloads yet" xml:space="preserve">
+        <source>No downloads yet</source>
+        <target state="new">No downloads yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No duplicates" xml:space="preserve">
+        <source>No duplicates</source>
+        <target state="new">No duplicates</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No friends yet" xml:space="preserve">
+        <source>No friends yet</source>
+        <target state="new">No friends yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No friends yet. Ask a friend for their Brew username." xml:space="preserve">
+        <source>No friends yet. Ask a friend for their Brew username.</source>
+        <target state="new">No friends yet. Ask a friend for their Brew username.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No gaps" xml:space="preserve">
+        <source>No gaps</source>
+        <target state="new">No gaps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No local songs found" xml:space="preserve">
+        <source>No local songs found</source>
+        <target state="new">No local songs found</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No lyrics" xml:space="preserve">
+        <source>No lyrics</source>
+        <target state="new">No lyrics</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No plays in this period" xml:space="preserve">
+        <source>No plays in this period</source>
+        <target state="new">No plays in this period</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No plays in this time yet. Plays count from Brew 6.7 on." xml:space="preserve">
+        <source>No plays in this time yet. Plays count from Brew 6.7 on.</source>
+        <target state="new">No plays in this time yet. Plays count from Brew 6.7 on.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No plays yet" xml:space="preserve">
+        <source>No plays yet</source>
+        <target state="new">No plays yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No songs on this iPhone yet" xml:space="preserve">
+        <source>No songs on this iPhone yet</source>
+        <target state="new">No songs on this iPhone yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No songs yet" xml:space="preserve">
+        <source>No songs yet</source>
+        <target state="new">No songs yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No songs yet. Tap ••• next to any song and choose Add to playlist." xml:space="preserve">
+        <source>No songs yet. Tap ••• next to any song and choose Add to playlist.</source>
+        <target state="new">No songs yet. Tap ••• next to any song and choose Add to playlist.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="None" xml:space="preserve">
+        <source>None</source>
+        <target state="new">None</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Normal" xml:space="preserve">
+        <source>Normal</source>
+        <target state="new">Normal</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not now" xml:space="preserve">
+        <source>Not now</source>
+        <target state="new">Not now</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not played yet" xml:space="preserve">
+        <source>Not played yet</source>
+        <target state="new">Not played yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nothing brewing yet" xml:space="preserve">
+        <source>Nothing brewing yet</source>
+        <target state="new">Nothing brewing yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nothing found" xml:space="preserve">
+        <source>Nothing found</source>
+        <target state="new">Nothing found</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nothing played yet." xml:space="preserve">
+        <source>Nothing played yet.</source>
+        <target state="new">Nothing played yet.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nothing playing yet" xml:space="preserve">
+        <source>Nothing playing yet</source>
+        <target state="new">Nothing playing yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Notifications" xml:space="preserve">
+        <source>Notifications</source>
+        <target state="new">Notifications</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Notifications are off for Brew. Allow them in iPhone Settings → Notifications → Brew." xml:space="preserve">
+        <source>Notifications are off for Brew. Allow them in iPhone Settings → Notifications → Brew.</source>
+        <target state="new">Notifications are off for Brew. Allow them in iPhone Settings → Notifications → Brew.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="OK" xml:space="preserve">
+        <source>OK</source>
+        <target state="new">OK</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Off" xml:space="preserve">
+        <source>Off</source>
+        <target state="new">Off</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Off: each song starts the moment the last one ends, with no gap. On: the next song fades in over the end of this one (uses more data)." xml:space="preserve">
+        <source>Off: each song starts the moment the last one ends, with no gap. On: the next song fades in over the end of this one (uses more data).</source>
+        <target state="new">Off: each song starts the moment the last one ends, with no gap. On: the next song fades in over the end of this one (uses more data).</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="On" xml:space="preserve">
+        <source>On</source>
+        <target state="new">On</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="On your computer, open this address in a web browser (Chrome, Edge, Firefox, Safari):" xml:space="preserve">
+        <source>On your computer, open this address in a web browser (Chrome, Edge, Firefox, Safari):</source>
+        <target state="new">On your computer, open this address in a web browser (Chrome, Edge, Firefox, Safari):</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="One app on iPhone, Windows and the web. Sign in with your @username from now on." xml:space="preserve">
+        <source>One app on iPhone, Windows and the web. Sign in with your @username from now on.</source>
+        <target state="new">One app on iPhone, Windows and the web. Sign in with your @username from now on.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="One duel at a time" xml:space="preserve">
+        <source>One duel at a time</source>
+        <target state="new">One duel at a time</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Only Brew's copies are removed. Your originals in the Files app stay where they are, and your likes and playlists stay in your account." xml:space="preserve">
+        <source>Only Brew's copies are removed. Your originals in the Files app stay where they are, and your likes and playlists stay in your account.</source>
+        <target state="new">Only Brew's copies are removed. Your originals in the Files app stay where they are, and your likes and playlists stay in your account.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Only Brew's copy on this iPhone goes. The original file in the Files app stays." xml:space="preserve">
+        <source>Only Brew's copy on this iPhone goes. The original file in the Files app stays.</source>
+        <target state="new">Only Brew's copy on this iPhone goes. The original file in the Files app stays.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Only me" xml:space="preserve">
+        <source>Only me</source>
+        <target state="new">Only me</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Brew and play a song" xml:space="preserve">
+        <source>Open Brew and play a song</source>
+        <target state="new">Open Brew and play a song</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Brew uploads" xml:space="preserve">
+        <source>Open Brew uploads</source>
+        <target state="new">Open Brew uploads</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Brew, sign in and add some songs first." xml:space="preserve">
+        <source>Open Brew, sign in and add some songs first.</source>
+        <target state="new">Open Brew, sign in and add some songs first.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open lyrics" xml:space="preserve">
+        <source>Open lyrics</source>
+        <target state="new">Open lyrics</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opening Brew…" xml:space="preserve">
+        <source>Opening Brew…</source>
+        <target state="new">Opening Brew…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opening animations" xml:space="preserve">
+        <source>Opening animations</source>
+        <target state="new">Opening animations</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="PLUS" xml:space="preserve">
+        <source>PLUS</source>
+        <target state="new">PLUS</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Password" xml:space="preserve">
+        <source>Password</source>
+        <target state="new">Password</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Password changed" xml:space="preserve">
+        <source>Password changed</source>
+        <target state="new">Password changed</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pause" xml:space="preserve">
+        <source>Pause</source>
+        <target state="new">Pause</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Paused" xml:space="preserve">
+        <source>Paused</source>
+        <target state="new">Paused</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pausing after this song" xml:space="preserve">
+        <source>Pausing after this song</source>
+        <target state="new">Pausing after this song</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pausing clears your status. Songs marked “Hide cover on Discord” on your PC never show their cover. The button opens the bear's room on cukees.com. Discord hides your own button from you, but your friends see it." xml:space="preserve">
+        <source>Pausing clears your status. Songs marked “Hide cover on Discord” on your PC never show their cover. The button opens the bear's room on cukees.com. Discord hides your own button from you, but your friends see it.</source>
+        <target state="new">Pausing clears your status. Songs marked “Hide cover on Discord” on your PC never show their cover. The button opens the bear's room on cukees.com. Discord hides your own button from you, but your friends see it.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Petals" xml:space="preserve">
+        <source>Petals</source>
+        <target state="new">Petals</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pick again" xml:space="preserve">
+        <source>Pick again</source>
+        <target state="new">Pick again</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Picture" xml:space="preserve">
+        <source>Picture</source>
+        <target state="new">Picture</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pink and latte titles" xml:space="preserve">
+        <source>Pink and latte titles</source>
+        <target state="new">Pink and latte titles</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pink highlighting" xml:space="preserve">
+        <source>Pink highlighting</source>
+        <target state="new">Pink highlighting</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Plain" xml:space="preserve">
+        <source>Plain</source>
+        <target state="new">Plain</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play" xml:space="preserve">
+        <source>Play</source>
+        <target state="new">Play</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play a mix in Brew" xml:space="preserve">
+        <source>Play a mix in Brew</source>
+        <target state="new">Play a mix in Brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play a song" xml:space="preserve">
+        <source>Play a song</source>
+        <target state="new">Play a song</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play a song first, then open Lyrics." xml:space="preserve">
+        <source>Play a song first, then open Lyrics.</source>
+        <target state="new">Play a song first, then open Lyrics.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play a song in Brew" xml:space="preserve">
+        <source>Play a song in Brew</source>
+        <target state="new">Play a song in Brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play again" xml:space="preserve">
+        <source>Play again</source>
+        <target state="new">Play again</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play linked music videos" xml:space="preserve">
+        <source>Play linked music videos</source>
+        <target state="new">Play linked music videos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play next" xml:space="preserve">
+        <source>Play next</source>
+        <target state="new">Play next</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play now" xml:space="preserve">
+        <source>Play now</source>
+        <target state="new">Play now</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play or pause" xml:space="preserve">
+        <source>Play or pause</source>
+        <target state="new">Play or pause</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play or pause Brew" xml:space="preserve">
+        <source>Play or pause Brew</source>
+        <target state="new">Play or pause Brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play some songs in Brew and they show up here." xml:space="preserve">
+        <source>Play some songs in Brew and they show up here.</source>
+        <target state="new">Play some songs in Brew and they show up here.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play the same song with a friend at the same moment and see both scores." xml:space="preserve">
+        <source>Play the same song with a friend at the same moment and see both scores.</source>
+        <target state="new">Play the same song with a friend at the same moment and see both scores.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play the sample collection" xml:space="preserve">
+        <source>Play the sample collection</source>
+        <target state="new">Play the sample collection</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play this day" xml:space="preserve">
+        <source>Play this day</source>
+        <target state="new">Play this day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Play top songs" xml:space="preserve">
+        <source>Play top songs</source>
+        <target state="new">Play top songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Playback continued on another device" xml:space="preserve">
+        <source>Playback continued on another device</source>
+        <target state="new">Playback continued on another device</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Playback position" xml:space="preserve">
+        <source>Playback position</source>
+        <target state="new">Playback position</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Playing from" xml:space="preserve">
+        <source>Playing from</source>
+        <target state="new">Playing from</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Playing now" xml:space="preserve">
+        <source>Playing now</source>
+        <target state="new">Playing now</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Playing now · %@ — %@" xml:space="preserve">
+        <source>Playing now · %1$@ — %2$@</source>
+        <target state="translated">Playing now · %1$@ — %2$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Playlist" xml:space="preserve">
+        <source>Playlist</source>
+        <target state="new">Playlist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Playlist name" xml:space="preserve">
+        <source>Playlist name</source>
+        <target state="new">Playlist name</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Playlists" xml:space="preserve">
+        <source>Playlists</source>
+        <target state="new">Playlists</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Plays your liked songs, everything shuffled, or what you heard last." xml:space="preserve">
+        <source>Plays your liked songs, everything shuffled, or what you heard last.</source>
+        <target state="new">Plays your liked songs, everything shuffled, or what you heard last.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Popular" xml:space="preserve">
+        <source>Popular</source>
+        <target state="new">Popular</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Practice this line" xml:space="preserve">
+        <source>Practice this line</source>
+        <target state="new">Practice this line</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Practice this line and the next" xml:space="preserve">
+        <source>Practice this line and the next</source>
+        <target state="new">Practice this line and the next</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Practising line %lld" xml:space="preserve">
+        <source>Practising line %lld</source>
+        <target state="new">Practising line %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Practising lines %lld–%lld" xml:space="preserve">
+        <source>Practising lines %1$lld–%2$lld</source>
+        <target state="translated">Practising lines %1$lld–%2$lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Preparing files…" xml:space="preserve">
+        <source>Preparing files…</source>
+        <target state="new">Preparing files…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Preview" xml:space="preserve">
+        <source>Preview</source>
+        <target state="new">Preview</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Previous" xml:space="preserve">
+        <source>Previous</source>
+        <target state="new">Previous</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Privacy and what friends see" xml:space="preserve">
+        <source>Privacy and what friends see</source>
+        <target state="new">Privacy and what friends see</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Privacy policy" xml:space="preserve">
+        <source>Privacy policy</source>
+        <target state="new">Privacy policy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Private listening" xml:space="preserve">
+        <source>Private listening</source>
+        <target state="new">Private listening</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Private listening: nothing you play is shown or counted while it's on." xml:space="preserve">
+        <source>Private listening: nothing you play is shown or counted while it's on.</source>
+        <target state="new">Private listening: nothing you play is shown or counted while it's on.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Queue of %@" xml:space="preserve">
+        <source>Queue of %@</source>
+        <target state="new">Queue of %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Quiet and loud songs play at the same level. Works with songs on this iPhone. Your files aren't changed." xml:space="preserve">
+        <source>Quiet and loud songs play at the same level. Works with songs on this iPhone. Your files aren't changed.</source>
+        <target state="new">Quiet and loud songs play at the same level. Works with songs on this iPhone. Your files aren't changed.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rain" xml:space="preserve">
+        <source>Rain</source>
+        <target state="new">Rain</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reactions to my songs" xml:space="preserve">
+        <source>Reactions to my songs</source>
+        <target state="new">Reactions to my songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reason" xml:space="preserve">
+        <source>Reason</source>
+        <target state="new">Reason</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Recently added" xml:space="preserve">
+        <source>Recently added</source>
+        <target state="new">Recently added</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Recently played" xml:space="preserve">
+        <source>Recently played</source>
+        <target state="new">Recently played</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Record" xml:space="preserve">
+        <source>Record</source>
+        <target state="new">Record</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Refresh library" xml:space="preserve">
+        <source>Refresh library</source>
+        <target state="new">Refresh library</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Relaxed" xml:space="preserve">
+        <source>Relaxed</source>
+        <target state="new">Relaxed</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove" xml:space="preserve">
+        <source>Remove</source>
+        <target state="new">Remove</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove %lld downloaded songs?" xml:space="preserve">
+        <source>Remove %lld downloaded songs?</source>
+        <target state="new">Remove %lld downloaded songs?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove all" xml:space="preserve">
+        <source>Remove all</source>
+        <target state="new">Remove all</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove all %lld downloaded songs?" xml:space="preserve">
+        <source>Remove all %lld downloaded songs?</source>
+        <target state="new">Remove all %lld downloaded songs?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove all %lld songs from Brew on this iPhone?" xml:space="preserve">
+        <source>Remove all %lld songs from Brew on this iPhone?</source>
+        <target state="new">Remove all %lld songs from Brew on this iPhone?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove all downloads" xml:space="preserve">
+        <source>Remove all downloads</source>
+        <target state="new">Remove all downloads</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove all music from this iPhone" xml:space="preserve">
+        <source>Remove all music from this iPhone</source>
+        <target state="new">Remove all music from this iPhone</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove download" xml:space="preserve">
+        <source>Remove download</source>
+        <target state="new">Remove download</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove downloads" xml:space="preserve">
+        <source>Remove downloads</source>
+        <target state="new">Remove downloads</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove downloads from this iPhone" xml:space="preserve">
+        <source>Remove downloads from this iPhone</source>
+        <target state="new">Remove downloads from this iPhone</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove friend" xml:space="preserve">
+        <source>Remove friend</source>
+        <target state="new">Remove friend</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove from Brew" xml:space="preserve">
+        <source>Remove from Brew</source>
+        <target state="new">Remove from Brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove from queue" xml:space="preserve">
+        <source>Remove from queue</source>
+        <target state="new">Remove from queue</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove from this playlist" xml:space="preserve">
+        <source>Remove from this playlist</source>
+        <target state="new">Remove from this playlist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove picture" xml:space="preserve">
+        <source>Remove picture</source>
+        <target state="new">Remove picture</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove these downloads from your iPhone?" xml:space="preserve">
+        <source>Remove these downloads from your iPhone?</source>
+        <target state="new">Remove these downloads from your iPhone?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remove “%@” from Brew?" xml:space="preserve">
+        <source>Remove “%@” from Brew?</source>
+        <target state="new">Remove “%@” from Brew?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rename" xml:space="preserve">
+        <source>Rename</source>
+        <target state="new">Rename</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rename playlist" xml:space="preserve">
+        <source>Rename playlist</source>
+        <target state="new">Rename playlist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reorder songs" xml:space="preserve">
+        <source>Reorder songs</source>
+        <target state="new">Reorder songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Repeat all" xml:space="preserve">
+        <source>Repeat all</source>
+        <target state="new">Repeat all</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Repeat off" xml:space="preserve">
+        <source>Repeat off</source>
+        <target state="new">Repeat off</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Repeat one" xml:space="preserve">
+        <source>Repeat one</source>
+        <target state="new">Repeat one</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Replace" xml:space="preserve">
+        <source>Replace</source>
+        <target state="new">Replace</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Replace existing %@?" xml:space="preserve">
+        <source>Replace existing %@?</source>
+        <target state="new">Replace existing %@?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Replace music video" xml:space="preserve">
+        <source>Replace music video</source>
+        <target state="new">Replace music video</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Report" xml:space="preserve">
+        <source>Report</source>
+        <target state="new">Report</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Report a problem or ask for a feature (Discord)" xml:space="preserve">
+        <source>Report a problem or ask for a feature (Discord)</source>
+        <target state="new">Report a problem or ask for a feature (Discord)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Report: %@" xml:space="preserve">
+        <source>Report: %@</source>
+        <target state="new">Report: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Request sent" xml:space="preserve">
+        <source>Request sent</source>
+        <target state="new">Request sent</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Requests" xml:space="preserve">
+        <source>Requests</source>
+        <target state="new">Requests</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reset lyric timing" xml:space="preserve">
+        <source>Reset lyric timing</source>
+        <target state="new">Reset lyric timing</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rhythm game" xml:space="preserve">
+        <source>Rhythm game</source>
+        <target state="new">Rhythm game</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ring" xml:space="preserve">
+        <source>Ring</source>
+        <target state="new">Ring</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sample collection" xml:space="preserve">
+        <source>Sample collection</source>
+        <target state="new">Sample collection</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Samples · Temporary session" xml:space="preserve">
+        <source>Samples · Temporary session</source>
+        <target state="new">Samples · Temporary session</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save" xml:space="preserve">
+        <source>Save</source>
+        <target state="new">Save</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save a copy of all songs" xml:space="preserve">
+        <source>Save a copy of all songs</source>
+        <target state="new">Save a copy of all songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save as playlist" xml:space="preserve">
+        <source>Save as playlist</source>
+        <target state="new">Save as playlist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save queue as playlist" xml:space="preserve">
+        <source>Save queue as playlist</source>
+        <target state="new">Save queue as playlist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saved as “%@”" xml:space="preserve">
+        <source>Saved as “%@”</source>
+        <target state="new">Saved as “%@”</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saving…" xml:space="preserve">
+        <source>Saving…</source>
+        <target state="new">Saving…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Say hi. Only the people in this session see it." xml:space="preserve">
+        <source>Say hi. Only the people in this session see it.</source>
+        <target state="new">Say hi. Only the people in this session see it.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Say something…" xml:space="preserve">
+        <source>Say something…</source>
+        <target state="new">Say something…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Search" xml:space="preserve">
+        <source>Search</source>
+        <target state="new">Search</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Seasonal decorations" xml:space="preserve">
+        <source>Seasonal decorations</source>
+        <target state="new">Seasonal decorations</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Second colour" xml:space="preserve">
+        <source>Second colour</source>
+        <target state="new">Second colour</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="See my profile" xml:space="preserve">
+        <source>See my profile</source>
+        <target state="new">See my profile</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Send" xml:space="preserve">
+        <source>Send</source>
+        <target state="new">Send</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Send crash reports" xml:space="preserve">
+        <source>Send crash reports</source>
+        <target state="new">Send crash reports</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Send report" xml:space="preserve">
+        <source>Send report</source>
+        <target state="new">Send report</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Settings" xml:space="preserve">
+        <source>Settings</source>
+        <target state="new">Settings</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Settings → Backup: with your iPhone's backup, or a copy anywhere you like." xml:space="preserve">
+        <source>Settings → Backup: with your iPhone's backup, or a copy anywhere you like.</source>
+        <target state="new">Settings → Backup: with your iPhone's backup, or a copy anywhere you like.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Settings → Discord. Your song on your profile, no PC needed." xml:space="preserve">
+        <source>Settings → Discord. Your song on your profile, no PC needed.</source>
+        <target state="new">Settings → Discord. Your song on your profile, no PC needed.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Settings → Library check finds missing covers and lyrics and songs you have twice. The same cover is kept once." xml:space="preserve">
+        <source>Settings → Library check finds missing covers and lyrics and songs you have twice. The same cover is kept once.</source>
+        <target state="new">Settings → Library check finds missing covers and lyrics and songs you have twice. The same cover is kept once.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Settings → Sound: more bass, warmer, clearer voices, and the same loudness for every song." xml:space="preserve">
+        <source>Settings → Sound: more bass, warmer, clearer voices, and the same loudness for every song.</source>
+        <target state="new">Settings → Sound: more bass, warmer, clearer voices, and the same loudness for every song.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Settings → Vinyl cover. The cover spins like a record." xml:space="preserve">
+        <source>Settings → Vinyl cover. The cover spins like a record.</source>
+        <target state="new">Settings → Vinyl cover. The cover spins like a record.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share" xml:space="preserve">
+        <source>Share</source>
+        <target state="new">Share</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share a playlist" xml:space="preserve">
+        <source>Share a playlist</source>
+        <target state="new">Share a playlist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share as a song list" xml:space="preserve">
+        <source>Share as a song list</source>
+        <target state="new">Share as a song list</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share covers" xml:space="preserve">
+        <source>Share covers</source>
+        <target state="new">Share covers</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share lyrics as a picture" xml:space="preserve">
+        <source>Share lyrics as a picture</source>
+        <target state="new">Share lyrics as a picture</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share my chart" xml:space="preserve">
+        <source>Share my chart</source>
+        <target state="new">Share my chart</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share the link" xml:space="preserve">
+        <source>Share the link</source>
+        <target state="new">Share the link</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share this line" xml:space="preserve">
+        <source>Share this line</source>
+        <target state="new">Share this line</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shared by @%@" xml:space="preserve">
+        <source>Shared by @%@</source>
+        <target state="new">Shared by @%@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sharing shows your username, current and last played song and up to 50 most played songs, artists and counts to signed-in listeners. Audio stays on your device." xml:space="preserve">
+        <source>Sharing shows your username, current and last played song and up to 50 most played songs, artists and counts to signed-in listeners. Audio stays on your device.</source>
+        <target state="new">Sharing shows your username, current and last played song and up to 50 most played songs, artists and counts to signed-in listeners. Audio stays on your device.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show %lld versions" xml:space="preserve">
+        <source>Show %lld versions</source>
+        <target state="new">Show %lld versions</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show album cover" xml:space="preserve">
+        <source>Show album cover</source>
+        <target state="new">Show album cover</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show all" xml:space="preserve">
+        <source>Show all</source>
+        <target state="new">Show all</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show all %lld songs" xml:space="preserve">
+        <source>Show all %lld songs</source>
+        <target state="new">Show all %lld songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show friends what I'm playing" xml:space="preserve">
+        <source>Show friends what I'm playing</source>
+        <target state="new">Show friends what I'm playing</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show music video" xml:space="preserve">
+        <source>Show music video</source>
+        <target state="new">Show music video</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show the cover" xml:space="preserve">
+        <source>Show the cover</source>
+        <target state="new">Show the cover</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show the song you're playing on your Discord profile, with the cover and a time bar. Works anywhere, no computer needed." xml:space="preserve">
+        <source>Show the song you're playing on your Discord profile, with the cover and a time bar. Works anywhere, no computer needed.</source>
+        <target state="new">Show the song you're playing on your Discord profile, with the cover and a time bar. Works anywhere, no computer needed.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show what I'm playing" xml:space="preserve">
+        <source>Show what I'm playing</source>
+        <target state="new">Show what I'm playing</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shows less" xml:space="preserve">
+        <source>Shows less</source>
+        <target state="new">Shows less</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shows more" xml:space="preserve">
+        <source>Shows more</source>
+        <target state="new">Shows more</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shuffle" xml:space="preserve">
+        <source>Shuffle</source>
+        <target state="new">Shuffle</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shuffle all" xml:space="preserve">
+        <source>Shuffle all</source>
+        <target state="new">Shuffle all</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shuffle downloads" xml:space="preserve">
+        <source>Shuffle downloads</source>
+        <target state="new">Shuffle downloads</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shuffle songs" xml:space="preserve">
+        <source>Shuffle songs</source>
+        <target state="new">Shuffle songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sign in" xml:space="preserve">
+        <source>Sign in</source>
+        <target state="new">Sign in</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sign in first, then open the file again." xml:space="preserve">
+        <source>Sign in first, then open the file again.</source>
+        <target state="new">Sign in first, then open the file again.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sign in first, then open the link again." xml:space="preserve">
+        <source>Sign in first, then open the link again.</source>
+        <target state="new">Sign in first, then open the link again.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sign in with a passkey" xml:space="preserve">
+        <source>Sign in with a passkey</source>
+        <target state="new">Sign in with a passkey</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sign in with your own account to make playlists." xml:space="preserve">
+        <source>Sign in with your own account to make playlists.</source>
+        <target state="new">Sign in with your own account to make playlists.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sign out" xml:space="preserve">
+        <source>Sign out</source>
+        <target state="new">Sign out</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sign out of Brew?" xml:space="preserve">
+        <source>Sign out of Brew?</source>
+        <target state="new">Sign out of Brew?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Siri and Shortcuts play your liked songs, everything shuffled, or one song by name." xml:space="preserve">
+        <source>Siri and Shortcuts play your liked songs, everything shuffled, or one song by name.</source>
+        <target state="new">Siri and Shortcuts play your liked songs, everything shuffled, or one song by name.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Size" xml:space="preserve">
+        <source>Size</source>
+        <target state="new">Size</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Skip (%lld left)" xml:space="preserve">
+        <source>Skip (%lld left)</source>
+        <target state="new">Skip (%lld left)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sleep timer" xml:space="preserve">
+        <source>Sleep timer</source>
+        <target state="new">Sleep timer</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Slow" xml:space="preserve">
+        <source>Slow</source>
+        <target state="new">Slow</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Small" xml:space="preserve">
+        <source>Small</source>
+        <target state="new">Small</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="So close. They win." xml:space="preserve">
+        <source>So close. They win.</source>
+        <target state="new">So close. They win.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Soft taps and chimes while music is paused." xml:space="preserve">
+        <source>Soft taps and chimes while music is paused.</source>
+        <target state="new">Soft taps and chimes while music is paused.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Something went wrong" xml:space="preserve">
+        <source>Something went wrong</source>
+        <target state="new">Something went wrong</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Song" xml:space="preserve">
+        <source>Song</source>
+        <target state="new">Song</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Song aura" xml:space="preserve">
+        <source>Song aura</source>
+        <target state="new">Song aura</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Song cover" xml:space="preserve">
+        <source>Song cover</source>
+        <target state="new">Song cover</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Song, artist or filename" xml:space="preserve">
+        <source>Song, artist or filename</source>
+        <target state="new">Song, artist or filename</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Songs" xml:space="preserve">
+        <source>Songs</source>
+        <target state="new">Songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Songs &amp; folders  ·  JSON &amp; LRC lyrics  ·  MP4 &amp; MOV videos  ·  Cover images" xml:space="preserve">
+        <source>Songs &amp; folders  ·  JSON &amp; LRC lyrics  ·  MP4 &amp; MOV videos  ·  Cover images</source>
+        <target state="new">Songs &amp; folders  ·  JSON &amp; LRC lyrics  ·  MP4 &amp; MOV videos  ·  Cover images</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Songs flow into each other, also when one or all repeat." xml:space="preserve">
+        <source>Songs flow into each other, also when one or all repeat.</source>
+        <target state="new">Songs flow into each other, also when one or all repeat.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Songs that only differ by (…) or […] in the title, like (v1) or [Sessions], show as one song. Tap “versions” to see them all." xml:space="preserve">
+        <source>Songs that only differ by (…) or […] in the title, like (v1) or [Sessions], show as one song. Tap “versions” to see them all.</source>
+        <target state="new">Songs that only differ by (…) or […] in the title, like (v1) or [Sessions], show as one song. Tap “versions” to see them all.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Songs you add from now on are in the Files app: On My iPhone → Brew → Brew Music. Songs added earlier are kept inside Brew. Both count toward Brew's size in iPhone Settings → General → iPhone Storage and aren't in iCloud backups; deleting Brew removes them, so keep your originals. Deleting a file in Brew Music removes the song from Brew." xml:space="preserve">
+        <source>Songs you add from now on are in the Files app: On My iPhone → Brew → Brew Music. Songs added earlier are kept inside Brew. Both count toward Brew's size in iPhone Settings → General → iPhone Storage and aren't in iCloud backups; deleting Brew removes them, so keep your originals. Deleting a file in Brew Music removes the song from Brew.</source>
+        <target state="new">Songs you add from now on are in the Files app: On My iPhone → Brew → Brew Music. Songs added earlier are kept inside Brew. Both count toward Brew's size in iPhone Settings → General → iPhone Storage and aren't in iCloud backups; deleting Brew removes them, so keep your originals. Deleting a file in Brew Music removes the song from Brew.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Songs you have twice" xml:space="preserve">
+        <source>Songs you have twice</source>
+        <target state="new">Songs you have twice</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sound" xml:space="preserve">
+        <source>Sound</source>
+        <target state="new">Sound</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sounds &amp; motion" xml:space="preserve">
+        <source>Sounds &amp; motion</source>
+        <target state="new">Sounds &amp; motion</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sparkles" xml:space="preserve">
+        <source>Sparkles</source>
+        <target state="new">Sparkles</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Speakers and headphones" xml:space="preserve">
+        <source>Speakers and headphones</source>
+        <target state="new">Speakers and headphones</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Speed" xml:space="preserve">
+        <source>Speed</source>
+        <target state="new">Speed</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start" xml:space="preserve">
+        <source>Start</source>
+        <target state="new">Start</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start a session" xml:space="preserve">
+        <source>Start a session</source>
+        <target state="new">Start a session</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start over" xml:space="preserve">
+        <source>Start over</source>
+        <target state="new">Start over</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start typing their username" xml:space="preserve">
+        <source>Start typing their username</source>
+        <target state="new">Start typing their username</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stop downloading" xml:space="preserve">
+        <source>Stop downloading</source>
+        <target state="new">Stop downloading</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stop practising" xml:space="preserve">
+        <source>Stop practising</source>
+        <target state="new">Stop practising</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Stop sharing" xml:space="preserve">
+        <source>Stop sharing</source>
+        <target state="new">Stop sharing</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Storybook" xml:space="preserve">
+        <source>Storybook</source>
+        <target state="new">Storybook</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Swipe down on the Home Screen and type a song, album or playlist." xml:space="preserve">
+        <source>Swipe down on the Home Screen and type a song, album or playlist.</source>
+        <target state="new">Swipe down on the Home Screen and type a song, album or playlist.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sync now" xml:space="preserve">
+        <source>Sync now</source>
+        <target state="new">Sync now</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Synced across devices" xml:space="preserve">
+        <source>Synced across devices</source>
+        <target state="new">Synced across devices</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TOP SONGS" xml:space="preserve">
+        <source>TOP SONGS</source>
+        <target state="new">TOP SONGS</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Take it back" xml:space="preserve">
+        <source>Take it back</source>
+        <target state="new">Take it back</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap a lane when its arrow reaches the line." xml:space="preserve">
+        <source>Tap a lane when its arrow reaches the line.</source>
+        <target state="new">Tap a lane when its arrow reaches the line.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap the heart next to a song" xml:space="preserve">
+        <source>Tap the heart next to a song</source>
+        <target state="new">Tap the heart next to a song</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap to leave" xml:space="preserve">
+        <source>Tap to leave</source>
+        <target state="new">Tap to leave</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap up to four lines" xml:space="preserve">
+        <source>Tap up to four lines</source>
+        <target state="new">Tap up to four lines</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap ••• next to any song and choose Add to playlist." xml:space="preserve">
+        <source>Tap ••• next to any song and choose Add to playlist.</source>
+        <target state="new">Tap ••• next to any song and choose Add to playlist.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap ⬇︎ on an album or playlist, or Download in a song's ⋯ menu. Downloaded songs play with no internet." xml:space="preserve">
+        <source>Tap ⬇︎ on an album or playlist, or Download in a song's ⋯ menu. Downloaded songs play with no internet.</source>
+        <target state="new">Tap ⬇︎ on an album or playlist, or Download in a song's ⋯ menu. Downloaded songs play with no internet.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Taste match" xml:space="preserve">
+        <source>Taste match</source>
+        <target state="new">Taste match</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That duel is over" xml:space="preserve">
+        <source>That duel is over</source>
+        <target state="new">That duel is over</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The game needs a word-timed JSON for this song." xml:space="preserve">
+        <source>The game needs a word-timed JSON for this song.</source>
+        <target state="new">The game needs a word-timed JSON for this song.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The host's copy" xml:space="preserve">
+        <source>The host's copy</source>
+        <target state="new">The host's copy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The host's copy: this session only" xml:space="preserve">
+        <source>The host's copy: this session only</source>
+        <target state="new">The host's copy: this session only</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The line being sung shows big on the Lock Screen player, in Control Center, in the car and on your Apple Watch, with the song and artist underneath. Works with songs that have timed lyrics." xml:space="preserve">
+        <source>The line being sung shows big on the Lock Screen player, in Control Center, in the car and on your Apple Watch, with the song and artist underneath. Works with songs that have timed lyrics.</source>
+        <target state="new">The line being sung shows big on the Lock Screen player, in Control Center, in the car and on your Apple Watch, with the song and artist underneath. Works with songs that have timed lyrics.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The link no longer works." xml:space="preserve">
+        <source>The link no longer works.</source>
+        <target state="new">The link no longer works.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The music Brew copied onto this iPhone is removed too. The originals in the Files app are not touched." xml:space="preserve">
+        <source>The music Brew copied onto this iPhone is removed too. The originals in the Files app are not touched.</source>
+        <target state="new">The music Brew copied onto this iPhone is removed too. The originals in the Files app are not touched.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The rhythm game of this song, both at the same moment." xml:space="preserve">
+        <source>The rhythm game of this song, both at the same moment.</source>
+        <target state="new">The rhythm game of this song, both at the same moment.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The same Brew on Windows (cukees.com/download/windows) and in any browser at cukees.com." xml:space="preserve">
+        <source>The same Brew on Windows (cukees.com/download/windows) and in any browser at cukees.com.</source>
+        <target state="new">The same Brew on Windows (cukees.com/download/windows) and in any browser at cukees.com.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The sky takes each cover's colour, and what falls matches it: hearts, stars, petals, snow, bubbles or notes." xml:space="preserve">
+        <source>The sky takes each cover's colour, and what falls matches it: hearts, stars, petals, snow, bubbles or notes.</source>
+        <target state="new">The sky takes each cover's colour, and what falls matches it: hearts, stars, petals, snow, bubbles or notes.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The songs in your cloud are deleted as well, and a running subscription is cancelled." xml:space="preserve">
+        <source>The songs in your cloud are deleted as well, and a running subscription is cancelled.</source>
+        <target state="new">The songs in your cloud are deleted as well, and a running subscription is cancelled.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The songs stay in your library." xml:space="preserve">
+        <source>The songs stay in your library.</source>
+        <target state="new">The songs stay in your library.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Then drop songs, albums or folders onto the page. Keep Brew open on this screen until it's done: iPhones pause transfers in the background." xml:space="preserve">
+        <source>Then drop songs, albums or folders onto the page. Keep Brew open on this screen until it's done: iPhones pause transfers in the background.</source>
+        <target state="new">Then drop songs, albums or folders onto the page. Keep Brew open on this screen until it's done: iPhones pause transfers in the background.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="There are too few words in this song's lyrics to make a game" xml:space="preserve">
+        <source>There are too few words in this song's lyrics to make a game</source>
+        <target state="new">There are too few words in this song's lyrics to make a game</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="They are in Brew now: Home and Search show them. The files are in the Files app under On My iPhone → Brew → Brew Music, and Settings shows how much space your music takes. Your originals stay on the computer." xml:space="preserve">
+        <source>They are in Brew now: Home and Search show them. The files are in the Files app under On My iPhone → Brew → Brew Music, and Settings shows how much space your music takes. Your originals stay on the computer.</source>
+        <target state="new">They are in Brew now: Home and Search show them. The files are in the Files app under On My iPhone → Brew → Brew Music, and Settings shows how much space your music takes. Your originals stay on the computer.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="They keep their charts to themselves." xml:space="preserve">
+        <source>They keep their charts to themselves.</source>
+        <target state="new">They keep their charts to themselves.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="They see your invitation now, for 10 minutes. The game starts by itself when they say yes." xml:space="preserve">
+        <source>They see your invitation now, for 10 minutes. The game starts by itself when they say yes.</source>
+        <target state="new">They see your invitation now, for 10 minutes. The game starts by itself when they say yes.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="They show up here as soon as you add songs." xml:space="preserve">
+        <source>They show up here as soon as you add songs.</source>
+        <target state="new">They show up here as soon as you add songs.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="They stay in your cloud and keep streaming." xml:space="preserve">
+        <source>They stay in your cloud and keep streaming.</source>
+        <target state="new">They stay in your cloud and keep streaming.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This closes your Brew account for good: your username, likes, plays, playlists and synced lyrics are deleted from cukees.com." xml:space="preserve">
+        <source>This closes your Brew account for good: your username, likes, plays, playlists and synced lyrics are deleted from cukees.com.</source>
+        <target state="new">This closes your Brew account for good: your username, likes, plays, playlists and synced lyrics are deleted from cukees.com.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This iPhone isn't on Wi-Fi" xml:space="preserve">
+        <source>This iPhone isn't on Wi-Fi</source>
+        <target state="new">This iPhone isn't on Wi-Fi</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This is the host's copy. It plays for this session only." xml:space="preserve">
+        <source>This is the host's copy. It plays for this session only.</source>
+        <target state="new">This is the host's copy. It plays for this session only.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This profile is private. Become friends to see their charts." xml:space="preserve">
+        <source>This profile is private. Become friends to see their charts.</source>
+        <target state="new">This profile is private. Become friends to see their charts.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This session ends in %lld min (sessions last 4 hours at most)." xml:space="preserve">
+        <source>This session ends in %lld min (sessions last 4 hours at most).</source>
+        <target state="new">This session ends in %lld min (sessions last 4 hours at most).</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This song has no lyrics on this iPhone yet." xml:space="preserve">
+        <source>This song has no lyrics on this iPhone yet.</source>
+        <target state="new">This song has no lyrics on this iPhone yet.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This song is from a library that is shared with you. It streams, and it stays as it is." xml:space="preserve">
+        <source>This song is from a library that is shared with you. It streams, and it stays as it is.</source>
+        <target state="new">This song is from a library that is shared with you. It streams, and it stays as it is.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Three instrumentals, timed lyrics and a video. No account needed. Sample sessions don’t save changes." xml:space="preserve">
+        <source>Three instrumentals, timed lyrics and a video. No account needed. Sample sessions don’t save changes.</source>
+        <target state="new">Three instrumentals, timed lyrics and a video. No account needed. Sample sessions don’t save changes.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tilt the cover" xml:space="preserve">
+        <source>Tilt the cover</source>
+        <target state="new">Tilt the cover</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Time" xml:space="preserve">
+        <source>Time</source>
+        <target state="new">Time</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Timing" xml:space="preserve">
+        <source>Timing</source>
+        <target state="new">Timing</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Title" xml:space="preserve">
+        <source>Title</source>
+        <target state="new">Title</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Top 5" xml:space="preserve">
+        <source>Top 5</source>
+        <target state="new">Top 5</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Top 5 worldwide" xml:space="preserve">
+        <source>Top 5 worldwide</source>
+        <target state="new">Top 5 worldwide</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Top 10 songs" xml:space="preserve">
+        <source>Top 10 songs</source>
+        <target state="new">Top 10 songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Top albums" xml:space="preserve">
+        <source>Top albums</source>
+        <target state="new">Top albums</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Top artists" xml:space="preserve">
+        <source>Top artists</source>
+        <target state="new">Top artists</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Top songs" xml:space="preserve">
+        <source>Top songs</source>
+        <target state="new">Top songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Translation" xml:space="preserve">
+        <source>Translation</source>
+        <target state="new">Translation</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Try again" xml:space="preserve">
+        <source>Try again</source>
+        <target state="new">Try again</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Try fewer letters, or another spelling." xml:space="preserve">
+        <source>Try fewer letters, or another spelling.</source>
+        <target state="new">Try fewer letters, or another spelling.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn off" xml:space="preserve">
+        <source>Turn off</source>
+        <target state="new">Turn off</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Typewriter" xml:space="preserve">
+        <source>Typewriter</source>
+        <target state="new">Typewriter</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlike" xml:space="preserve">
+        <source>Unlike</source>
+        <target state="new">Unlike</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlink video" xml:space="preserve">
+        <source>Unlink video</source>
+        <target state="new">Unlink video</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Up next" xml:space="preserve">
+        <source>Up next</source>
+        <target state="new">Up next</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Upload" xml:space="preserve">
+        <source>Upload</source>
+        <target state="new">Upload</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Upload music" xml:space="preserve">
+        <source>Upload music</source>
+        <target state="new">Upload music</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Use a video as a music video or a photo as cover art. Both stay on this iPhone." xml:space="preserve">
+        <source>Use a video as a music video or a photo as cover art. Both stay on this iPhone.</source>
+        <target state="new">Use a video as a music video or a photo as cover art. Both stay on this iPhone.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Username" xml:space="preserve">
+        <source>Username</source>
+        <target state="new">Username</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="VIDEO" xml:space="preserve">
+        <source>VIDEO</source>
+        <target state="new">VIDEO</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Video ended" xml:space="preserve">
+        <source>Video ended</source>
+        <target state="new">Video ended</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Video starts in %llds" xml:space="preserve">
+        <source>Video starts in %llds</source>
+        <target state="new">Video starts in %llds</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Video unavailable · audio continues" xml:space="preserve">
+        <source>Video unavailable · audio continues</source>
+        <target state="new">Video unavailable · audio continues</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Video unlinked" xml:space="preserve">
+        <source>Video unlinked</source>
+        <target state="new">Video unlinked</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Videos use extra data. Switch back to the cover from the player." xml:space="preserve">
+        <source>Videos use extra data. Switch back to the cover from the player.</source>
+        <target state="new">Videos use extra data. Switch back to the cover from the player.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Vinyl" xml:space="preserve">
+        <source>Vinyl</source>
+        <target state="new">Vinyl</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Vinyl cover" xml:space="preserve">
+        <source>Vinyl cover</source>
+        <target state="new">Vinyl cover</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Vocals" xml:space="preserve">
+        <source>Vocals</source>
+        <target state="new">Vocals</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Waiting for @%@…" xml:space="preserve">
+        <source>Waiting for @%@…</source>
+        <target state="new">Waiting for @%@…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Waiting for the other one to finish…" xml:space="preserve">
+        <source>Waiting for the other one to finish…</source>
+        <target state="new">Waiting for the other one to finish…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Warm" xml:space="preserve">
+        <source>Warm</source>
+        <target state="new">Warm</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Waves" xml:space="preserve">
+        <source>Waves</source>
+        <target state="new">Waves</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Welcome to Brew" xml:space="preserve">
+        <source>Welcome to Brew</source>
+        <target state="new">Welcome to Brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What are you up to?" xml:space="preserve">
+        <source>What are you up to?</source>
+        <target state="new">What are you up to?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What do you want to hear?" xml:space="preserve">
+        <source>What do you want to hear?</source>
+        <target state="new">What do you want to hear?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What friends play, their charts, listening together" xml:space="preserve">
+        <source>What friends play, their charts, listening together</source>
+        <target state="new">What friends play, their charts, listening together</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What the world listens to right now, in Search." xml:space="preserve">
+        <source>What the world listens to right now, in Search.</source>
+        <target state="new">What the world listens to right now, in Search.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="What's on repeat?" xml:space="preserve">
+        <source>What's on repeat?</source>
+        <target state="new">What's on repeat?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Who sees your profile and charts" xml:space="preserve">
+        <source>Who sees your profile and charts</source>
+        <target state="new">Who sees your profile and charts</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="With %lld songs in it" xml:space="preserve">
+        <source>With %lld songs in it</source>
+        <target state="new">With %lld songs in it</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="With a cable: Apple Devices (Windows) or Finder (Mac) → your iPhone → Files → Brew. Or drop music into Files → On My iPhone → Brew. Brew adds it the next time it opens." xml:space="preserve">
+        <source>With a cable: Apple Devices (Windows) or Finder (Mac) → your iPhone → Files → Brew. Or drop music into Files → On My iPhone → Brew. Brew adds it the next time it opens.</source>
+        <target state="new">With a cable: Apple Devices (Windows) or Finder (Mac) → your iPhone → Files → Brew. Or drop music into Files → On My iPhone → Brew. Brew adds it the next time it opens.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="With this song in it" xml:space="preserve">
+        <source>With this song in it</source>
+        <target state="new">With this song in it</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Worldwide chart from Deezer." xml:space="preserve">
+        <source>Worldwide chart from Deezer.</source>
+        <target state="new">Worldwide chart from Deezer.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wrapped" xml:space="preserve">
+        <source>Wrapped</source>
+        <target state="new">Wrapped</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You" xml:space="preserve">
+        <source>You</source>
+        <target state="new">You</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You and %@ are friends now" xml:space="preserve">
+        <source>You and %@ are friends now</source>
+        <target state="new">You and %@ are friends now</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You both play the same song at the same moment. Whoever hits more of it wins." xml:space="preserve">
+        <source>You both play the same song at the same moment. Whoever hits more of it wins.</source>
+        <target state="new">You both play the same song at the same moment. Whoever hits more of it wins.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You don't have this song with word timing, so you can't play this one." xml:space="preserve">
+        <source>You don't have this song with word timing, so you can't play this one.</source>
+        <target state="new">You don't have this song with word timing, so you can't play this one.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You have %lld of %lld songs. The others join the playlist once you add them to Brew." xml:space="preserve">
+        <source>You have %1$lld of %2$lld songs. The others join the playlist once you add them to Brew.</source>
+        <target state="translated">You have %1$lld of %2$lld songs. The others join the playlist once you add them to Brew.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You stop being friends and can't see or find each other." xml:space="preserve">
+        <source>You stop being friends and can't see or find each other.</source>
+        <target state="new">You stop being friends and can't see or find each other.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You will no longer see each other in community charts." xml:space="preserve">
+        <source>You will no longer see each other in community charts.</source>
+        <target state="new">You will no longer see each other in community charts.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You win!" xml:space="preserve">
+        <source>You win!</source>
+        <target state="new">You win!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You win: they left." xml:space="preserve">
+        <source>You win: they left.</source>
+        <target state="new">You win: they left.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You're hosting" xml:space="preserve">
+        <source>You're hosting</source>
+        <target state="new">You're hosting</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You're hosting from another device. What plays here isn't shared." xml:space="preserve">
+        <source>You're hosting from another device. What plays here isn't shared.</source>
+        <target state="new">You're hosting from another device. What plays here isn't shared.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You're offline" xml:space="preserve">
+        <source>You're offline</source>
+        <target state="new">You're offline</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your %lld downloaded songs still play." xml:space="preserve">
+        <source>Your %lld downloaded songs still play.</source>
+        <target state="new">Your %lld downloaded songs still play.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your best: %@" xml:space="preserve">
+        <source>Your best: %@</source>
+        <target state="new">Your best: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your cloud" xml:space="preserve">
+        <source>Your cloud</source>
+        <target state="new">Your cloud</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your cloud songs stay until %@. Download the ones you want to keep on this iPhone." xml:space="preserve">
+        <source>Your cloud songs stay until %@. Download the ones you want to keep on this iPhone.</source>
+        <target state="new">Your cloud songs stay until %@. Download the ones you want to keep on this iPhone.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your files stay on your devices. The one exception is a listening session you host: the songs you play are copied to the people in it and deleted when it ends. Likes, plays, playlists and lyric files sync with your account, so the same song on your PC and here shares them. To have a song on both, add the file on both." xml:space="preserve">
+        <source>Your files stay on your devices. The one exception is a listening session you host: the songs you play are copied to the people in it and deleted when it ends. Likes, plays, playlists and lyric files sync with your account, so the same song on your PC and here shares them. To have a song on both, add the file on both.</source>
+        <target state="new">Your files stay on your devices. The one exception is a listening session you host: the songs you play are copied to the people in it and deleted when it ends. Likes, plays, playlists and lyric files sync with your account, so the same song on your PC and here shares them. To have a song on both, add the file on both.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your month &amp; year in Brew" xml:space="preserve">
+        <source>Your month &amp; year in Brew</source>
+        <target state="new">Your month &amp; year in Brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your month and year" xml:space="preserve">
+        <source>Your month and year</source>
+        <target state="new">Your month and year</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your music" xml:space="preserve">
+        <source>Your music</source>
+        <target state="new">Your music</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your music files, beautifully played." xml:space="preserve">
+        <source>Your music files, beautifully played.</source>
+        <target state="new">Your music files, beautifully played.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your music stays on this iPhone. Likes, playlists and lyrics are kept in your account." xml:space="preserve">
+        <source>Your music stays on this iPhone. Likes, playlists and lyrics are kept in your account.</source>
+        <target state="new">Your music stays on this iPhone. Likes, playlists and lyrics are kept in your account.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your music, your files" xml:space="preserve">
+        <source>Your music, your files</source>
+        <target state="new">Your music, your files</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your password" xml:space="preserve">
+        <source>Your password</source>
+        <target state="new">Your password</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your profile" xml:space="preserve">
+        <source>Your profile</source>
+        <target state="new">Your profile</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your songs are only on this iPhone. If it gets lost, they are gone." xml:space="preserve">
+        <source>Your songs are only on this iPhone. If it gets lost, they are gone.</source>
+        <target state="new">Your songs are only on this iPhone. If it gets lost, they are gone.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your songs are part of this iPhone's own backup." xml:space="preserve">
+        <source>Your songs are part of this iPhone's own backup.</source>
+        <target state="new">Your songs are part of this iPhone's own backup.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your songs aren't in iCloud backups. You saved a copy on %@." xml:space="preserve">
+        <source>Your songs aren't in iCloud backups. You saved a copy on %@.</source>
+        <target state="new">Your songs aren't in iCloud backups. You saved a copy on %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your songs on this iPhone still play." xml:space="preserve">
+        <source>Your songs on this iPhone still play.</source>
+        <target state="new">Your songs on this iPhone still play.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your sound" xml:space="preserve">
+        <source>Your sound</source>
+        <target state="new">Your sound</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your top songs" xml:space="preserve">
+        <source>Your top songs</source>
+        <target state="new">Your top songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your username can only be changed by cookie." xml:space="preserve">
+        <source>Your username can only be changed by cookie.</source>
+        <target state="new">Your username can only be changed by cookie.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your year of listening" xml:space="preserve">
+        <source>Your year of listening</source>
+        <target state="new">Your year of listening</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="afternoon" xml:space="preserve">
+        <source>afternoon</source>
+        <target state="new">afternoon</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="best day" xml:space="preserve">
+        <source>best day</source>
+        <target state="new">best day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="brew" xml:space="preserve">
+        <source>brew</source>
+        <target state="new">brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="cukees.com" xml:space="preserve">
+        <source>cukees.com</source>
+        <target state="new">cukees.com</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="days in a row" xml:space="preserve">
+        <source>days in a row</source>
+        <target state="new">days in a row</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="days with music" xml:space="preserve">
+        <source>days with music</source>
+        <target state="new">days with music</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="different songs" xml:space="preserve">
+        <source>different songs</source>
+        <target state="new">different songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="early" xml:space="preserve">
+        <source>early</source>
+        <target state="new">early</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="evening" xml:space="preserve">
+        <source>evening</source>
+        <target state="new">evening</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="in a row" xml:space="preserve">
+        <source>in a row</source>
+        <target state="new">in a row</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="late" xml:space="preserve">
+        <source>late</source>
+        <target state="new">late</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="listened" xml:space="preserve">
+        <source>listened</source>
+        <target state="new">listened</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="minutes" xml:space="preserve">
+        <source>minutes</source>
+        <target state="new">minutes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="miss" xml:space="preserve">
+        <source>miss</source>
+        <target state="new">miss</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="missed" xml:space="preserve">
+        <source>missed</source>
+        <target state="new">missed</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="morning" xml:space="preserve">
+        <source>morning</source>
+        <target state="new">morning</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="okay" xml:space="preserve">
+        <source>okay</source>
+        <target state="new">okay</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="perfect" xml:space="preserve">
+        <source>perfect</source>
+        <target state="new">perfect</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="plays" xml:space="preserve">
+        <source>plays</source>
+        <target state="new">plays</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="score" xml:space="preserve">
+        <source>score</source>
+        <target state="new">score</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="songs" xml:space="preserve">
+        <source>songs</source>
+        <target state="new">songs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="top artist" xml:space="preserve">
+        <source>top artist</source>
+        <target state="new">top artist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="top songs, favorite artist and a picture to share" xml:space="preserve">
+        <source>top songs, favorite artist and a picture to share</source>
+        <target state="new">top songs, favorite artist and a picture to share</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="up late" xml:space="preserve">
+        <source>up late</source>
+        <target state="new">up late</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="your %@ in Brew" xml:space="preserve">
+        <source>your %@ in Brew</source>
+        <target state="new">your %@ in Brew</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="“%@” stays once. %lld music files are deleted from this iPhone. If one is a clean and one an explicit version, listen first." xml:space="preserve">
+        <source>“%1$@” stays once. %2$lld music files are deleted from this iPhone. If one is a clean and one an explicit version, listen first.</source>
+        <target state="translated">“%1$@” stays once. %2$lld music files are deleted from this iPhone. If one is a clean and one an explicit version, listen first.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="“Listen along” button" xml:space="preserve">
+        <source>“Listen along” button</source>
+        <target state="new">“Listen along” button</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="☕ first coffee" xml:space="preserve">
+        <source>☕ first coffee</source>
+        <target state="new">☕ first coffee</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="🌙 up too late" xml:space="preserve">
+        <source>🌙 up too late</source>
+        <target state="new">🌙 up too late</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="🍪 baking" xml:space="preserve">
+        <source>🍪 baking</source>
+        <target state="new">🍪 baking</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="🎧 on repeat" xml:space="preserve">
+        <source>🎧 on repeat</source>
+        <target state="new">🎧 on repeat</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="💤 back soon" xml:space="preserve">
+        <source>💤 back soon</source>
+        <target state="new">💤 back soon</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="📚 studying" xml:space="preserve">
+        <source>📚 studying</source>
+        <target state="new">📚 studying</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="🔥 %lld days in a row" xml:space="preserve">
+        <source>🔥 %lld days in a row</source>
+        <target state="new">🔥 %lld days in a row</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="🔥 %lld days · longest %lld" xml:space="preserve">
+        <source>🔥 %1$lld days · longest %2$lld</source>
+        <target state="translated">🔥 %1$lld days · longest %2$lld</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

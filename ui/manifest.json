@@ -1,0 +1,80 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "74815C59-F2D8-41E2-BEEC-1E9FF785356A",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "E5CE4488-E32A-4915-AEE7-A199A771A854.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "LibraryCheck_0_B1B4E423-9B6A-4367-8734-15FC8D600367.png",
+        "timestamp" : 1798017894.702
+      }
+    ],
+    "testIdentifier" : "BrewUITests/testLibraryCheckOpensAndCloses()",
+    "testIdentifierURL" : "test://com.apple.xcode/Brew/BrewUITests/BrewUITests/testLibraryCheckOpensAndCloses"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "74815C59-F2D8-41E2-BEEC-1E9FF785356A",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "48F2E3E0-F895-4B24-B146-38B769C3422C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "GamePause_0_01E78C92-8BA6-4EEE-934F-768F82453CC3.png",
+        "timestamp" : 1798017933.461
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "74815C59-F2D8-41E2-BEEC-1E9FF785356A",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "703CFE80-5921-4CA2-BB90-F3267D0F4D91.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "GamePlay_0_45E9A0B5-4E50-4F16-B210-E12065D16577.png",
+        "timestamp" : 1798017931.457
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "74815C59-F2D8-41E2-BEEC-1E9FF785356A",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "4C91EE60-62A0-4AAF-8A49-5E2BFE1276A5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "GameStart_0_2C68C4C3-D019-4834-BCE7-1AC8AA2FFEAC.png",
+        "timestamp" : 1798017910.827
+      }
+    ],
+    "testIdentifier" : "BrewUITests/testRhythmGame()",
+    "testIdentifierURL" : "test://com.apple.xcode/Brew/BrewUITests/BrewUITests/testRhythmGame"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "74815C59-F2D8-41E2-BEEC-1E9FF785356A",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "FF2ED2C9-B51B-401F-8CC2-D69EFA0A5820.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "SignOutQuestion_0_31AC6AC2-96F0-4C14-9785-00DF3E0C4D03.png",
+        "timestamp" : 1798017947.001
+      }
+    ],
+    "testIdentifier" : "BrewUITests/testSignOutQuestionAppearsAtOnce()",
+    "testIdentifierURL" : "test://com.apple.xcode/Brew/BrewUITests/BrewUITests/testSignOutQuestionAppearsAtOnce"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "74815C59-F2D8-41E2-BEEC-1E9FF785356A",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "141EF783-28F8-4660-9649-B8916C4065ED.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Sound_0_5DBCDEBE-DF04-4BF3-8A20-26EFFEF0DC23.png",
+        "timestamp" : 1798017970.881
+      }
+    ],
+    "testIdentifier" : "BrewUITests/testSoundPresets()",
+    "testIdentifierURL" : "test://com.apple.xcode/Brew/BrewUITests/BrewUITests/testSoundPresets"
+  }
+]
