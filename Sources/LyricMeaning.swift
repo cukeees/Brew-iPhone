@@ -26,10 +26,13 @@ struct LyricMeaning:ViewModifier {
         let song:String; let lines:[String]; let on:Bool; let done:([Int:String]) -> Void
         @State private var plan:TranslationSession.Configuration?
         func body(content:Content) -> some View {
-            content.onChange(of:"\(on)|\(song)|\(lines.count)",initial:true) {
+            // new lyrics for the same song are another text: the key holds the words too
+            let key = song + "|\(lines.hashValue)"
+            content.onChange(of:"\(on)|" + key,initial:true) {
                 guard on, !lines.isEmpty, let from = LyricMeaning.spoken(lines) else { plan = nil; return }
-                if let have = LyricMeaning.kept[song] { done(have); return }
-                plan = TranslationSession.Configuration(source:Locale.Language(identifier:from),target:Locale.Language(identifier:LyricMeaning.language))
+                if let have = LyricMeaning.kept[key] { done(have); return }
+                let next = TranslationSession.Configuration(source:Locale.Language(identifier:from),target:Locale.Language(identifier:LyricMeaning.language))
+                if plan != nil && plan?.source == next.source && plan?.target == next.target { plan?.invalidate() } else { plan = next }
             }
             .translationTask(plan) { session in
                 var places = [String:[Int]]() // a chorus is translated once
@@ -38,7 +41,7 @@ struct LyricMeaning:ViewModifier {
                 guard !texts.isEmpty, let back = try? await session.translations(from:texts.map { TranslationSession.Request(sourceText:$0) }) else { return }
                 var out = [Int:String]()
                 for r in back where r.targetText.lowercased() != r.sourceText.lowercased() { for i in places[r.sourceText] ?? [] { out[i] = r.targetText } }
-                await MainActor.run { LyricMeaning.kept[song] = out; done(out) }
+                await MainActor.run { LyricMeaning.kept[key] = out; if !Task.isCancelled { done(out) } }
             }
         }
     }

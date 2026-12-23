@@ -10,7 +10,7 @@ struct GameOpen:Identifiable { let id = UUID(); let song:Song; var duel = false 
     struct Invite:Identifiable { let id:String; let who:String; let title:String; let artist:String; let song:Song? }
     struct Duel { let id:String; let who:String; let song:Song; var state = State.asked; var me = 0; var them = 0; var themDone = false; var themLeft = false; var startAt = 0.0 }
     enum State { case asked, play, done }
-    private struct Row:Decodable { let id:String; let mine:Bool; let with:String; let title:String; let artist:String; let state:Int; let me:Int?; let them:Int? }
+    struct Row:Decodable { let id:String; let mine:Bool; let with:String; let title:String; let artist:String; let state:Int; let me:Int?; let them:Int? }
     private struct Rows:Decodable { let duels:[Row] }
     @Published var invite:Invite?
     @Published private(set) var duel:Duel?
@@ -34,7 +34,7 @@ struct GameOpen:Identifiable { let id = UUID(); let song:Song; var duel = false 
             invite = Invite(id:id,who:m["who"] as? String ?? "",title:m["ti"] as? String ?? "",artist:m["ar"] as? String ?? "",song:find(m["ti"] as? String ?? "",m["ar"] as? String ?? ""))
             return
         }
-        if a == "no", invite?.id == id { invite = nil }
+        if a == "no" || a == "go", invite?.id == id { invite = nil } // taken back, or answered on another device
         guard duel?.id == id else { return }
         switch a {
         case "go": go(id,Double(m["in"] as? Int ?? 4000) / 1000)
@@ -44,9 +44,15 @@ struct GameOpen:Identifiable { let id = UUID(); let song:Song; var duel = false 
         default: break
         }
     }
-    /// opened from a notification
+    /// invitations nobody answered yet
+    static func waiting() async -> [Row] {
+        guard let d = try? await API.call("/api/duel") else { return [] }
+        return ((try? JSONDecoder().decode(Rows.self,from:d))?.duels ?? []).filter { !$0.mine && $0.state == 0 }
+    }
+    /// opened from a notification; when Brew was closed, its library has to be there first
     func look() async {
-        guard duel == nil, let d = try? await API.call("/api/duel"), let r = (try? JSONDecoder().decode(Rows.self,from:d))?.duels.first(where:{ !$0.mine && $0.state == 0 }) else { player?.note(L("That duel is over")); return }
+        for _ in 0..<60 where player?.signedIn != true || player?.songs.isEmpty != false { try? await Task.sleep(for:.milliseconds(250)) }
+        guard duel == nil, let r = await DuelRoom.waiting().first else { player?.note(L("That duel is over")); return }
         invite = Invite(id:r.id,who:r.with,title:r.title,artist:r.artist,song:find(r.title,r.artist))
     }
     func ask(_ friend:Int,_ who:String,_ song:Song) async -> String? {
@@ -59,7 +65,7 @@ struct GameOpen:Identifiable { let id = UUID(); let song:Song; var duel = false 
     }
     func answer(_ i:Invite,yes:Bool) {
         invite = nil
-        guard yes, let song = i.song, let p = player else { tell(i.id,"no",["why":i.song == nil ? "song" : "later"]); return }
+        guard yes, let song = i.song ?? find(i.title,i.artist), let p = player else { tell(i.id,"no",["why":i.song == nil ? "song" : "later"]); return }
         if Together.shared.id != nil { tell(i.id,"no",["why":"later"]); p.note(L("Leave the listening session first.")); return }
         sent = -1; duel = Duel(id:i.id,who:i.who,song:song)
         Task {
@@ -111,7 +117,7 @@ struct GameOpen:Identifiable { let id = UUID(); let song:Song; var duel = false 
     func left(_ why:String = "left") {
         guard let d = duel else { return }
         watcher?.cancel(); duel = nil
-        if d.state != .done { tell(d.id,"no",["why":why]) }
+        if d.state != .done { tell(d.id,"no",["why":d.state == .play ? "left" : why]) }
     }
 }
 

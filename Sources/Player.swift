@@ -478,7 +478,7 @@ import MediaPlayer
         session = UUID(); changeCursor = 0; showLyrics = false; route = nil
         signedIn = false
         mobileVideos.removeAll()
-        audio.pause(); audio.removeAllItems(); items.removeAll()
+        audio.pause(); audio.removeAllItems(); items.removeAll(); playingItem = nil
         repeatMode = 0; audio.actionAtItemEnd = .advance; speed = 1; audio.defaultRate = 1
         playing = false; seconds = 0; duration = 0; index = 0
         original = []; shuffled = false; recent = [:]; plays = [:]; likedAt = [:]; jump = 0
@@ -627,7 +627,7 @@ import MediaPlayer
         fill(); playingItem = audio.currentItem; BrewSounds.shared.stop(); audio.play(); publish()
     }
     /// The song that plays right now. (1.1) A song can follow itself (repeat), so the place in the queue alone doesn't tell.
-    private weak var playingItem:AVPlayerItem?
+    private var playingItem:AVPlayerItem?
     /// which place in the queue is prepared right after the song that plays
     private var queuedNext:Int? { audio.items().dropFirst().first.flatMap { items[ObjectIdentifier($0)] } }
     /// what belongs `step` places after the current song: itself when repeating one, the first song again after the last when repeating all
@@ -794,7 +794,7 @@ import MediaPlayer
         guard outgoing == nil else { return }
         let remaining = duration-lyricTime
         let length = Double(crossfade)
-        guard audio.timeControlStatus == .playing, length > 0, speed == 1, repeatMode != 1, !sleepAfterSong, duration > max(10,length*2),
+        guard audio.timeControlStatus == .playing, length > 0, speed == 1, repeatMode != 1, game == nil, !sleepAfterSong, duration > max(10,length*2),
               remaining > 0.12, remaining <= length+20, !audio.isExternalPlaybackActive,
               queue.indices.contains(index+1), let next = audio.items().dropFirst().first,
               items[ObjectIdentifier(next)] == index+1 else {
@@ -965,7 +965,7 @@ import MediaPlayer
         recent = recent.filter { !mine($0.key) }; plays = plays.filter { !mine($0.key) }
         guard current.map({ mine($0.id) }) == true || queue.contains(where:{ mine($0.id) }) else { return }
         stopBlend()
-        audio.pause(); audio.removeAllItems(); items.removeAll()
+        audio.pause(); audio.removeAllItems(); items.removeAll(); playingItem = nil
         playing = false; seconds = 0; duration = 0; index = 0; jump = 0; heard = 0; lastTime = 0; counted = false
         current = nil; queue = []; original = []
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil

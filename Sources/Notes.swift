@@ -87,6 +87,7 @@ final class BrewDelegate:NSObject,UIApplicationDelegate,UNUserNotificationCenter
         for u in s.incoming where !off.contains("request") { if let x = BrewNotes.text("request",u.username,"","") { news.append((key:"request:\(u.id)",t:"request",text:x)) } }
         for r in s.reacts.prefix(10) where !off.contains("react") { if let x = BrewNotes.text("react",r.username,r.ti,r.e) { news.append((key:"react:\(r.id)",t:"react",text:x)) } }
         for f in s.friends where !off.contains("room") { if let room = f.room, let x = BrewNotes.text("room",f.username,"","") { news.append((key:"room:" + room,t:"room",text:x)) } }
+        if !off.contains("duel") { for r in await DuelRoom.waiting() { if let x = BrewNotes.text("duel",r.with,r.title,"") { news.append((key:"duel:" + r.id,t:"duel",text:x)) } } }
         let known = seen; let fresh = news.filter { known[$0.key] == nil }
         remember(fresh.map(\.key))
         if !quiet { for n in fresh.prefix(4) { BrewNotes.show(n.t,n.text,id:n.key) } }

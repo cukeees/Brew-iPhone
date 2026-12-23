@@ -160,13 +160,12 @@ import SwiftUI
     private func fetchExtras() async {
         guard !tidying else { return }
         tidying = true; defer { tidying = false }
-        var missing = [Job]()
-        while !extras.isEmpty {
-            let job = extras.removeFirst()
-            guard has(job.id) else { continue }
-            if !(await extra(job)) { missing.append(job); if missing.count > 3 { break } } // no internet: the rest later
+        // a job leaves the list only when it is done: iOS can stop Brew in the middle of it
+        var tried = Set<String>(), missing = 0
+        while missing < 4, let job = extras.first(where:{ !tried.contains($0.id) }) { // no internet: the rest later
+            tried.insert(job.id)
+            if has(job.id), !(await extra(job)) { missing += 1 } else { extras.removeAll { $0.id == job.id } }
         }
-        extras.append(contentsOf:missing)
     }
     private func extra(_ job:Job) async -> Bool {
         var ok = true
@@ -229,10 +228,11 @@ final class Carrier:NSObject,URLSessionDownloadDelegate,@unchecked Sendable {
     }
     func urlSession(_ s:URLSession,downloadTask t:URLSessionDownloadTask,didFinishDownloadingTo temp:URL) {
         // the file is only there until this returns
-        guard let j = Carrier.job(t), let r = t.response as? HTTPURLResponse, r.statusCode == 200, r.mimeType?.hasPrefix("text/") != true else { return }
+        guard let j = Carrier.job(t), let r = t.response as? HTTPURLResponse, r.statusCode == 200 else { return } // didComplete tells
+        guard r.mimeType?.hasPrefix("text/") != true else { Task { @MainActor in Downloads.shared.lost(j.id) }; return }
         let name = Downloads.safe(j.id) + "." + Downloads.fileExtension(r), target = Downloads.folder.appendingPathComponent(name)
         try? FileManager.default.removeItem(at:target)
-        guard (try? FileManager.default.moveItem(at:temp,to:target)) != nil else { return }
+        guard (try? FileManager.default.moveItem(at:temp,to:target)) != nil else { Task { @MainActor in Downloads.shared.lost(j.id) }; return } // no room left
         let bytes = (try? FileManager.default.attributesOfItem(atPath:target.path)[.size] as? NSNumber)?.int64Value ?? 0, mime = r.mimeType
         Task { @MainActor in Downloads.shared.arrived(j,file:name,mime:mime,bytes:bytes) }
     }

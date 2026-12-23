@@ -20163,6 +20163,35 @@
      }
     }
    }
+  },
+  "%lld songs couldn't be copied.": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld Songs konnten nicht kopiert werden."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não foi possível copiar %lld músicas."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld morceaux n’ont pas pu être copiés."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se pudieron copiar %lld canciones."
+     }
+    }
+   }
   }
  },
  "version": "1.0"

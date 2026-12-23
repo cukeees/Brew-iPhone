@@ -14,25 +14,27 @@ enum MusicBackup {
     private static func clean(_ s:String) -> String {
         let bad = CharacterSet(charactersIn:"/\\:*?\"<>|").union(.controlCharacters)
         let t = String(s.unicodeScalars.map { bad.contains($0) ? "_" : Character($0) }).trimmingCharacters(in:CharacterSet(charactersIn:" ."))
-        return String(t.prefix(90))
+        var out = String(t.prefix(90)); while out.utf8.count > 200 { out.removeLast() } // file names may have 255 bytes; one Korean letter takes three
+        return out
     }
     struct Piece { let file:URL; let name:String; let lyrics:URL?; let cover:URL? }
     /// A folder with every song under a readable name. The songs are linked, not copied, so it takes no extra room until it is saved somewhere.
-    static func pack(_ pieces:[Piece]) throws -> URL {
+    static func pack(_ pieces:[Piece]) throws -> (URL,Int) { // and how many songs couldn't be read
         let fm = FileManager.default, day = Date().formatted(.iso8601.year().month().day())
         let root = fm.temporaryDirectory.appendingPathComponent("Brew music " + day,isDirectory:true)
         try? fm.removeItem(at:root); try fm.createDirectory(at:root,withIntermediateDirectories:true)
-        var used = Set<String>()
+        var used = Set<String>(), lost = 0
         for p in pieces {
             var name = clean(p.name); if name.isEmpty { name = "Song" }
             var n = 2; let first = name
             while !used.insert(name.lowercased()).inserted { name = first + " \(n)"; n += 1 }
             let to = root.appendingPathComponent(name + "." + p.file.pathExtension)
-            do { try fm.linkItem(at:p.file,to:to) } catch { try fm.copyItem(at:p.file,to:to) }
+            do { try fm.linkItem(at:p.file,to:to) } catch { do { try fm.copyItem(at:p.file,to:to) } catch { lost += 1; continue } }
             if let l = p.lyrics { try? fm.copyItem(at:l,to:root.appendingPathComponent(name + ".json")) }
             if let c = p.cover { try? fm.copyItem(at:c,to:root.appendingPathComponent(name + ".jpg")) }
         }
-        return root
+        if lost == pieces.count { throw CocoaError(.fileWriteUnknown) }
+        return (root,lost)
     }
 }
 
@@ -70,7 +72,7 @@ struct MusicBackupCard:View {
             return MusicBackup.Piece(file:f,name:i.artist.isEmpty ? i.title : i.artist + " - " + i.title,lyrics:FileManager.default.fileExists(atPath:l.path) ? l : nil,cover:i.cover.flatMap { BrewFiles.coverURL($0,large:true) })
         }
         guard !pieces.isEmpty else { problem = L("No songs on this iPhone yet"); return }
-        do { folder = try await Task.detached(priority:.userInitiated) { try MusicBackup.pack(pieces) }.value } catch { problem = error.localizedDescription }
+        do { let r = try await Task.detached(priority:.userInitiated) { try MusicBackup.pack(pieces) }.value; folder = r.0; if r.1 > 0 { problem = String(format:L("%lld songs couldn't be copied."),r.1) } } catch { problem = error.localizedDescription }
     }
 }
 private struct FolderSaver:UIViewControllerRepresentable {
