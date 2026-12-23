@@ -63,7 +63,7 @@ final class BrewDelegate:NSObject,UIApplicationDelegate,UNUserNotificationCenter
         guard let s = BrewNotes.text(t,who,m["ti"] as? String ?? "",m["e"] as? String ?? "") else { return }
         if UIApplication.shared.applicationState == .active { if t != "duel" { player?.note(s) } }
         else if on { BrewNotes.show(t,s,id:t + ":" + who) }
-        remember([kind + ":" + who])
+        Task { await check(quiet:true) } // it isn't announced again later
     }
     nonisolated static func show(_ t:String,_ s:String,id:String) {
         let c = UNMutableNotificationContent(); c.title = "Brew"; c.body = s; c.sound = .default; c.userInfo = ["t":t]

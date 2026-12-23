@@ -155,7 +155,10 @@ struct Root: View {
             p.route = route
         }
         .task(id:phase == .active && p.signedIn && !p.visitor && !p.preview) {
-            if phase == .active && p.signedIn && !p.visitor && !p.preview { await p.followChanges() }
+            if phase == .active && p.signedIn && !p.visitor && !p.preview {
+                if BrewNotes.shared.on { Task { await BrewNotes.shared.check(quiet:true) } } // (1.1) you are here now: what is already waiting isn't news later
+                await p.followChanges()
+            }
         }
         .task(id:phase == .active && p.signedIn && !p.visitor && !p.preview) {
             if phase == .active && p.signedIn && !p.visitor && !p.preview { await p.relay.observe(p) }
