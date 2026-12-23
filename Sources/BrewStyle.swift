@@ -184,7 +184,8 @@ struct ListeningSettings:View {
             if !p.visitor { DiscordSettings() }
             RecapShortcut()
             if p.own { Button { p.checkup = true } label: { Label("Library check",systemImage:"checklist").font(.brew(15,"ExtraBold")).frame(maxWidth:.infinity).padding(.vertical,12).background(Color.mocha,in:RoundedRectangle(cornerRadius:14)) }
-                CloudPanel(); MyMusicPanel() } else if !p.guest { DownloadSettings() }
+                CloudPanel(); MyMusicPanel(); MusicBackupCard() } else if !p.guest { DownloadSettings() }
+            if !p.visitor && !p.sample { NotesSettings() }
             AccountSettings()
             BrewExtras()
             Toggle("Send crash reports",isOn:$crash)

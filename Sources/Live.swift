@@ -17,7 +17,7 @@ extension Player {
                 let raw = try await API.call("/api/signal-ticket")
                 guard let info = try JSONSerialization.jsonObject(with:raw) as? [String:Any],
                       let ticket = info["ticket"] as? String else { return }
-                let socket = URLSession.shared.webSocketTask(with:URL(string:"wss://" + (API.root.host ?? "cukees.com") + "/api/signal")!,protocols:["brew",ticket])
+                let socket = URLSession.shared.webSocketTask(with:URL(string:"wss://" + (API.root.host ?? "cukees.com") + "/api/signal?v=2")!,protocols:["brew",ticket])
                 defer { socket.cancel(with:.goingAway,reason:nil) }
                 socket.resume()
                 try await withTaskCancellationHandler(operation:{
@@ -63,6 +63,7 @@ extension Player {
                             let event = try await socket.receive()
                             if case .string("playback") = event { await relay.refresh(self) }
                             else if case .string("together") = event { Together.shared.poke() } // (build 32) a song change in the session: follow at once
+                            else if case .string(let text) = event, text.hasPrefix("{") { DuelRoom.heard(text) } // (1.1) news and duels
                             else { break }
                         }
                         try await Task.sleep(for:.milliseconds(250))

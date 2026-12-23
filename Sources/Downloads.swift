@@ -2,8 +2,9 @@ import Foundation
 import SwiftUI
 
 // Offline downloads (0.7). Songs are saved inside Brew (not in Files), with their cover, timed lyrics and
-// bass map, so they play, show lyrics and react to the beat with no internet. Downloads run while Brew is
-// open (or playing in the background). The library itself is also kept, so Brew opens offline.
+// bass map, so they play, show lyrics and react to the beat with no internet. The library itself is also kept, so Brew opens offline.
+// (1.1) iOS itself carries the songs over (a background session), so they keep coming when Brew is closed or the iPhone is locked.
+// The covers, lyrics and bass maps are small: Brew fetches them right after a song, or when it is opened next.
 @MainActor final class Downloads:ObservableObject {
     static let shared = Downloads()
     struct Entry:Codable {
@@ -15,9 +16,11 @@ import SwiftUI
     @Published private(set) var working:String?
     @Published private(set) var waiting = [String]()
     @Published var offline = false
-    private var pending = [Song]()
-    private var runner:Task<Void,Never>?
-    private var batchDone = 0
+    /// What is needed to finish a song, also when Brew was closed in between. Travels with the download.
+    struct Job:Codable { var id:String; var akey:String; var lyrics:Bool; var cover:String? }
+    private var extras = [Job]() { didSet { if let d = try? JSONEncoder().encode(extras) { UserDefaults.standard.set(d,forKey:"brewDownloadExtras") } } }
+    private var tidying = false
+    private var batchDone = 0, failed = 0
 
     // Brew's own folder for downloads: Application Support/Brew Downloads, left out of iCloud backups.
     nonisolated static let folder:URL = {
@@ -52,6 +55,14 @@ import SwiftUI
            let saved = try? JSONDecoder().decode([String:Entry].self,from:data) {
             entries = saved.filter { FileManager.default.fileExists(atPath:Downloads.folder.appendingPathComponent($0.value.file).path) }
         }
+        if let d = UserDefaults.standard.data(forKey:"brewDownloadExtras"), let e = try? JSONDecoder().decode([Job].self,from:d) { extras = e }
+        // songs that were still on their way when Brew was closed
+        Task { [weak self] in
+            let ids = await Carrier.shared.running()
+            guard let self else { return }
+            for id in ids where !self.has(id) && !self.waiting.contains(id) { self.waiting.append(id) }
+            await self.fetchExtras()
+        }
     }
     func localBass(_ id:String) -> Data? { Downloads.localBass(id) }
     func has(_ id:String) -> Bool { entries[id] != nil }
@@ -68,21 +79,23 @@ import SwiftUI
     func download(_ songs:[Song]) {
         let fresh = songs.filter { !has($0.id) && !busy($0.id) && !BrewFiles.isLocal($0.id) && $0.shared != true }   // your own files are on the iPhone already; a shared library only streams
         guard !fresh.isEmpty else { return }
-        pending.append(contentsOf:fresh)
+        if !active { batchDone = 0; failed = 0 }
         waiting.append(contentsOf:fresh.map(\.id))
-        if runner == nil {
-            batchDone = 0
-            runner = Task { [weak self] in await self?.run() }
+        let wifiOnly = UserDefaults.standard.bool(forKey:"brewWifiOnly")
+        for song in fresh {
+            var request = URLRequest(url:API.root.appendingPathComponent("m/" + song.akey))
+            request.allowsCellularAccess = !wifiOnly
+            for (k,v) in HTTPCookie.requestHeaderFields(with:HTTPCookieStorage.shared.cookies(for:API.root) ?? []) { request.setValue(v,forHTTPHeaderField:k) }
+            Carrier.shared.take(request,Job(id:song.id,akey:song.akey,lyrics:song.hasLyrics == true,cover:song.cover))
         }
     }
     func cancelAll() {
-        pending.removeAll()
-        waiting.removeAll()
+        waiting.removeAll(); working = nil
+        Carrier.shared.stop(nil)
     }
     func remove(_ songs:[Song]) {
         for song in songs {
-            pending.removeAll { $0.id == song.id }
-            waiting.removeAll { $0 == song.id }
+            if waiting.contains(song.id) { waiting.removeAll { $0 == song.id }; Carrier.shared.stop(song.id) }
             guard let e = entries.removeValue(forKey:song.id) else { continue }
             try? FileManager.default.removeItem(at:Downloads.folder.appendingPathComponent(e.file))
             for extra in [".lyrics.json",".bass.json"] {
@@ -95,8 +108,7 @@ import SwiftUI
     func remove(ids:[String]) {
         var changed = false
         for id in ids {
-            pending.removeAll { $0.id == id }
-            waiting.removeAll { $0 == id }
+            if waiting.contains(id) { waiting.removeAll { $0 == id }; Carrier.shared.stop(id) }
             guard let e = entries.removeValue(forKey:id) else { continue }
             changed = true
             try? FileManager.default.removeItem(at:Downloads.folder.appendingPathComponent(e.file))
@@ -126,47 +138,55 @@ import SwiftUI
     private func save() {
         if let data = try? JSONEncoder().encode(entries) { try? data.write(to:indexFile,options:.atomic) }
     }
-    private func run() async {
-        while !pending.isEmpty {
-            let song = pending.removeFirst()
-            waiting.removeAll { $0 == song.id }
-            working = song.id
-            if (try? await fetch(song)) != nil { batchDone += 1 }
-            working = nil
-        }
-        runner = nil
-        if batchDone > 0 { Haptics.success() }
+    // ---- called by the Carrier ----
+    func began(_ id:String) { if waiting.contains(id) { working = id } }
+    func arrived(_ job:Job,file:String,mime:String?,bytes:Int64) {
+        guard waiting.contains(job.id) || !has(job.id) else { return }
+        waiting.removeAll { $0 == job.id }; if working == job.id { working = nil }
+        entries[job.id] = Entry(file:file,mime:mime,bytes:bytes)
+        save(); batchDone += 1; extras.append(job)
+        settle()
     }
-    private func fetch(_ song:Song) async throws {
-        let wifiOnly = UserDefaults.standard.bool(forKey:"brewWifiOnly")
-        var request = URLRequest(url:API.root.appendingPathComponent("m/" + song.akey))
-        request.allowsCellularAccess = !wifiOnly
-        request.timeoutInterval = 90
-        let (temp,response) = try await URLSession.shared.download(for:request)
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-        let mime = response.mimeType
-        let name = Downloads.safe(song.id) + "." + Downloads.fileExtension(response)
-        let target = Downloads.folder.appendingPathComponent(name)
-        try? FileManager.default.removeItem(at:target)
-        try FileManager.default.moveItem(at:temp,to:target)
-        let size = (try? FileManager.default.attributesOfItem(atPath:target.path)[.size] as? NSNumber)?.int64Value ?? 0
-        // The extras are best effort: the song still plays without them.
-        if song.hasLyrics == true, let lyrics = try? await API.call(API.lyricsPath(song.id)) {
-            try? lyrics.write(to:Downloads.folder.appendingPathComponent(Downloads.safe(song.id) + ".lyrics.json"))
+    func lost(_ id:String) {
+        guard waiting.contains(id) else { return }
+        waiting.removeAll { $0 == id }; if working == id { working = nil }
+        failed += 1; settle()
+    }
+    private func settle() {
+        Task { await fetchExtras() }
+        if waiting.isEmpty && batchDone > 0 { Haptics.success() }
+    }
+    // The extras are best effort: the song plays without them. What doesn't work now is tried again when Brew opens.
+    private func fetchExtras() async {
+        guard !tidying else { return }
+        tidying = true; defer { tidying = false }
+        var missing = [Job]()
+        while !extras.isEmpty {
+            let job = extras.removeFirst()
+            guard has(job.id) else { continue }
+            if !(await extra(job)) { missing.append(job); if missing.count > 3 { break } } // no internet: the rest later
         }
-        if !BrewFiles.isCloud(song.id), let bass = try? await API.call("/api/bass/" + song.id) {
-            try? bass.write(to:Downloads.folder.appendingPathComponent(Downloads.safe(song.id) + ".bass.json"))
+        extras.append(contentsOf:missing)
+    }
+    private func extra(_ job:Job) async -> Bool {
+        var ok = true
+        let lyr = Downloads.folder.appendingPathComponent(Downloads.safe(job.id) + ".lyrics.json"), bass = Downloads.folder.appendingPathComponent(Downloads.safe(job.id) + ".bass.json")
+        if job.lyrics && !FileManager.default.fileExists(atPath:lyr.path) {
+            do { try (try await API.call(API.lyricsPath(job.id))).write(to:lyr) } catch is URLError { ok = false } catch { }
         }
-        if let key = song.cover {
+        if !BrewFiles.isCloud(job.id) && !FileManager.default.fileExists(atPath:bass.path) {
+            do { try (try await API.call("/api/bass/" + job.id)).write(to:bass) } catch is URLError { ok = false } catch { }
+        }
+        if let key = job.cover {
             for large in [false,true] where Downloads.coverURL(key,large:large) == nil {
                 let url = API.root.appendingPathComponent("m/c/" + key + (large ? "" : ".t"))
-                if let got = try? await URLSession.shared.data(from:url), (got.1 as? HTTPURLResponse)?.statusCode == 200 {
-                    try? got.0.write(to:Downloads.folder.appendingPathComponent("covers/" + Downloads.safe(key) + (large ? ".jpg" : ".t.jpg")))
-                }
+                do {
+                    let got = try await URLSession.shared.data(from:url)
+                    if (got.1 as? HTTPURLResponse)?.statusCode == 200 { try? got.0.write(to:Downloads.folder.appendingPathComponent("covers/" + Downloads.safe(key) + (large ? ".jpg" : ".t.jpg"))) }
+                } catch { ok = false }
             }
         }
-        entries[song.id] = Entry(file:name,mime:mime,bytes:size)
-        save()
+        return ok
     }
     nonisolated static func fileExtension(_ response:URLResponse) -> String {
         if let suggested = response.suggestedFilename, let dot = suggested.lastIndex(of:".") {
@@ -181,6 +201,48 @@ import SwiftUI
         case "audio/ogg": return "ogg"
         default: return "audio"
         }
+    }
+}
+
+// (1.1) Hands songs to iOS, which downloads them on its own, one or two at a time, also when Brew isn't running. When Brew was
+// closed, iOS starts it for a moment as soon as the songs are here (BrewDelegate).
+final class Carrier:NSObject,URLSessionDownloadDelegate,@unchecked Sendable {
+    static let shared = Carrier()
+    static let name = "com.cukees.brew.downloads"
+    var finished:(() -> Void)?   // iOS wants to hear when everything is put away (main thread only)
+    private lazy var session:URLSession = {
+        let c = URLSessionConfiguration.background(withIdentifier:Carrier.name)
+        c.sessionSendsLaunchEvents = true; c.isDiscretionary = false; c.httpMaximumConnectionsPerHost = 2; c.httpShouldSetCookies = false; c.timeoutIntervalForResource = 3 * 24 * 3600
+        return URLSession(configuration:c,delegate:self,delegateQueue:nil)
+    }()
+    func wake() { _ = session }
+    func take(_ request:URLRequest,_ job:Downloads.Job) {
+        let t = session.downloadTask(with:request)
+        t.taskDescription = (try? JSONEncoder().encode(job)).flatMap { String(data:$0,encoding:.utf8) }
+        t.resume()
+    }
+    func running() async -> [String] { await session.allTasks.compactMap { Carrier.job($0)?.id } }
+    func stop(_ id:String?) { session.getAllTasks { for t in $0 where id == nil || Carrier.job(t)?.id == id { t.cancel() } } }
+    private static func job(_ t:URLSessionTask) -> Downloads.Job? { t.taskDescription.flatMap { $0.data(using:.utf8) }.flatMap { try? JSONDecoder().decode(Downloads.Job.self,from:$0) } }
+    func urlSession(_ s:URLSession,downloadTask t:URLSessionDownloadTask,didWriteData:Int64,totalBytesWritten:Int64,totalBytesExpectedToWrite:Int64) {
+        if didWriteData == totalBytesWritten, let j = Carrier.job(t) { Task { @MainActor in Downloads.shared.began(j.id) } }
+    }
+    func urlSession(_ s:URLSession,downloadTask t:URLSessionDownloadTask,didFinishDownloadingTo temp:URL) {
+        // the file is only there until this returns
+        guard let j = Carrier.job(t), let r = t.response as? HTTPURLResponse, r.statusCode == 200, r.mimeType?.hasPrefix("text/") != true else { return }
+        let name = Downloads.safe(j.id) + "." + Downloads.fileExtension(r), target = Downloads.folder.appendingPathComponent(name)
+        try? FileManager.default.removeItem(at:target)
+        guard (try? FileManager.default.moveItem(at:temp,to:target)) != nil else { return }
+        let bytes = (try? FileManager.default.attributesOfItem(atPath:target.path)[.size] as? NSNumber)?.int64Value ?? 0, mime = r.mimeType
+        Task { @MainActor in Downloads.shared.arrived(j,file:name,mime:mime,bytes:bytes) }
+    }
+    func urlSession(_ s:URLSession,task t:URLSessionTask,didCompleteWithError error:Error?) {
+        guard let j = Carrier.job(t) else { return }
+        let ok = error == nil && (t.response as? HTTPURLResponse)?.statusCode == 200
+        if !ok { Task { @MainActor in Downloads.shared.lost(j.id) } }
+    }
+    func urlSessionDidFinishEvents(forBackgroundURLSession s:URLSession) {
+        Task { @MainActor in let f = Carrier.shared.finished; Carrier.shared.finished = nil; f?() }
     }
 }
 
@@ -257,7 +319,7 @@ struct DownloadSettings:View {
                 if dl.count > 0 {
                     Button("Remove all downloads",role:.destructive) { p.ask = Ask(title:"Remove all \(dl.count) downloaded songs?",button:"Remove all") { Downloads.shared.removeAll() } }
                 }
-                Text("Downloaded songs play with no internet, with their lyrics and cover. Find them in Library → Downloads, or tap ⬇︎ on any album or playlist.").font(.brew(13)).foregroundStyle(Color.latte)
+                Text("Downloaded songs play with no internet, with their lyrics and cover. They keep coming when Brew is closed. Find them in Library → Downloads, or tap ⬇︎ on any album or playlist.").font(.brew(13)).foregroundStyle(Color.latte)
             }.padding().background(Color.mocha,in:RoundedRectangle(cornerRadius:16))
         }
     }

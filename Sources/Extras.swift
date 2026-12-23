@@ -156,7 +156,7 @@ struct VinylCover:View {
 
 // ---------------- what's new ----------------
 struct WhatsNew:View {
-    static let version = "1.0.1"
+    static let version = "1.1"
     /// someone who had Brew already sees what changed; a new person sees what Brew is
     static var updating:Bool { UserDefaults.standard.string(forKey:"brewNews") != nil }
     @State private var update = WhatsNew.updating
@@ -167,14 +167,14 @@ struct WhatsNew:View {
     private var items:[(String,LocalizedStringKey,LocalizedStringKey)] {
         if update {
             return [
-                ("slider.horizontal.3","Your sound","Settings → Sound: more bass, warmer, clearer voices, and the same loudness for every song."),
-                ("waveform.circle.fill","Hey Siri, shuffle Brew","Siri and Shortcuts play your liked songs, everything shuffled, or one song by name."),
-                ("magnifyingglass","In the iPhone's search","Swipe down on the Home Screen and type a song, album or playlist."),
-                ("checklist","Library check","Settings → Library check finds missing covers and lyrics and songs you have twice. The same cover is kept once."),
-                ("quote.bubble.fill","Lyrics as a picture","Hold a song and choose Share lyrics as a picture."),
-                ("link","Share a playlist","A link with the names of the songs, never your files."),
-                ("sun.max.fill","Milk","A light look, and an app icon for every look."),
-                ("globe","New languages","Deutsch, Português, Français and Español.")
+                ("gamecontroller.fill","Rhythm game","In the lyrics: tap each syllable as it is sung. For songs with word-timed lyrics."),
+                ("bolt.fill","Duels","Play the same song with a friend at the same moment and see both scores."),
+                ("person.2.fill","New Friends page","Banners, frames and moods on every profile, the same as on the computer."),
+                ("bell.badge.fill","Notifications","Friend requests, reactions, rooms and duels. Switch them on in Settings."),
+                ("infinity","No gaps","Songs flow into each other, also when one or all repeat."),
+                ("arrow.down.circle.fill","Downloads that keep going","Close Brew or lock the iPhone, the songs keep coming."),
+                ("externaldrive.fill","Backup of your songs","Settings → Backup: with your iPhone's backup, or a copy anywhere you like."),
+                ("globe","Top 5 worldwide","What the world listens to right now, in Search.")
             ]
         }
         var list:[(String,LocalizedStringKey,LocalizedStringKey)] = [

@@ -24,7 +24,7 @@ targets:
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         SWIFT_OBJC_BRIDGING_HEADER: Sources/BrewBridge.h
         CURRENT_PROJECT_VERSION: 1
-        MARKETING_VERSION: "1.0.1"
+        MARKETING_VERSION: "1.1.0"
     info:
       path: Generated/Info.plist
       properties:
@@ -32,7 +32,8 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: com.cukees.brew
             CFBundleURLSchemes: [cukeesbrew]
-        UIBackgroundModes: [audio]
+        UIBackgroundModes: [audio, fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.cukees.brew.news]
         # (1.0.1) "Open in Brew" for music and lyric files (Files, Mail, Safari, chats)
         CFBundleDocumentTypes:
           - CFBundleTypeName: Music
@@ -91,7 +92,7 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.0"
         CURRENT_PROJECT_VERSION: 1
-        MARKETING_VERSION: "1.0.1"
+        MARKETING_VERSION: "1.1.0"
         SKIP_INSTALL: YES
         APPLICATION_EXTENSION_API_ONLY: YES
     info:

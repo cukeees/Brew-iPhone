@@ -103,7 +103,7 @@ import CryptoKit
         let url = inbox.appendingPathComponent(visibleName,isDirectory:true)
         if !FileManager.default.fileExists(atPath:url.path) {
             try? FileManager.default.createDirectory(at:url,withIntermediateDirectories:true)
-            var values = URLResourceValues(); values.isExcludedFromBackup = true
+            var values = URLResourceValues(); values.isExcludedFromBackup = !MusicBackup.on
             var marked = url; try? marked.setResourceValues(values)
         }
         return url

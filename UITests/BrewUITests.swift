@@ -27,6 +27,17 @@ final class BrewUITests:XCTestCase {
         let sound = app.staticTexts["Sound"].firstMatch
         find(app,sound); XCTAssertTrue(sound.exists); app.swipeUp(velocity:.slow); shot("Sound")
     }
+    func testRhythmGame() { // (1.1) starts, takes taps, pauses, goes away
+        let app = start(["-game"])
+        let go = app.buttons["Start"].firstMatch
+        XCTAssertTrue(go.waitForExistence(timeout:20)); shot("GameStart"); go.tap()
+        let board = app.descendants(matching:.any)["GameBoard"].firstMatch
+        XCTAssertTrue(board.waitForExistence(timeout:5)); sleep(3)
+        for i in 0..<14 { board.coordinate(withNormalizedOffset:CGVector(dx:[0.12,0.62,0.37,0.87][i % 4],dy:0.8)).tap() }
+        shot("GamePlay")
+        app.buttons["Pause"].firstMatch.tap(); XCTAssertTrue(app.buttons["Keep playing"].waitForExistence(timeout:3)); shot("GamePause")
+        app.buttons["Back"].firstMatch.tap(); XCTAssertTrue(board.waitForNonExistence(timeout:5))
+    }
     func testLibraryCheckOpensAndCloses() {
         let app = start(["-checkup"])
         XCTAssertTrue(app.navigationBars["Library check"].waitForExistence(timeout:20)); shot("LibraryCheck")

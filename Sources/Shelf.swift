@@ -198,6 +198,7 @@ struct Shelf: View {
         if args.contains("-search") { tab = .search }
         if args.contains("-checkup") { tab = .settings; p.checkup = true }
         if args.contains("-library") { tab = .library }
+        if args.contains("-game") { p.game = GameOpen(song:p.songs[0]) }
         if args.contains("-player") { p.begin(p.songs,at:0,from:"New in Brew"); expanded = true }
         #endif
     }
@@ -530,6 +531,7 @@ struct Shelf: View {
                         SongRows(tracks:Array(songs.dropFirst(5)),label:card.name)
                     }
                 }
+                WorldTop(artist:card.name) // (1.1)
                 if !guest.isEmpty {
                     VStack(alignment:.leading,spacing:0) {
                         SectionTitle(title:"Appears on")

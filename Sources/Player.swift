@@ -45,6 +45,7 @@ import MediaPlayer
     @Published var notice: String?
     @Published var editing:Song?     // (1.0.1) sheets for one song, shown from the top of the app
     @Published var lyricCard:Song?
+    @Published var game:GameOpen? // (1.1) the rhythm game, shown from the top screen (DuelHost)
     @Published var checkup = false
     @Published var ask:Ask?   // (1.0.1) the question on screen, see Ask.swift
     private var noticeTask:Task<Void,Never>?
@@ -156,7 +157,7 @@ import MediaPlayer
         sleepUntil = nil
         if sleepAfterSong {
             sleepAfterSong = false
-            audio.actionAtItemEnd = repeatMode == 1 ? .pause : .advance
+            audio.actionAtItemEnd = .advance; reloadUpcoming()
         }
         guard let minutes else { return }
         Haptics.success()
@@ -236,14 +237,15 @@ import MediaPlayer
                 guard let self, let finished = self.items[ObjectIdentifier(item)] else { return }
                 if self.sleepAfterSong && self.audio.currentItem === item {
                     self.sleepAfterSong = false
-                    self.audio.actionAtItemEnd = self.repeatMode == 1 ? .pause : .advance
+                    self.audio.actionAtItemEnd = .advance
                     if self.audio.items().count > 1 { self.audio.advanceToNextItem() }
                     self.audio.pause()
                     self.playing = false
                     self.publish()
                     return
                 }
-                if self.repeatMode == 1 && self.audio.currentItem === item {
+                // (1.1) repeating is gapless: the next round is already waiting in the queue. This is only for when it isn't.
+                if self.repeatMode == 1 && self.audio.items().count <= 1 && (self.audio.currentItem === item || self.audio.currentItem == nil) {
                     self.start(self.queue,at:finished)
                 } else if self.repeatMode == 2 && finished == self.queue.count - 1 && self.audio.currentItem == nil {
                     self.start(self.queue,at:0)
@@ -597,7 +599,8 @@ import MediaPlayer
     func cycleRepeat() {
         stopBlend()
         repeatMode = (repeatMode+1)%3
-        audio.actionAtItemEnd = repeatMode == 1 || sleepAfterSong ? .pause : .advance
+        audio.actionAtItemEnd = sleepAfterSong ? .pause : .advance
+        reloadUpcoming() // (1.1) what comes next is prepared ahead, so there is no gap
     }
     func start(_ tracks:[Song], at i:Int) {
         stopBlend()
@@ -609,23 +612,36 @@ import MediaPlayer
             try s.setActive(true)
         } catch { message = error.localizedDescription; return }
         let reuseNext = i == index+1 && tracks.indices.contains(i) && queue.indices.contains(i)
-            && tracks[i].id == queue[i].id && audio.items().count > 1
+            && tracks[i].id == queue[i].id && queuedNext == i
         skipDirection = i >= index ? 1 : -1
         if reuseNext {
             audio.advanceToNextItem()
             index = i; queue = tracks; current = tracks[i]
-            seconds = 0; duration = 0; jump = 0; heard = 0; lastTime = 0; counted = false
+            seconds = 0; duration = 0; jump = 0; heard = 0; lastTime = 0; counted = false; playingItem = audio.currentItem
             reloadUpcoming(); BrewSounds.shared.stop(); audio.play(); publish()
             return
         }
         audio.pause(); audio.removeAllItems(); items.removeAll()
         jump = 0; heard = 0; lastTime = 0; counted = false
         queue = tracks; index = i; current = tracks[i]; seconds = 0; duration = 0
-        fill(); BrewSounds.shared.stop(); audio.play(); publish()
+        fill(); playingItem = audio.currentItem; BrewSounds.shared.stop(); audio.play(); publish()
+    }
+    /// The song that plays right now. (1.1) A song can follow itself (repeat), so the place in the queue alone doesn't tell.
+    private weak var playingItem:AVPlayerItem?
+    /// which place in the queue is prepared right after the song that plays
+    private var queuedNext:Int? { audio.items().dropFirst().first.flatMap { items[ObjectIdentifier($0)] } }
+    /// what belongs `step` places after the current song: itself when repeating one, the first song again after the last when repeating all
+    private func upcoming(_ step:Int) -> Int? {
+        if step == 0 { return queue.indices.contains(index) ? index : nil }
+        if repeatMode == 1 { return step == 1 && queue.indices.contains(index) ? index : nil }
+        let i = index + step
+        if i < queue.count { return i }
+        return repeatMode == 2 && !queue.isEmpty ? i % queue.count : nil
     }
     func fill() {
         let cookies = HTTPCookieStorage.shared.cookies(for:API.root) ?? []
-        for i in (index + audio.items().count)..<max(index + audio.items().count,min(index+3,queue.count)) {
+        while audio.items().count < 3, let i = upcoming(audio.items().count) {
+            let step = audio.items().count
             let url: URL
             if preview {
                 guard let sample = Bundle.main.url(forResource: "Preview", withExtension: "wav") else {
@@ -658,7 +674,7 @@ import MediaPlayer
             let item = AVPlayerItem(asset:asset)
             // Leave buffering to AVQueuePlayer and prepare the next asset while playing.
             item.preferredForwardBufferDuration = 0
-            if i == index+1 {
+            if step == 1 {
                 Task { [weak item] in
                     guard let asset = item?.asset else { return }
                     _ = try? await asset.load(.isPlayable)
@@ -667,6 +683,7 @@ import MediaPlayer
             items[ObjectIdentifier(item)] = i
             if LiveTap.on || BrewSound.active { LiveTap.attach(item,song:queue[i].id) } // (build 27) hosting with live sound: friends hear this song too
             audio.insert(item,after:audio.items().last)
+            guard audio.items().count > step else { return } // it wasn't taken: don't try forever
         }
     }
     func syncItem() {
@@ -675,8 +692,12 @@ import MediaPlayer
             stopBlend(); playing = false; publish(); return
         }
 
-        items = items.filter { $0.value >= i }
-        if index != i { stopBlend(); heard = 0; lastTime = 0; counted = false; jump = 0 }
+        let queued = Set(audio.items().map { ObjectIdentifier($0) })
+        items = items.filter { queued.contains($0.key) }
+        let again = index == i && playingItem != nil && playingItem !== item // (1.1) the same song from the top
+        playingItem = item
+        if index != i || again { stopBlend(); heard = 0; lastTime = 0; counted = false; jump = 0 }
+        if again { seconds = 0; Together.shared.hostNow(flush:true) }
         guard queue.indices.contains(i) else { return }
         if index != i || current?.id != queue[i].id {
             skipDirection = i >= index ? 1 : -1
@@ -821,7 +842,7 @@ import MediaPlayer
         preparedFor = nil
         audio = candidate
         audio.automaticallyWaitsToMinimizeStalling = true
-        LiveTap.setCurrent(item)
+        LiveTap.setCurrent(item); playingItem = item
         items = [ObjectIdentifier(item):index+1]
         index += 1
         current = queue[index]
@@ -975,7 +996,7 @@ import MediaPlayer
         Haptics.tap(0.6)
         stopBlend()
         if index+1 < queue.count {
-            if audio.items().count > 1 { audio.advanceToNextItem(); syncItem(); BrewSounds.shared.stop(); audio.play() }
+            if queuedNext == index+1 { audio.advanceToNextItem(); syncItem(); BrewSounds.shared.stop(); audio.play() }
             else { start(queue,at:index+1) }
         } else if repeatMode == 2 { start(queue,at:0) }
     }

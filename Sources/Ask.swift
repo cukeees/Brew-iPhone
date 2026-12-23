@@ -25,6 +25,7 @@ struct AskHost:ViewModifier {
         } message: { ask in if let text = ask.text { Text(text) } }
         .sheet(item:Binding(get:{ active ? p.editing : nil },set:{ if $0 == nil { p.editing = nil } })) { EditSongSheet(song:$0).environmentObject(p) }
         .sheet(item:Binding(get:{ active ? p.lyricCard : nil },set:{ if $0 == nil { p.lyricCard = nil } })) { LyricCardSheet(song:$0).environmentObject(p) }
+        .modifier(DuelHost(active:active))
     }
 }
 extension View { func askHost(active:Bool = true) -> some View { modifier(AskHost(active:active)) } }

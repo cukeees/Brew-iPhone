@@ -278,6 +278,10 @@ struct LyricView: View {
     @State private var status = "Loading lyrics…"
     @State private var lyricRevision = 0
     @State private var foundOn:String?
+    // (1.1) what each line means, under it; made on the iPhone itself, and only when Brew isn't in English
+    @AppStorage("brewLyricMeaning") private var wantMeaning = true
+    @State private var meaning = [Int:String]()
+    @State private var foreign = false
     private func adjust(_ delta:Double) {
         offsetAdjust = max(-10,min(10,((offsetAdjust + delta)*10).rounded()/10))
         UserDefaults.standard.set(offsetAdjust,forKey:"lyric-offset-"+song.id)
@@ -317,6 +321,7 @@ struct LyricView: View {
     private func load(_ incoming:[Lyrics.Line], timed:Bool) {
         ink = incoming.enumerated().map { LyricInk($0.element,index:$0.offset) }
         lines = incoming
+        meaning = [:]; foreign = LyricMeaning.needed(incoming.map(\.text))
         synced = timed && incoming.contains { $0.start != nil }
         locate((song.m.lyricsOffset ?? 0) + offsetAdjust)
     }
@@ -346,7 +351,7 @@ struct LyricView: View {
                 p.seek(max(0,t+offset))
             }
         } label: {
-            Group {
+            VStack(alignment:.leading,spacing:4) {
                 if current && !reduceLyrics && item.timed && p.playing {
                     TimelineView(.animation(minimumInterval:1.0/60)) { _ in
                         phrase(item,size:size,current:true,past:false,clock:p.lyricTime-offset)
@@ -354,6 +359,7 @@ struct LyricView: View {
                 } else {
                     phrase(item,size:size,current:current,past:past,clock:clock)
                 }
+                if wantMeaning, let m = meaning[i] { Text(verbatim:m).font(.brew(max(13,size * 0.5),"Bold")).foregroundStyle(Color.veil.opacity(current ? 0.8 : 0.45)) }
             }
             .multilineTextAlignment(.leading).fixedSize(horizontal:false,vertical:true)
             .frame(maxWidth:.infinity,minHeight:32,alignment:.leading)
@@ -457,6 +463,14 @@ struct LyricView: View {
                     Label(tuning ? "Done" : "Timing",systemImage:"slider.horizontal.3")
                         .font(.brew(13,"Bold")).foregroundStyle(Color.pale).frame(height:38)
                 }
+                if !tuning {
+                    if lines.contains(where:{ $0.words != nil }) && !p.visitor && !song.id.hasPrefix("tog:") {
+                        Button { p.game = GameOpen(song:song) } label: { Image(systemName:"gamecontroller").foregroundStyle(Color.pale).frame(width:40,height:38) }.accessibilityLabel("Rhythm game")
+                    }
+                    if foreign {
+                        Button { wantMeaning.toggle() } label: { Image(systemName:"character.bubble" + (wantMeaning ? ".fill" : "")).foregroundStyle(wantMeaning ? Color.rose : Color.pale).frame(width:40,height:38) }.accessibilityLabel("Translation")
+                    }
+                }
                 Spacer()
                 if tuning {
                     Button { adjust(-0.1) } label: { Image(systemName:"minus.circle").frame(width:34,height:38) }.accessibilityLabel("Lyrics earlier")
@@ -483,6 +497,7 @@ struct LyricView: View {
                 if let foundOn { Text(foundOn).font(.brew(12)).foregroundStyle(Color.latte).padding(.top,6) }
             }
         }
+        .modifier(LyricMeaning(song:song.id + "|\(lyricRevision)",lines:lines.map(\.text),on:foreign && wantMeaning) { meaning = $0 })
         .onReceive(NotificationCenter.default.publisher(for:Notification.Name("BrewLyricsImported"))) { note in
             if note.object as? String == song.id { lyricRevision &+= 1 }
         }

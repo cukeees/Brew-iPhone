@@ -173,6 +173,7 @@ struct SearchPage:View {
         let heading = recent.isEmpty ? "Recently added" : "Recently played"
         SectionTitle(title:heading)
         SongRows(tracks:Array((recent.isEmpty ? p.songs : recent).prefix(6)),label:heading)
+        WorldTop() // (1.1)
     }
     @ViewBuilder var results:some View {
         let q = term

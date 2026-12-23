@@ -296,6 +296,7 @@ struct SongMenu: View {
                     }
                 }
             }
+            if song.hasLyrics == true && !p.visitor { Button("Rhythm game",systemImage:"gamecontroller") { p.game = GameOpen(song:song) } }
             if song.hasLyrics == true { Button("Share lyrics as a picture",systemImage:"quote.bubble") { p.lyricCard = song } }
             if MyMusic.isLocal(song.id) { Button("Edit song",systemImage:"pencil") { p.editing = song } }
             Button("Play next", systemImage:"text.insert") { p.playNext(song) }

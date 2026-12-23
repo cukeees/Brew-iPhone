@@ -63,6 +63,7 @@ jobs:
           capture Queue -player -queue
           capture Video -player -video
           capture Checkup -checkup
+          capture Game -game
           capture Milk -brewLook milk -brewLookApplied milk
           capture MilkPlayer -player -brewLook milk -brewLookApplied milk
           for l in de fr es pt-PT; do capture "Home-$l" -AppleLanguages "($l)" -AppleLocale "$l"; capture "Settings-$l" -settings -AppleLanguages "($l)" -AppleLocale "$l"; capture "Player-$l" -player -AppleLanguages "($l)" -AppleLocale "$l"; done

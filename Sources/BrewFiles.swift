@@ -18,7 +18,7 @@ enum BrewFiles {
             try? FileManager.default.createDirectory(at:url.appendingPathComponent(sub,isDirectory:true),withIntermediateDirectories:true)
         }
         var values = URLResourceValues()
-        values.isExcludedFromBackup = true    // the music is yours already; don't fill iCloud backups with it
+        values.isExcludedFromBackup = !UserDefaults.standard.bool(forKey:"brewBackupMusic")    // the music is yours already; don't fill iCloud backups with it (1.1: unless you want that)
         var marked = url
         try? marked.setResourceValues(values)
         return url
