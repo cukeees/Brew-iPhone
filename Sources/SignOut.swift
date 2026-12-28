@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 
 /// (1.2) Signing out, made new. The old button only opened a question in a pop-up, and it depended on iOS showing that pop-up;
 /// and a refresh that was still on its way could sign you in again a second later. Now the button asks in its own place (no
@@ -110,15 +111,57 @@ struct DemoSheets:ViewModifier {
     private static let args = ProcessInfo.processInfo.arguments
     private static let me = ##"{"id":0,"av":0,"bn":0,"username":"tester","animal":"bear","vis":"friends","bio":"Coffee and music","live":true,"quiet":0,"streak":4,"best":9,"hidden":{"songs":0,"artists":[]},"tint":"#ff8fbb","look":{"banner":"hearts","tint2":null,"frame":"ears","font":"normal","mood":"on repeat","hide":[]},"plus":false,"maxPins":1,"offer":false,"pins":[{"title":"A song","artist":"An artist"}]}"##
     func body(content:Content) -> some View {
-        content.onAppear { on = Self.args.contains("-editProfile") || Self.args.contains("-badges") }
+        content.onAppear { on = ["-editProfile","-badges","-selfTest"].contains(where:Self.args.contains) }
             .sheet(isPresented:$on) {
-                if Self.args.contains("-badges") {
+                if Self.args.contains("-selfTest") { SelfTest() }
+                else if Self.args.contains("-badges") {
                     ScrollView { VStack(alignment:.leading,spacing:14) {
                         ProfileTop(name:"tester",animal:"bear",bio:"Coffee and music",tint:"#ff8fbb",look:BrewLookData(),badges:["staff","plus","bestie","helper"])
                         ForEach(BadgeRow.all.keys.sorted(),id:\.self) { BadgeRow(ids:[$0]) }
                     }.padding(18) }.background(Color.roast)
                 } else if let me = try? JSONDecoder().decode(SocialData.Me.self,from:Data(Self.me.utf8)) { ProfileEditor(me:me) { } }
             }
+    }
+}
+/// "-selfTest": tries the parts no button shows, for real: finding silence, playing two songs over it, and fixing lyrics.
+struct SelfTest:View {
+    @State private var said = "running"
+    var body:some View { Text(verbatim:said).font(.system(size:15)).padding().accessibilityIdentifier("SelfTest").frame(maxWidth:.infinity,maxHeight:.infinity).background(Color.roast).task { said = await run() } }
+    /// 1.5 s of silence, 3 s of sound, 1.5 s of silence
+    private func song(_ name:String) -> URL {
+        let rate = 44100, n = rate * 6, url = FileManager.default.temporaryDirectory.appendingPathComponent(name + ".wav")
+        var d = Data(); func u32(_ v:Int) { withUnsafeBytes(of:UInt32(v).littleEndian) { d.append(contentsOf:$0) } }; func u16(_ v:Int) { withUnsafeBytes(of:UInt16(v).littleEndian) { d.append(contentsOf:$0) } }
+        d.append(Data("RIFF".utf8)); u32(36 + n * 2); d.append(Data("WAVEfmt ".utf8)); u32(16); u16(1); u16(1); u32(rate); u32(rate * 2); u16(2); u16(16); d.append(Data("data".utf8)); u32(n * 2)
+        var pcm = [Int16](repeating:0,count:n); for i in Int(1.5 * 44100)..<Int(4.5 * 44100) { pcm[i] = Int16(9000 * sin(Double(i) * 0.06)) }
+        pcm.withUnsafeBytes { d.append(contentsOf:$0) }; try? d.write(to:url); return url
+    }
+    @MainActor private func run() async -> String {
+        let a = song("self-a"), b = song("self-b")
+        guard let e = await Edges.measure(a) else { return "FAIL measure" }
+        guard abs(e[0] - 1.5) < 0.05, abs(e[1] - 4.5) < 0.05, abs(e[2] - 6) < 0.05 else { return "FAIL edges \(e)" }
+        // known already: both are set before they play
+        UserDefaults.standard.removeObject(forKey:"brewEdges")
+        let one = AVPlayerItem(url:a), two = AVPlayerItem(url:b)
+        Edges.shared.fit(AVPlayerItem(url:a),"self-a",a,next:false); Edges.shared.fit(AVPlayerItem(url:b),"self-b",b,next:true)
+        for _ in 0..<50 where Edges.shared.start(of:"self-a") == 0 || Edges.shared.start(of:"self-b") == 0 { try? await Task.sleep(for:.milliseconds(100)) }
+        Edges.shared.fit(one,"self-a",a,next:false); Edges.shared.fit(two,"self-b",b,next:true)
+        let q = AVQueuePlayer(items:[one,two]); q.isMuted = true; q.play()
+        let t0 = Date(); var changed = 0.0, at = 0.0
+        while Date().timeIntervalSince(t0) < 15 {
+            if q.currentItem === two, two.currentTime().seconds > 0 { changed = Date().timeIntervalSince(t0); at = two.currentTime().seconds; break }
+            try? await Task.sleep(for:.milliseconds(20))
+        }
+        q.pause()
+        guard changed > 3.5, changed < 5.8, at > 1.3, at < 2.2 else { return "FAIL play changed \(changed) at \(at)" }
+        let raw = Data(#"{"model":{"synced":true,"kind":"word","lines":[{"start":1,"end":2,"text":"Hello big world","section":"Verse","words":[{"text":"Hello","start":1,"end":1.3,"space":true},{"text":"big","start":1.3,"end":1.6,"space":true},{"text":"world","start":1.6,"end":2,"space":true}]},{"start":3,"end":4,"text":"Second line","section":null,"words":null}]}}"#.utf8)
+        guard let m = LyricFix.model(raw), let n = LyricFix.line(m,0,"Hello small world"), let file = LyricFix.file(n,from:raw), LyricFix.lines(file) == ["Hello small world","Second line"] else { return "FAIL line" }
+        guard let ly = try? JSONDecoder().decode(Lyrics.self,from:file).model, ly.lines[0].words?[2].start == 1.6 else { return "FAIL times" }
+        guard let s1 = LyricFix.sig(raw), let s2 = LyricFix.sig(file), s1 != s2, s1 == "1m4tcyj.23" else { return "FAIL sig" }
+        guard LyricFix.text(m) == "[Verse]\nHello big world\nSecond line", LyricFix.file(LyricFix.untimed(m),from:raw) != nil, LyricFix.move(m,1,-0.2) != nil else { return "FAIL text" }
+        let pic = UIGraphicsImageRenderer(size:CGSize(width:900,height:900)).image { c in UIColor.systemPink.setFill(); c.fill(CGRect(x:0,y:0,width:900,height:450)); UIColor.systemTeal.setFill(); c.fill(CGRect(x:0,y:450,width:900,height:450)) }
+        guard let cut = LyricFix.filled(pic.pngData()!,CGSize(width:1600,height:520),most:420_000), let back = UIImage(data:cut), back.size == CGSize(width:1600,height:520) else { return "FAIL banner" }
+        guard let c = GameColours.from(pic), c.count == 4, Set(c).count == 4 else { return "FAIL colours" }
+        return "ok, second song after \(String(format:"%.2f",changed)) s at \(String(format:"%.2f",at))"
     }
 }
 #endif

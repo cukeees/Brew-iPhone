@@ -38,15 +38,21 @@ final class BrewUITests:XCTestCase {
         let app = start(["-player","-lyrics"])
         let pen = app.buttons["FixLyrics"].firstMatch
         XCTAssertTrue(pen.waitForExistence(timeout:20)); pen.tap()
-        let line = app.buttons["Leave the light on"].firstMatch
+        let line = app.buttons["LyricRow1"].firstMatch
         XCTAssertTrue(line.waitForExistence(timeout:5)); shot("FixLyrics"); line.tap()
-        let field = app.descendants(matching:.any).matching(NSPredicate(format:"value == 'Leave the light on'")).firstMatch
+        let field = app.descendants(matching:.any)["LyricField"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout:3)); field.typeText(" tonight"); shot("FixLine")
         app.buttons["Save"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Leave the light on tonight"].waitForExistence(timeout:3))
+        XCTAssertTrue(line.waitForExistence(timeout:3)); XCTAssertEqual(line.label,"Leave the light on tonight")
         app.buttons["WrongLyrics"].tap(); XCTAssertTrue(app.buttons["RemoveLyrics"].waitForExistence(timeout:3)); shot("WrongLyrics")
         app.buttons["RemoveLyrics"].tap(); XCTAssertTrue(app.buttons["Choose a lyric file"].waitForExistence(timeout:3)); shot("LyricsGone")
-        app.buttons["LyricUndo"].tap(); XCTAssertTrue(app.buttons["Leave the light on tonight"].waitForExistence(timeout:3))
+        app.buttons["LyricUndo"].tap(); XCTAssertTrue(line.waitForExistence(timeout:3)); XCTAssertEqual(line.label,"Leave the light on tonight")
+    }
+    func testSelfCheck() {
+        let app = start(["-selfTest"]), said = app.staticTexts["SelfTest"].firstMatch
+        XCTAssertTrue(said.waitForExistence(timeout:20))
+        for _ in 0..<40 where said.label == "running" { sleep(1) }
+        XCTAssertTrue(said.label.hasPrefix("ok"),said.label); print("error: (not one) self check said: " + said.label)
     }
     func testSelectSongs() {
         let app = start(["-songs"])

@@ -874,7 +874,7 @@ import CryptoKit
             changed = true
         }
         // songs that came to this iPhone with older lyrics than the ones somebody corrected or removed in the account
-        for fp in Set(saved.items.filter { $0.lyrics && !$0.lyricsSent }.map(\.fp)) {
+        for fp in Set(saved.items.filter(\.lyrics).map(\.fp)) {
             let lt = remoteNumber(fp,"lt")
             if lt > (saved.lyrAt?[fp] ?? 0), takeLyrics(fp,lt,saved.lyr.contains(fp)) { changed = true }
         }

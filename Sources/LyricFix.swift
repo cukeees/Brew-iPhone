@@ -137,7 +137,7 @@ struct LyricFixSheet:View {
                             if open == i { editor(i).id(i) } else {
                                 Button { edit(i) } label: {
                                     Text(verbatim:lines[i]["text"] as? String ?? "").font(.brew(18,"Bold")).multilineTextAlignment(.leading).frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())
-                                }.buttonStyle(.plain).id(i)
+                                }.buttonStyle(.plain).id(i).accessibilityIdentifier("LyricRow\(i)")
                             }
                         }
                     }
@@ -148,7 +148,7 @@ struct LyricFixSheet:View {
     }
     private func editor(_ i:Int) -> some View {
         VStack(alignment:.leading,spacing:12) {
-            TextField("Line",text:$word,axis:.vertical).font(.brew(19,"ExtraBold")).focused($typing).autocorrectionDisabled().submitLabel(.done)
+            TextField("Line",text:$word,axis:.vertical).font(.brew(19,"ExtraBold")).focused($typing).autocorrectionDisabled().submitLabel(.done).accessibilityIdentifier("LyricField")
                 .onChange(of:word) { if word.contains("\n") { word = word.replacingOccurrences(of:"\n",with:""); keep() } }
             HStack(spacing:8) {
                 if synced {
