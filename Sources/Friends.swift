@@ -6,6 +6,7 @@ import SwiftUI
 private func nk(_ s:String) -> String {
     String(s.lowercased().folding(options:.diacriticInsensitive,locale:Locale(identifier:"en_US_POSIX")).filter { $0.isLetter || $0.isNumber })
 }
+let animalList = [("bear","🐻"),("cat","🐱"),("bunny","🐰"),("fox","🦊"),("panda","🐼"),("frog","🐸"),("dog","🐶"),("mouse","🐭"),("penguin","🐧"),("koala","🐨"),("wolf","🐺")]
 private func emojiFor(_ animal:String?) -> String {
     ["bear":"🐻","cat":"🐱","bunny":"🐰","fox":"🦊","panda":"🐼","frog":"🐸","dog":"🐶","mouse":"🐭","penguin":"🐧","koala":"🐨","wolf":"🐺"][animal ?? ""] ?? ""
 }
@@ -13,11 +14,12 @@ private let reactions = ["🔥","💗","😭","🕺","🍪","🤯","👀","🎧"
 
 struct SocialData:Decodable {
     struct Me:Decodable { var id:Int? = nil; var av:Int? = nil; let username:String?; let animal:String?; let vis:String; let bio:String; let live:Bool; let quiet:Double; let streak:Int; let best:Int; let hidden:Hidden
-        var tint:String? = nil; var look:BrewLookData? = nil; var plus:Bool? = nil; var plusTints:[String]? = nil; var pins:[Pin]? = nil; var badges:[String]? = nil } // (1.1)
-    struct Pin:Decodable { let title:String; let artist:String }
+        var tint:String? = nil; var look:BrewLookData? = nil; var plus:Bool? = nil; var plusTints:[String]? = nil; var pins:[Pin]? = nil; var badges:[String]? = nil
+        var bn:Int? = nil; var maxPins:Int? = nil; var offer:Bool? = nil; var owner:Bool? = nil } // (1.1, 1.2)
+    struct Pin:Decodable,Equatable { let title:String; let artist:String }
     struct Hidden:Decodable { let songs:Int; let artists:[String] }
     struct Live:Decodable { let title:String; let artist:String }
-    struct Friend:Decodable,Identifiable { let id:Int; let username:String; let name:String; let animal:String?; let bio:String; let streak:Int; let live:Live?; let room:String?; var av:Int? = nil; var tint:String? = nil; var plus:Bool? = nil; var look:BrewLookData? = nil }
+    struct Friend:Decodable,Identifiable { let id:Int; let username:String; let name:String; let animal:String?; let bio:String; let streak:Int; let live:Live?; let room:String?; var av:Int? = nil; var tint:String? = nil; var plus:Bool? = nil; var look:BrewLookData? = nil; var bn:Int? = nil }
     struct Person:Decodable,Identifiable { let id:Int; let username:String; let name:String; let animal:String?; var av:Int? = nil }
     struct React:Decodable,Identifiable { let id:Int; let e:String; let ti:String; let ar:String; let username:String }
     let room:String?; let me:Me; let friends:[Friend]; let incoming:[Person]; let outgoing:[Person]; let reacts:[React]
@@ -25,7 +27,7 @@ struct SocialData:Decodable {
 struct ProfileData:Decodable {
     struct User:Decodable { let id:Int; let username:String; let name:String; let animal:String?; let bio:String; let streak:Int; let best:Int; let `self`:Bool; let friend:Bool; let requested:Bool; let asked:Bool
         // (6.9 build 21) badges ("staff", "plus", "donator", "nitro", "bughunter", "alpha", "top10") and the profile colour ("#rrggbb")
-        var badges:[String]? = nil; var tint:String? = nil; var look:BrewLookData? = nil; var av:Int? = nil; var pins:[SocialData.Pin]? = nil }
+        var badges:[String]? = nil; var tint:String? = nil; var look:BrewLookData? = nil; var av:Int? = nil; var pins:[SocialData.Pin]? = nil; var bn:Int? = nil }
     struct Song:Decodable { let title:String; let artist:String; let plays:Int? }
     struct Artist:Decodable { let name:String; let plays:Int }
     struct Album:Decodable { let title:String; let artist:String; let plays:Int }
@@ -38,6 +40,7 @@ struct ProfileData:Decodable {
 struct Face:View {
     let name:String; let animal:String?; var size:CGFloat = 40
     var id:Int? = nil; var av:Int? = nil; var ring:Bool = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
     var body:some View {
         let e = emojiFor(animal)
         ZStack {
@@ -49,6 +52,7 @@ struct Face:View {
             if let id, let av, av > 0, let url = URL(string:"/api/social/avatar/\(id)?v=\(av)",relativeTo:API.root) {
                 AsyncImage(url:url.absoluteURL) { img in img.resizable().scaledToFill() } placeholder: { Color.clear }
                     .frame(width:size,height:size).clipShape(Circle())
+                if size >= 70 && !reduce { MovingFace(url:url.absoluteURL).frame(width:size,height:size).clipShape(Circle()) } // (1.2)
             }
         }
         .overlay(Circle().stroke(Color.rose,lineWidth:ring ? 2.5 : 0).padding(-3))
@@ -92,6 +96,7 @@ struct FriendsScreen:View {
     @State private var notice = ""
     @State private var settings = false
     @State private var editing = false // (1.1) the profile editor
+    @State private var giving = false
     @State private var path = NavigationPath()
     struct Found:Decodable,Hashable { let username:String; let animal:String?; let friend:Bool?; let asked:Bool? }
 
@@ -169,7 +174,7 @@ struct FriendsScreen:View {
     @ViewBuilder private func content(_ d:SocialData) -> some View {
         // ---- you (1.1: your banner, frame and mood, like on the computer) ----
         Button { path.append(d.me.username ?? "") } label: {
-            ProfileTop(name:d.me.username ?? "?",animal:d.me.animal,bio:d.me.bio,tint:d.me.tint,look:d.me.look ?? BrewLookData(),id:d.me.id,av:d.me.av,cover:pinned(d.me.pins),badges:d.me.badges ?? [],line:d.me.streak > 1 ? String(localized:"🔥 \(d.me.streak) days in a row") : "")
+            ProfileTop(name:d.me.username ?? "?",animal:d.me.animal,bio:d.me.bio,tint:d.me.tint,look:d.me.look ?? BrewLookData(),id:d.me.id,av:d.me.av,bn:d.me.bn,cover:pinned(d.me.pins),badges:d.me.badges ?? [],line:d.me.streak > 1 ? String(localized:"🔥 \(d.me.streak) days in a row") : "")
         }.buttonStyle(BrewPress()).accessibilityLabel(Text("See my profile"))
         .overlay(alignment:.topTrailing) { Button { editing = true } label: { Label("Customize",systemImage:"paintbrush.pointed.fill").font(.brew(13,"ExtraBold")).foregroundStyle(Color.ink).padding(.horizontal,14).padding(.vertical,9).background(Color.cream,in:Capsule()) }.buttonStyle(BrewPress()).padding(12) }
         .sheet(isPresented:$editing) { ProfileEditor(me:d.me) { await load() }.environmentObject(p) }
@@ -196,6 +201,11 @@ struct FriendsScreen:View {
                         Button("1 day") { Task { await act("/api/social/profile",["quiet":1440],method:"PUT") } }
                     } label: { Text(d.me.quiet > Date().timeIntervalSince1970 * 1000 ? "On" : "Off").font(.brew(14,"Bold")) }
                 }
+                if d.me.hidden.songs > 0 || !d.me.hidden.artists.isEmpty { // (1.2) what you hid from your profile
+                    HStack { Text("Hidden songs: \(d.me.hidden.songs)").font(.brew(15)); Spacer(); if d.me.hidden.songs > 0 { Button("Show all again") { Task { await act("/api/social/hide",["kind":"song","all":true,"on":false]) } }.font(.brew(13,"Bold")).foregroundStyle(Color.rose) } }
+                    ForEach(d.me.hidden.artists,id:\.self) { a in HStack { Text(verbatim:a).font(.brew(15)).lineLimit(1); Spacer(); Button("Show again") { Task { await act("/api/social/hide",["kind":"artist","artist":a,"on":false]) } }.font(.brew(13,"Bold")).foregroundStyle(Color.rose) } }
+                }
+                if d.me.owner == true { Button { giving = true } label: { Label("Give badges",systemImage:"rosette").font(.brew(15,"Bold")).foregroundStyle(Color.rose) }.sheet(isPresented:$giving) { GiveBadges() } }
                 Text("Private listening: nothing you play is shown or counted while it's on.").font(.brew(12)).foregroundStyle(Color.faded)
             }
         }
@@ -328,7 +338,7 @@ struct ProfileScreen:View {
             if !net.online { Section { OfflineNote(text:"Profiles need the internet.") } } // (build 31)
             if let d = data {
                 Section {
-                    ProfileTop(name:d.user.username,animal:d.user.animal,bio:d.user.bio,tint:d.user.tint,look:d.user.look ?? BrewLookData(),id:d.user.id,av:d.user.av,cover:d.user.pins?.first.flatMap { playable($0.title,$0.artist).first?.art },badges:d.user.badges ?? [],line:d.user.streak > 1 ? String(localized:"🔥 \(d.user.streak) days · longest \(d.user.best)") : "")
+                    ProfileTop(name:d.user.username,animal:d.user.animal,bio:d.user.bio,tint:d.user.tint,look:d.user.look ?? BrewLookData(),id:d.user.id,av:d.user.av,bn:d.user.bn,cover:d.user.pins?.first.flatMap { playable($0.title,$0.artist).first?.art },badges:d.user.badges ?? [],line:d.user.streak > 1 ? String(localized:"🔥 \(d.user.streak) days · longest \(d.user.best)") : "")
                         .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)   // (1.1) their banner, frame, mood and colours
                     if !d.user.`self` {
                         if d.user.friend { Button("Remove friend",role:.destructive) { Task { await act("/api/social/remove",["id":d.user.id],ok:"Removed") } } }

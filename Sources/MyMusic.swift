@@ -69,6 +69,13 @@ import CryptoKit
         var cloud: [CloudSong]? = nil     // (6.9) your cloud songs, kept so downloaded ones still show with no internet
         var manualLyrics: [String:String]? = nil
         var room: CloudRoom? = nil        // (6.9) how full your cloud is
+        // (1.2) lyrics changed or removed by hand carry the time it was done (lt on cukees.com, the same as on the computer): the
+        // newest wins on every device. All by fingerprint.
+        var lyrAt: [String:Double]? = nil
+        var lyrGone: Set<String>? = nil    // removed here, still to be told to the account
+        var lyrWant: Set<String>? = nil    // newer ones are waiting in the account
+        var lyrNo: [String:[String]]? = nil // thrown out: they don't come back from a file (short numbers, LyricFix.sig)
+        var artOut: [String:String]? = nil // covers picked on this iPhone, still to go up: fingerprint → cover
     }
 
     @Published private(set) var saved = Saved()
@@ -357,7 +364,7 @@ import CryptoKit
         let ordered = lyrics.filter { $0.pathExtension.lowercased() != "json" } + lyrics.filter { $0.pathExtension.lowercased() == "json" }
         for url in ordered {
             guard account == owner else { return report }
-            if await attach(url,owner:owner) { report.lyrics += 1; attachedLyrics.insert(url) }
+            if await attach(url,owner:owner,byHand:audio.isEmpty && !MyMusic.isInInbox(url)) { report.lyrics += 1; attachedLyrics.insert(url) }
         }
         if report.added > 0 || report.lyrics > 0 { soon() }
         return report
@@ -621,7 +628,10 @@ import CryptoKit
                 }
             }
             saved.items[i].lyricsSent = false
+            if let at = saved.lyrAt?[old], (saved.lyrAt?[new] ?? 0) < at { saved.lyrAt?[new] = at }
+            if let c = saved.artOut?[old] { saved.artOut?[old] = nil; saved.artOut?[new] = c }
         }
+        if let fresh { if saved.artOut == nil { saved.artOut = [:] }; saved.artOut?[new] = fresh }   // (1.2) your other devices and bear show it too
         saved.dirty.insert(new)
         store(); soon()
     }
@@ -637,6 +647,7 @@ import CryptoKit
               owner == account, let i = saved.items.firstIndex(where:{ $0.id == id }), !saved.items[i].lyrics,
               (try? raw.write(to:MyMusic.lyricsFile(id),options:.atomic)) != nil else { return false }
         saved.items[i].lyrics = true; saved.items[i].lyricsSent = false; saved.dirty.insert(saved.items[i].fp)
+        stamp(saved.items[i].fp); saved.lyrGone?.remove(saved.items[i].fp)
         NotificationCenter.default.post(name:Notification.Name("BrewLyricsImported"),object:id)
         store(); soon()
         return true
@@ -648,7 +659,90 @@ import CryptoKit
         }
     }
 
-    private func attach(_ url:URL,owner:Int,target:String? = nil) async -> Bool {
+    /// a JSON or LRC file as Brew keeps lyrics
+    nonisolated static func readLyrics(_ url:URL) -> Data? {
+        guard let size = try? url.resourceValues(forKeys:[.fileSizeKey]).fileSize, size > 0, size <= 8_388_608, let bytes = try? Data(contentsOf:url) else { return nil }
+        if let data = DesktopLyrics.parse(bytes) { return data }
+        guard let text = String(data:bytes,encoding:.utf8) ?? String(data:bytes,encoding:.isoLatin1), let model = BrewFiles.lyricModel(text) else { return nil }
+        return try? JSONSerialization.data(withJSONObject:model)
+    }
+    // ---------------- (1.2) lyrics: fix, replace, remove (LyricFix.swift has the screens) ----------------
+    private func stamp(_ fp:String) { if saved.lyrAt == nil { saved.lyrAt = [:] }; saved.lyrAt?[fp] = max(MyMusic.now,(saved.lyrAt?[fp] ?? 0) + 1,remoteNumber(fp,"lt") + 1) }
+    private func remoteObject(_ fp:String) -> [String:Any] { saved.remote[fp].flatMap { try? JSONSerialization.jsonObject(with:Data($0.utf8)) as? [String:Any] } ?? [:] }
+    private func remoteNumber(_ fp:String,_ key:String) -> Double { guard let text = saved.remote[fp], text.contains("\"" + key + "\"") else { return 0 }; return MyMusic.number(remoteObject(fp)[key]) }
+    private func refuse(_ fp:String,_ old:Data?) {
+        guard let old, let sig = LyricFix.sig(old) else { return }
+        if saved.lyrNo == nil { saved.lyrNo = [:] }
+        saved.lyrNo?[fp] = Array(((saved.lyrNo?[fp] ?? []).filter { $0 != sig } + [sig]).suffix(8))
+    }
+    /// your own files that carry the very same lyrics as this one (its other versions): changed or cleared together
+    func lyricTwins(_ id:String) -> [String] {
+        guard let me = saved.items.first(where:{ $0.id == id }), let mine = MyMusic.lyrics(id), let same = LyricFix.lines(mine) else { return [id] }
+        func key(_ i:Item) -> String { Song.key(Song.baseTitle(i.title)) + "|" + Song.key(i.artist) }
+        let k = key(me)
+        return [id] + saved.items.filter { $0.id != id && $0.lyrics && key($0) == k && MyMusic.lyrics($0.id).flatMap(LyricFix.lines) == same }.map(\.id)
+    }
+    /// nil = remove. The JSON or LRC file you once added stays where it is.
+    func setLyrics(_ ids:[String],_ data:Data?,undo:Bool = false) {
+        for id in ids {
+            guard let i = saved.items.firstIndex(where:{ $0.id == id }) else { continue }
+            let fp = saved.items[i].fp, file = MyMusic.lyricsFile(id), old = MyMusic.lyrics(id)
+            if let data {
+                guard (try? data.write(to:file,options:.atomic)) != nil else { continue }
+                if undo, let sig = LyricFix.sig(data) { saved.lyrNo?[fp]?.removeAll { $0 == sig } }
+                saved.items[i].lyrics = true; saved.items[i].lyricsSent = false; saved.lyrGone?.remove(fp)
+                if !undo, let old, LyricFix.sig(old) != LyricFix.sig(data) { refuse(fp,old) }   // the first version, from its file, stays out too
+            } else {
+                refuse(fp,old)
+                try? FileManager.default.removeItem(at:file)
+                saved.items[i].lyrics = false; saved.items[i].lyricsSent = false
+                if !saved.items.contains(where:{ $0.fp == fp && $0.lyrics }) { if saved.lyrGone == nil { saved.lyrGone = [] }; saved.lyrGone?.insert(fp) }
+            }
+            stamp(fp); saved.lyrWant?.remove(fp); saved.dirty.insert(fp)
+        }
+        store(); soon()
+        for id in ids { NotificationCenter.default.post(name:Notification.Name("BrewLyricsImported"),object:id) }
+    }
+    /// a song that is only in your cloud: its lyrics live in the account, so the change goes there directly
+    func setCloudLyrics(_ id:String,_ data:Data?) async throws {
+        guard let fp = BrewFiles.cloudFingerprint(id) else { return }
+        let owner = account
+        var d = remoteObject(fp)
+        if let c = (saved.cloud ?? []).first(where:{ $0.fp == fp }) { d["ti"] = c.title; d["ar"] = c.artist; d["al"] = c.album; if d["du"] == nil { d["du"] = c.duration } }
+        let at = max(MyMusic.now,MyMusic.number(d["lt"]) + 1); d["lt"] = at
+        let lyrics:Any = try data.map { try JSONSerialization.jsonObject(with:$0) } ?? NSNull()
+        _ = try await API.call("/api/local",["items":[["fp":fp,"data":d,"lyrics":lyrics] as [String:Any]]])
+        guard owner == account else { return }
+        if saved.lyrAt == nil { saved.lyrAt = [:] }
+        saved.lyrAt?[fp] = at
+        if let text = try? JSONSerialization.data(withJSONObject:d) { saved.remote[fp] = String(decoding:text,as:UTF8.self) }
+        if data == nil { saved.lyr.remove(fp) } else { saved.lyr.insert(fp) }
+        store()
+        NotificationCenter.default.post(name:Notification.Name("BrewLyricsImported"),object:id)
+    }
+    // ---------------- (1.2) covers on Discord, and covers picked here for your other devices ----------------
+    func coverHidden(_ id:String) -> Bool { guard let fp = fp(of:id) else { return false }; return remoteNumber(fp,"nc") > 0 }
+    func hideCover(_ id:String,_ on:Bool) {
+        guard let fp = fp(of:id) else { return }
+        var d = remoteObject(fp); d["nc"] = on ? 1 : 0
+        if let text = try? JSONSerialization.data(withJSONObject:d) { saved.remote[fp] = String(decoding:text,as:UTF8.self) }
+        saved.dirty.insert(fp); store(); soon()
+    }
+    private func sendCovers() async {
+        let owner = account
+        for (fp,key) in saved.artOut ?? [:] {
+            guard let i = saved.items.first(where:{ $0.fp == fp }), i.cover == key, let url = BrewFiles.coverURL(key,large:true), let raw = try? Data(contentsOf:url), let small = LyricFix.jpeg(raw,edge:600,most:200_000) else { saved.artOut?[fp] = nil; continue }
+            guard let answer = try? await API.send("/api/art",small,"image/jpeg"), owner == account else { return }
+            saved.artOut?[fp] = nil
+            guard let sha = ((try? JSONSerialization.jsonObject(with:answer)) as? [String:Any])?["sha"] as? String, sha.count == 64 else { continue }
+            var d = remoteObject(fp); d["cv"] = sha; if d["nc"] == nil { d["nc"] = 0 }
+            if let text = try? JSONSerialization.data(withJSONObject:d) { saved.remote[fp] = String(decoding:text,as:UTF8.self) }
+            if saved.art == nil { saved.art = [:] }
+            saved.art?[fp] = sha; saved.dirty.insert(fp)
+        }
+    }
+
+    private func attach(_ url:URL,owner:Int,target:String? = nil,byHand:Bool = false) async -> Bool {
         let json = url.pathExtension.lowercased() == "json"
         let path = url.standardizedFileURL.path
         let inboxKey = json && MyMusic.isInInbox(url) ? String(path.dropFirst(MyMusic.inbox.standardizedFileURL.path.count)) : nil
@@ -675,6 +769,10 @@ import CryptoKit
         if !json, let previous = MyMusic.lyrics(id),
            let old = try? JSONDecoder().decode(Lyrics.self,from:previous).model,
            old.lines.contains(where:{ !($0.words ?? []).isEmpty }) { return false }
+        let mine = saved.items[i].fp
+        if target != nil || byHand { stamp(mine); saved.lyrNo?[mine] = nil }   // (1.2) your own choice counts from now on, everywhere
+        else if let no = saved.lyrNo?[mine], let sig = LyricFix.sig(data), no.contains(sig) { return false }   // thrown out before
+        saved.lyrGone?.remove(mine)
         guard (try? data.write(to:output,options:.atomic)) != nil else { return false }
         if target != nil, let inboxKey {
             if saved.manualLyrics == nil { saved.manualLyrics = [:] }
@@ -711,6 +809,8 @@ import CryptoKit
             guard mine == account else { return false }
             if await pullCloud(force:force) { changed = true }
             guard mine == account else { return false }
+            await sendCovers()
+            guard mine == account else { return false }
             try await push()
             guard mine == account else { return false }
             lastPull = Date(); syncedAt = Date(); problem = nil
@@ -744,7 +844,9 @@ import CryptoKit
                 else if fp.hasPrefix("t:"), takeMark(fp,data) { changed = true }   // ar: (artist pictures) are for the computer apps
                 if fp.hasPrefix("t:"), takeOrder(fp,data) { changed = true }   // (build 49) album order from another device
                 if fp.hasPrefix("t:"), let cv = data["cv"] as? String, cv.count == 64, cv.allSatisfy({ $0.isHexDigit }) { artWanted[fp] = cv }
-                if row["lyr"] as? Bool == true { saved.lyr.insert(fp) } else { saved.lyr.remove(fp) }
+                let has = row["lyr"] as? Bool == true
+                if has { saved.lyr.insert(fp) } else { saved.lyr.remove(fp) }
+                if fp.hasPrefix("t:"), takeLyrics(fp,MyMusic.number(data["lt"]),has) { changed = true }   // (1.2)
                 saved.since = updated; saved.after = fp
             }
             if page["more"] as? Bool != true { break }
@@ -771,18 +873,43 @@ import CryptoKit
             saved.art?[fp] = cv
             changed = true
         }
-        // Lyric files from your other devices, for songs here without lyrics (also songs added here later).
+        // songs that came to this iPhone with older lyrics than the ones somebody corrected or removed in the account
+        for fp in Set(saved.items.filter { $0.lyrics && !$0.lyricsSent }.map(\.fp)) {
+            let lt = remoteNumber(fp,"lt")
+            if lt > (saved.lyrAt?[fp] ?? 0), takeLyrics(fp,lt,saved.lyr.contains(fp)) { changed = true }
+        }
+        // Lyric files from your other devices: for songs here without lyrics (also songs added here later), and (1.2) newer ones.
         var fetched = 0
-        for fp in Set(saved.items.filter { !$0.lyrics && saved.lyr.contains($0.fp) }.map(\.fp)) where fetched < 60 {
+        let gone = saved.lyrGone ?? [], want = saved.lyrWant ?? []
+        for fp in Set(saved.items.filter { (!$0.lyrics && saved.lyr.contains($0.fp) && !gone.contains($0.fp)) || want.contains($0.fp) }.map(\.fp)) where fetched < 60 {
             fetched += 1
             guard let got = try? await API.call("/api/local/lyrics/" + (fp.addingPercentEncoding(withAllowedCharacters:.alphanumerics) ?? fp)),
                   let obj = try? JSONSerialization.jsonObject(with:got) as? [String:Any], obj["model"] != nil else { continue }
             guard session == account else { throw CancellationError() }
-            for i in saved.items.indices where saved.items[i].fp == fp && !saved.items[i].lyrics {
+            let lt = remoteNumber(fp,"lt"), newer = lt > (saved.lyrAt?[fp] ?? 0)
+            for i in saved.items.indices where saved.items[i].fp == fp && (newer || !saved.items[i].lyrics) {
                 try? got.write(to:MyMusic.lyricsFile(saved.items[i].id),options:.atomic)
                 saved.items[i].lyrics = true; saved.items[i].lyricsSent = true
+                NotificationCenter.default.post(name:Notification.Name("BrewLyricsImported"),object:saved.items[i].id)
             }
+            if newer { if saved.lyrAt == nil { saved.lyrAt = [:] }; saved.lyrAt?[fp] = lt }
+            saved.lyrWant?.remove(fp)
             changed = true
+        }
+        return changed
+    }
+    /// (1.2) somebody changed or removed these lyrics by hand on another device, later than anything done here
+    private func takeLyrics(_ fp:String,_ lt:Double,_ has:Bool) -> Bool {
+        guard lt > (saved.lyrAt?[fp] ?? 0), saved.items.contains(where:{ $0.fp == fp }) else { return false }
+        if has { if saved.lyrWant == nil { saved.lyrWant = [] }; saved.lyrWant?.insert(fp); return false }   // fetched further down
+        if saved.lyrAt == nil { saved.lyrAt = [:] }
+        saved.lyrAt?[fp] = lt; saved.lyrWant?.remove(fp)
+        var changed = false
+        for i in saved.items.indices where saved.items[i].fp == fp && saved.items[i].lyrics {
+            let id = saved.items[i].id
+            refuse(fp,MyMusic.lyrics(id)); try? FileManager.default.removeItem(at:MyMusic.lyricsFile(id))
+            saved.items[i].lyrics = false; saved.items[i].lyricsSent = false; changed = true
+            NotificationCenter.default.post(name:Notification.Name("BrewLyricsImported"),object:id)
         }
         return changed
     }
@@ -860,7 +987,7 @@ import CryptoKit
         let generation = changeSerial, session = account
         let todo = Array(saved.dirty)
         var parcel = [[String:Any]](), sent = [String](), size = 0
-        var lyricIDs = Set<String>()
+        var lyricIDs = Set<String>(), lyricsGone = Set<String>()
         func flush() async throws {
             guard !parcel.isEmpty else { return }
             _ = try await API.call("/api/local",["items":parcel])
@@ -871,6 +998,7 @@ import CryptoKit
                     for i in saved.items.indices where saved.items[i].fp == fp && lyricIDs.contains(saved.items[i].id) { saved.items[i].lyricsSent = true }
                     saved.lyr.insert(fp)
                 }
+                if lyricsGone.contains(fp) { saved.lyrGone?.remove(fp); saved.lyr.remove(fp) }
             }
             for entry in parcel {
                 if let fp = entry["fp"] as? String, let data = entry["data"], let text = try? JSONSerialization.data(withJSONObject:data) {
@@ -899,8 +1027,12 @@ import CryptoKit
                 if let item, let at = item.orderAt, at > 0, let tn = item.track, tn > 0 {   // (build 49) album order made here
                     if at >= MyMusic.number(data["ta"]) { data["tn"] = tn; data["dn"] = item.disc ?? 0; data["ta"] = at }
                 }
+                // (1.2) when the lyrics were last changed by hand; older ones than the account has are not sent
+                let there = MyMusic.number(data["lt"]), here = saved.lyrAt?[fp] ?? 0
+                if here > there { data["lt"] = here }
                 entry["data"] = data
-                if let item = saved.items.first(where:{ $0.fp == fp && $0.lyrics && !$0.lyricsSent }), let raw = MyMusic.lyrics(item.id),
+                if saved.lyrGone?.contains(fp) == true { if here >= there { entry["lyrics"] = NSNull() }; lyricsGone.insert(fp) }
+                else if here >= there, let item = saved.items.first(where:{ $0.fp == fp && $0.lyrics && !$0.lyricsSent }), let raw = MyMusic.lyrics(item.id),
                    let lyrics = try? JSONSerialization.jsonObject(with:raw), raw.count < 290_000 {
                     lyricIDs.insert(item.id)
                     entry["lyrics"] = lyrics

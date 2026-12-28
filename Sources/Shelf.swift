@@ -81,6 +81,7 @@ struct Shelf: View {
                 }
             }
             if together.id != nil { SessionBar { p.sessionOpen = true }.transition(.move(edge:.bottom).combined(with:.opacity)) } // (build 33)
+            PickBar()
             if let t = p.current { mini(t).transition(.move(edge:.bottom).combined(with:.opacity)) }
             bar
         }.animation(.snappy(duration:0.25),value:p.current != nil).animation(.snappy(duration:0.25),value:together.id != nil).buttonStyle(BrewPress()).background { ambient }
@@ -103,6 +104,9 @@ struct Shelf: View {
             .onChange(of: welcome, initial: true) { scheduleNews() }
             .onChange(of: p.route, initial: true) { handleRoute() }
             .onAppear { configurePreview() }
+            #if DEBUG
+            .modifier(DemoSheets())
+            #endif
     }
 
     private var presentedShelf: some View {
@@ -134,12 +138,13 @@ struct Shelf: View {
     private var navigationShelf: some View {
         shelves.overlay { entrance }
             .task { await runEntrance() }
-            .onChange(of: tab) { p.sound("whoosh") }
+            .onChange(of: tab) { p.sound("whoosh"); PickList.shared.end() }
+            .onChange(of: category) { PickList.shared.end() }
             .onChange(of: detail?.id) { detailChanged() }
     }
 
     private func detailChanged() {
-        p.sound(detail == nil ? "whoosh" : "sparkle")
+        p.sound(detail == nil ? "whoosh" : "sparkle"); PickList.shared.end()
         if detail == nil { trail.removeAll() }
     }
 
@@ -189,7 +194,7 @@ struct Shelf: View {
     private func configurePreview() {
         #if DEBUG
         let args = ProcessInfo.processInfo.arguments
-        guard p.preview else { return }
+        guard p.preview || FakeBrew.on else { return }
         if args.contains("-mini") { p.begin(p.songs,at:1,from:"Recently played") }
         if args.contains("-album") { detail = p.catalog.albums.first }
         if args.contains("-songs") { tab = .library; category = "Songs" }

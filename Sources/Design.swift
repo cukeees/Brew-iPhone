@@ -265,6 +265,7 @@ extension EnvironmentValues {
 struct SongMenu: View {
     @EnvironmentObject var p:Player
     @Environment(\.brewMix) private var inMix
+    @Environment(\.brewPick) private var pickIn
     let song:Song
     @ObservedObject private var phoneMovies = PhoneVideos.shared
     @State private var pickMovie = false
@@ -297,8 +298,11 @@ struct SongMenu: View {
                 }
             }
             if song.hasLyrics == true && !p.visitor { Button("Rhythm game",systemImage:"gamecontroller") { p.game = GameOpen(song:song) } }
+            if song.hasLyrics == true && LyricFix.mine(song.id) && !p.guest && !p.sample { Button("Fix or remove lyrics",systemImage:"character.cursor.ibeam") { p.lyricFix = LyricJob(song:song) } } // (1.2)
             if song.hasLyrics == true { Button("Share lyrics as a picture",systemImage:"quote.bubble") { p.lyricCard = song } }
             if MyMusic.isLocal(song.id) { Button("Edit song",systemImage:"pencil") { p.editing = song } }
+            if p.own && LyricFix.mine(song.id) { More(song:song) } // (1.2)
+            if let pickIn { Button("Select",systemImage:"checkmark.circle") { PickList.shared.begin(pickIn,song.id) } }
             Button("Play next", systemImage:"text.insert") { p.playNext(song) }
             Button("Add to queue",systemImage:"text.append") { p.append(song); p.note("Added to queue") }
             // (build 32) playlists on the iPhone
@@ -360,6 +364,8 @@ struct SongRows: View {
     @Environment(\.accessibilityReduceMotion) private var reduce
     @State private var open = Set<String>()
     @State private var all = false
+    @ObservedObject private var pick = PickList.shared // (1.2)
+    private var picking:Bool { pick.label == label }
     var body: some View {
         // Versions of a song share one row, like the web: "2 VERSIONS ⌄" opens them.
         let groups = grouping ? p.catalog.grouped(tracks,plays:p.plays,main:p.mainVersions)
@@ -368,6 +374,7 @@ struct SongRows: View {
         let cut = limit.map { !all && groups.count > $0 + 2 } ?? false
         let shown = cut ? Array(groups.prefix(limit ?? groups.count)) : groups
         LazyVStack(spacing:0) {
+            if picking { Button { pick.all(groups.map(\.main.id)) } label: { Text(pick.ids.count == groups.count ? "Select none" : "Select all").font(.brew(14,"ExtraBold")).foregroundStyle(Color.rose).frame(maxWidth:.infinity,minHeight:40,alignment:.leading).contentShape(Rectangle()) } }
             ForEach(Array(shown.enumerated()),id:\.offset) { i,g in
                 row(g,at:i,mains:mains)
                 if open.contains(g.key) {
@@ -435,11 +442,19 @@ struct SongRows: View {
             }
             if here { Meter(playing:p.playing) }
             if p.likes.contains(t.id) { Glyph("heartFill",15).foregroundStyle(Color.rose) }
-            SongMenu(song:t).foregroundStyle(Color.faded)
+            SongMenu(song:t).foregroundStyle(Color.faded).environment(\.brewPick,label)
         }.frame(minHeight:62).padding(.leading,6)
+        .allowsHitTesting(!picking)
         .background { if here { RoundedRectangle(cornerRadius:7).fill(Color.rose.opacity(0.12)) } }
         .overlay(alignment:.leading) { if here { Capsule().fill(Color.rose).frame(width:2,height:46) } }
         .modifier(SwipeToQueue(song:t))
+        .overlay { if picking {
+            let on = pick.ids.contains(t.id)
+            Button { pick.flip(t.id) } label: {
+                HStack { Spacer(); Image(systemName:on ? "checkmark.circle.fill" : "circle").font(.system(size:24,weight:.semibold)).foregroundStyle(on ? Color.rose : Color.faded).frame(width:44,height:44).background(Color.roast.opacity(0.85),in:Circle()) }
+                    .frame(maxWidth:.infinity,maxHeight:.infinity).background(Color.rose.opacity(on ? 0.12 : 0.001),in:RoundedRectangle(cornerRadius:7)).contentShape(Rectangle())
+            }.buttonStyle(.plain).accessibilityLabel(t.title).accessibilityAddTraits(on ? .isSelected : [])
+        } }
         .modifier(Rise(index:entrance ? i : 99))
     }
     // An opened version: "(v1.2)" big, then MAIN and the full title, on a thin line under the cover.

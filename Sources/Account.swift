@@ -14,7 +14,7 @@ extension Player {
     func deleteAccount(password:String) async throws {
         _ = try await API.call("/api/me",["password":password],method:"DELETE")
         if own { MyMusic.shared.removeAll(); Downloads.shared.removeCloud() }
-        reset()
+        signOut()
     }
     func removeOwn(_ ids:Set<String>) {
         MyMusic.shared.remove(ids)
@@ -42,6 +42,7 @@ struct AccountSettings:View {
                     Link("Help & support",destination:API.root.appendingPathComponent("support"))
                     Link("Report a problem or ask for a feature (Discord)",destination:URL(string:"https://discord.gg/cukees")!)
                     Button { sheet = .password } label: { Label("Change password",systemImage:"key") }
+                    DevicesCard()
                     Button(role:.destructive) { sheet = .delete } label: { Label("Delete account",systemImage:"person.crop.circle.badge.xmark") }
                     Text("Your username can only be changed by cookie.").font(.brew(13)).foregroundStyle(Color.latte)
                 }.padding().background(Color.mocha,in:RoundedRectangle(cornerRadius:16))

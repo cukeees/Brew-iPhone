@@ -31,7 +31,7 @@ import SwiftUI
             }
             guard back.host == "passkey", back.lastPathComponent.count > 20 else { throw URLError(.badServerResponse) }
             _ = try await API.call("/api/passkey/app",["code":back.lastPathComponent,"secret":secret])
-            await p.refresh()
+            await p.refresh(entered:true)
         } catch {
             if (error as? ASWebAuthenticationSessionError)?.code == .canceledLogin || (error as? URLError)?.code == .cancelled { return }
             p.message = error.localizedDescription

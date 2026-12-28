@@ -66,7 +66,7 @@ struct Root: View {
                             Button(action:signIn) {
                                 Text(p.busy ? "Opening Brew…" : "Sign in").font(.brew(17,"ExtraBold")).frame(maxWidth:.infinity).padding()
                                     .background(Color.rose,in:Capsule()).foregroundStyle(Color.roast)
-                            }.disabled(password.isEmpty || p.busy)
+                            }.disabled(password.isEmpty || p.busy).accessibilityIdentifier("SignIn")
                             PasskeyButton()
                             // (6.4) forgot password: a recovery code on cukees.com sets a new one
                             Button { inApp = URL(string:"https://cukees.com/login?app=ios#forgot")! } label: {
@@ -98,6 +98,7 @@ struct Root: View {
         }
         .task {
             #if DEBUG
+            FakeBrew.start()
             if ProcessInfo.processInfo.arguments.contains("-signInPreview") {
                 checking = false
                 return

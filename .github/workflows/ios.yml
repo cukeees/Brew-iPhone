@@ -61,6 +61,8 @@ jobs:
           capture Player -player
           capture Lyrics -player -lyrics
           capture Queue -player -queue
+          capture Badges -badges
+          capture EditProfile -editProfile
           capture Video -player -video
           capture Checkup -checkup
           capture Game -game

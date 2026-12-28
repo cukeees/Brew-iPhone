@@ -1,0 +1,34 @@
+name: Quick build
+on:
+  workflow_dispatch:
+  push:
+    branches: ['quick/**']
+concurrency:
+  group: quick-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 26.3 (the same as the TestFlight build)
+        run: |
+          set -euo pipefail
+          test -d /Applications/Xcode_26.3.app/Contents/Developer
+          echo "DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer" >> "$GITHUB_ENV"
+      - name: Generate project
+        run: |
+          xcrun swiftc -swift-version 5 Sources/Words.swift Sources/Library.swift Sources/Listening.swift Sources/BrewFiles.swift Tests/ListeningTests.swift -o "$RUNNER_TEMP/brew-tests"
+          "$RUNNER_TEMP/brew-tests"
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          python3 preview.py
+          python3 discord_sdk.py apply project.yml
+          xcodegen generate
+      - name: Build release and debug for simulator
+        run: |
+          for config in Debug; do
+            xcodebuild -quiet -project Brew.xcodeproj -scheme Brew -configuration "$config" -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          done

@@ -70,6 +70,7 @@ import Security
 
     // What's playing → Discord. Only sends when something Discord shows changed (song, pause, a jump, settings).
     func show(_ p:Player?) {
+        if let p { forBear(p) }
         guard inBuild else { return }
         if let p { player = p }
         guard linked else { return }
@@ -85,7 +86,7 @@ import Security
         let start = Date().timeIntervalSince1970 - p.seconds / rate
         // (build 48) an account with its own music: the cover is on this iPhone (or private to the account), so a small
         // copy goes to cukees.com while the song plays; Discord can only show a picture it can fetch
-        let cover = !showCover ? nil : p.own ? t.cover.flatMap { ownCover($0) } : t.cover.map { API.root.absoluteString + "/cv/" + $0 }
+        let cover = !showCover ? nil : p.own && t.shared != true ? t.cover.flatMap { ownCover($0,t) } : t.cover.map { API.root.absoluteString + "/cv/" + $0 }
         let key = t.id + "|" + t.title + "|" + t.artist + "|\(rate)|" + (cover ?? "")
         guard key != shownKey || abs(start - shownStart) > 2 else { return }
         shownKey = key; shownStart = start; showing = true
@@ -93,22 +94,44 @@ import Security
                                 start:start * 1000,end:(start + p.duration / rate) * 1000,
                                 button:showButton ? API.root.absoluteString + "/#room" : nil)
     }
-    private var coverKey = "", coverLink = "", coverAt = Date.distantPast, coverBusy = false, coverFailed = Date.distantPast
+    private var coverKey = "", coverSong = "", coverLink = "", coverAt = Date.distantPast, coverBusy = false, coverFailed = Date.distantPast
     /// The public address of the copy for this cover; nil until it is there (the status shows without a picture meanwhile).
-    private func ownCover(_ key:String) -> String? {
+    /// (1.2) it says which song it belongs to, so bear shows it for exactly that song; "Hide cover on Discord" is kept.
+    private func ownCover(_ art:String,_ t:Song) -> String? {
+        guard let fp = MyMusic.shared.fp(of:t.id) else { return nil }
+        if MyMusic.shared.coverHidden(t.id) {
+            if coverSong == fp { coverSong = ""; coverKey = ""; coverLink = ""; Task { _ = try? await API.call("/api/np-cover",method:"DELETE") } }   // hidden just now: taken away at once
+            return nil
+        }
+        let key = art + "|" + fp
         if coverKey == key, Date().timeIntervalSince(coverAt) < 480 { return coverLink }
         let known = coverKey == key ? coverLink : nil
         guard !coverBusy, Date().timeIntervalSince(coverFailed) > 60 else { return known }
         coverBusy = true
         Task { @MainActor in
             defer { coverBusy = false }
-            var raw = BrewFiles.coverURL(key,large:false).flatMap { try? Data(contentsOf:$0) }
-            if raw == nil { raw = try? await API.call("/m/c/" + key + ".t") }
-            guard let raw, let small = Self.small(raw), let link = try? await Self.send(small) else { coverFailed = Date(); return }
-            coverKey = key; coverLink = link; coverAt = Date()
+            var raw = BrewFiles.coverURL(art,large:true).flatMap { try? Data(contentsOf:$0) } ?? BrewFiles.coverURL(art,large:false).flatMap { try? Data(contentsOf:$0) }
+            if raw == nil { raw = try? await API.call("/m/c/" + art + ".t") }
+            guard let raw, let small = Self.small(raw), let link = try? await Self.send(small,fp) else { coverFailed = Date(); return }
+            coverKey = key; coverSong = fp; coverLink = link; coverAt = Date()
             shownKey = ""; show(nil)
         }
         return known
+    }
+    func coverChanged() { shownKey = ""; if let player { show(player) } }
+    /// (1.2) Whoever linked bear with their Brew account sends the cover of what they play too, without a Discord status on the
+    /// iPhone, so /np shows the cover the song has here.
+    private var bear = false, bearAsked = Date.distantPast
+    private func forBear(_ p:Player) {
+        guard p.own, p.signedIn, !p.preview, p.playing, let t = p.current, t.shared != true, let art = t.cover else { return }
+        if Date().timeIntervalSince(bearAsked) > 600 {
+            bearAsked = Date()
+            Task { @MainActor in
+                struct Me:Decodable { let bear:Bool? }
+                if let d = try? await API.call("/api/me"), let me = try? JSONDecoder().decode(Me.self,from:d) { bear = me.bear == true }
+            }
+        }
+        if bear { _ = ownCover(art,t) }
     }
     private static func small(_ data:Data) -> Data? {
         guard let image = UIImage(data:data), image.size.width > 0, image.size.height > 0 else { return nil }
@@ -118,11 +141,11 @@ import Security
         let out = UIGraphicsImageRenderer(size:size,format:format).image { _ in image.draw(in:CGRect(origin:.zero,size:size)) }
         return out.jpegData(compressionQuality:0.85)
     }
-    private static func send(_ picture:Data) async throws -> String {
+    private static func send(_ picture:Data,_ song:String) async throws -> String {
         var req = URLRequest(url:API.root.appendingPathComponent("api/np-cover"))
         req.httpMethod = "POST"
         req.setValue("1",forHTTPHeaderField:"X-Brew")
-        req.setValue("image/jpeg",forHTTPHeaderField:"Content-Type")
+        req.setValue("image/jpeg",forHTTPHeaderField:"Content-Type"); req.setValue(song,forHTTPHeaderField:"X-Brew-Song")
         let (data,response) = try await URLSession.shared.upload(for:req,from:picture)
         guard (response as? HTTPURLResponse)?.statusCode == 200,
               let link = (try? JSONSerialization.jsonObject(with:data) as? [String:Any])?["url"] as? String,
@@ -184,7 +207,7 @@ struct DiscordSettings:View {
                 Toggle("Show what I'm playing",isOn:$d.enabled)
                 Toggle("Show the cover",isOn:$d.showCover).disabled(!d.enabled)
                 Toggle("\u{201C}Listen along\u{201D} button",isOn:$d.showButton).disabled(!d.enabled)
-                Text("Pausing clears your status. Songs marked \u{201C}Hide cover on Discord\u{201D} on your PC never show their cover. The button opens the bear's room on cukees.com. Discord hides your own button from you, but your friends see it.")
+                Text("Pausing clears your status. Songs marked \u{201C}Hide cover on Discord\u{201D} never show their cover. The button opens the bear's room on cukees.com. Discord hides your own button from you, but your friends see it.")
                     .font(.brew(13)).foregroundStyle(Color.latte)
                 Button("Disconnect Discord") { p.ask = Ask(title:"Disconnect Discord?",button:"Disconnect") { DiscordLink.shared.disconnect() } }.foregroundStyle(Color.latte)
             }

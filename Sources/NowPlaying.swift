@@ -278,6 +278,7 @@ struct LyricView: View {
     @State private var status = "Loading lyrics…"
     @State private var lyricRevision = 0
     @State private var foundOn:String?
+    @State private var stored = false   // (1.2) the song's own lyrics (not ones just looked up), so they can be fixed
     // (1.1) what each line means, under it; made on the iPhone itself, and only when Brew isn't in English
     @AppStorage("brewLyricMeaning") private var wantMeaning = true
     @State private var meaning = [Int:String]()
@@ -379,6 +380,7 @@ struct LyricView: View {
                     Button { practise(i,i+1,offset:offset) } label: { Label("Practice this line and the next",systemImage:"repeat.1") }
                 }
             }
+            if stored && canFix { Button { p.lyricFix = LyricJob(song:song,line:i) } label: { Label("Fix this line",systemImage:"character.cursor.ibeam") } }
             ShareLink(item:lines[i].text+"\n— "+song.title+" · "+song.artist) {
                 Label("Share this line",systemImage:"square.and.arrow.up")
             }
@@ -456,7 +458,10 @@ struct LyricView: View {
         }
     }
 
+    private var canFix:Bool { p.preview || (LyricFix.mine(song.id) && !p.guest && !p.sample) }
+    private var pen:some View { Button { p.lyricFix = LyricJob(song:song) } label: { Image(systemName:"pencil").font(.system(size:17,weight:.bold)).foregroundStyle(Color.pale).frame(width:40,height:38).contentShape(Rectangle()) }.accessibilityLabel("Fix lyrics").accessibilityIdentifier("FixLyrics") }
     @ViewBuilder private func timing(_ active:Int?) -> some View {
+        if !synced && !lines.isEmpty && stored && canFix { HStack { Spacer(); pen } }
         if synced && !lines.isEmpty {
             HStack(spacing:10) {
                 Button { tuning.toggle() } label: {
@@ -464,6 +469,7 @@ struct LyricView: View {
                         .font(.brew(13,"Bold")).foregroundStyle(Color.pale).frame(height:38)
                 }
                 if !tuning {
+                    if stored && canFix { pen }
                     if lines.contains(where:{ $0.words != nil }) && !p.visitor && !song.id.hasPrefix("tog:") {
                         Button { p.game = GameOpen(song:song) } label: { Image(systemName:"gamecontroller").foregroundStyle(Color.pale).frame(width:40,height:38) }.accessibilityLabel("Rhythm game")
                     }
@@ -517,7 +523,7 @@ struct LyricView: View {
             }
         }
         .task(id:lyricRevision) {
-            foundOn = nil
+            foundOn = nil; stored = false
             offsetAdjust = UserDefaults.standard.double(forKey:"lyric-offset-"+song.id)
             do {
                 if p.preview {
@@ -535,7 +541,7 @@ struct LyricView: View {
                         }
                         return line
                     }
-                    load(demo,timed:true)
+                    load(demo,timed:true); stored = true
                     return
                 }
                 // Downloaded lyrics when there's no internet.
@@ -548,7 +554,7 @@ struct LyricView: View {
                     data = local
                 } }
                 let model = try JSONDecoder().decode(Lyrics?.self, from: data)?.model
-                load(model?.lines ?? [],timed:model?.synced == true)
+                load(model?.lines ?? [],timed:model?.synced == true); stored = !(model?.lines ?? []).isEmpty
                 status = "No saved lyrics"
                 // (6.9) No lyrics on the song: show what Genius (or LRCLIB) has, like the website and the
                 // computer app do. Shown only, never saved onto the song, and never timed.

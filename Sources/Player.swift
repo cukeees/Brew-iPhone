@@ -45,6 +45,7 @@ import MediaPlayer
     @Published var notice: String?
     @Published var editing:Song?     // (1.0.1) sheets for one song, shown from the top of the app
     @Published var lyricCard:Song?
+    @Published var lyricFix:LyricJob?  // (1.2)
     @Published var game:GameOpen? // (1.1) the rhythm game, shown from the top screen (DuelHost)
     @Published var checkup = false
     @Published var ask:Ask?   // (1.0.1) the question on screen, see Ask.swift
@@ -297,17 +298,26 @@ import MediaPlayer
         current = tracks[at]
         publish()
     }
-    func refresh(password:String? = nil, username:String? = nil, taste:Bool = false) async {
+    /// entered: you just signed in another way (a passkey), the login is there already
+    func refresh(password:String? = nil, username:String? = nil, taste:Bool = false, entered:Bool = false) async {
         if preview { return }
         guard !busy else { return }
+        // (1.2) signed out on this iPhone stays signed out, whatever is left over somewhere, until you sign in yourself
+        if UserDefaults.standard.bool(forKey:Player.leftKey) {
+            guard taste || password != nil || entered else { Player.forgetLogin(); return }
+        }
         busy = true
-        defer { busy = false }
+        let mine = session   // (1.2) an answer that comes after you signed out is thrown away: it used to sign you in again
+        defer { if mine == session { busy = false } }
         do {
             if taste { _ = try await API.call("/api/taste",[:]) }
             else if let password, let username { _ = try await API.call("/api/login",["username":username,"password":password,"device":"Brew iOS"]) }
             else if let password { _ = try await API.call("/api/enter",["password":password,"device":"Brew iOS"]) }   // accounts from before usernames
+            guard mine == session else { return }
             let raw = try await API.call("/api/library?view=phone")
+            guard mine == session else { return }
             let data = try JSONDecoder().decode(Library.self,from:raw)
+            UserDefaults.standard.removeObject(forKey:Player.leftKey)
             if data.me?.kind == "owner" { try? raw.write(to:Downloads.libraryFile,options:.atomic) }
             else { try? FileManager.default.removeItem(at:Downloads.libraryFile) }
             Downloads.shared.offline = false
@@ -317,6 +327,7 @@ import MediaPlayer
         } catch {
             // Leaving the screen or letting go of a refresh cancels the request. That is not an error.
             if error is CancellationError || (error as? URLError)?.code == .cancelled { return }
+            guard mine == session else { return }
             let expired = (error as NSError).code == 401
             if expired { reset(); if password != nil || taste { message = error.localizedDescription }; return }
             // No internet: open the library Brew kept from last time, so downloads still play.
@@ -475,7 +486,7 @@ import MediaPlayer
         if own { Downloads.shared.removeCloud() }   // (6.9) cloud songs belong to the account that signed out
         own = false; username = nil; testflight = nil
         MyMusic.shared.close(); UserDefaults.standard.removeObject(forKey:"brewOwnAccount")
-        session = UUID(); changeCursor = 0; showLyrics = false; route = nil
+        session = UUID(); busy = false; changeCursor = 0; showLyrics = false; route = nil
         signedIn = false
         mobileVideos.removeAll()
         audio.pause(); audio.removeAllItems(); items.removeAll(); playingItem = nil
@@ -486,17 +497,28 @@ import MediaPlayer
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
         try? AVAudioSession.sharedInstance().setActive(false,options:.notifyOthersOnDeactivation)
     }
-    /// (1.0.1) Signing out happens on the iPhone first and always works, also with no internet: the screen changes at once,
-    /// the login is taken off this iPhone, and cukees.com is told afterwards (again at the next start if that fails).
-    /// It used to wait for a running refresh and for the server, and any hiccup there left you signed in.
-    func logout() async {
+    /// (1.2) Signing out happens here and now, in one go, with nothing to wait for: also with no internet, also while a refresh is
+    /// running. What is still on its way is stopped, every login is taken off this iPhone, and a note stays that you signed out,
+    /// so nothing can sign you in again until you do. cukees.com is told afterwards (again at the next start if that fails).
+    func signOut() {
         if preview { reset(); preview = false; return }
-        let store = HTTPCookieStorage.shared, mine = store.cookies(for:API.root) ?? []
-        for c in mine { store.deleteCookie(c) }
+        let store = HTTPCookieStorage.shared, tokens = (store.cookies ?? []).filter { $0.name == "brew_s" && !$0.value.isEmpty }.map(\.value)
+        UserDefaults.standard.set(true,forKey:Player.leftKey)
+        Player.forgetLogin()
         reset()
-        guard let token = mine.first(where:{ $0.name == "brew_s" })?.value, !token.isEmpty else { return }
-        SignedOut.add(token)
-        await SignedOut.flush()
+        for t in tokens { SignedOut.add(t) }
+        URLSession.shared.getAllTasks { all in
+            all.forEach { $0.cancel() }
+            Task { @MainActor in
+                Player.forgetLogin()   // an answer that came in just now may have brought the login back
+                await SignedOut.flush()
+            }
+        }
+    }
+    static let leftKey = "brewLeft"
+    private static func forgetLogin() {
+        for c in HTTPCookieStorage.shared.cookies ?? [] { HTTPCookieStorage.shared.deleteCookie(c) }
+        URLCache.shared.removeAllCachedResponses()
     }
     func like(_ song:Song) async {
         if song.id.hasPrefix("tog:") { return } // (build 33) the host's copy isn't in your library
@@ -653,6 +675,7 @@ import MediaPlayer
                 url = API.root.appendingPathComponent("m/" + queue[i].akey)
             }
             let asset:AVURLAsset
+            var onPhone:URL?
             if let temp = TempSongs.audio[queue[i].id] {
                 // (build 32) the host's shared copy: fetched early (a file here) or streamed from cukees.com (signed link)
                 var options:[String:Any] = [AVURLAssetPreferPreciseDurationAndTimingKey:temp.isFileURL]
@@ -662,12 +685,13 @@ import MediaPlayer
                 // Your own music file on this iPhone.
                 // (build 32) measured, not estimated: some MP3s (varying bitrate, no table of contents) were shown at
                 // double their length, and the next song's sound played under the old title. Cheap for files on the phone.
+                onPhone = mine
                 asset = AVURLAsset(url:mine,options:[AVURLAssetPreferPreciseDurationAndTimingKey:true])
             } else if !preview, let local = Downloads.shared.file(queue[i].id) {
                 // Downloaded: play the file on the iPhone (works with no internet).
                 var options:[String:Any] = [AVURLAssetPreferPreciseDurationAndTimingKey:true] // (build 32) measured length, see above
                 if let mime = local.mime, mime.hasPrefix("audio/") { options[AVURLAssetOverrideMIMETypeKey] = mime }
-                asset = AVURLAsset(url:local.url,options:options)
+                asset = AVURLAsset(url:local.url,options:options); onPhone = local.url
             } else {
                 asset = AVURLAsset(url:url,options:[AVURLAssetHTTPCookiesKey:cookies])
             }
@@ -681,6 +705,8 @@ import MediaPlayer
                 }
             }
             items[ObjectIdentifier(item)] = i
+            // (1.2) silence at the end of this song and at the start of the next one isn't a gap any more
+            if let onPhone, Together.shared.id == nil, game == nil { Edges.shared.fit(item,queue[i].id,onPhone,next:step > 0) }
             if LiveTap.on || BrewSound.active { LiveTap.attach(item,song:queue[i].id) } // (build 27) hosting with live sound: friends hear this song too
             audio.insert(item,after:audio.items().last)
             guard audio.items().count > step else { return } // it wasn't taken: don't try forever
@@ -792,7 +818,8 @@ import MediaPlayer
     }
     private func prepareBlend() {
         guard outgoing == nil else { return }
-        let remaining = duration-lyricTime
+        let ends = audio.currentItem.map { $0.forwardPlaybackEndTime.seconds } ?? .nan, soundEnd = ends.isFinite && ends > 0 ? min(ends,duration) : duration // (1.2) fades over the sound, not over silence
+        let remaining = soundEnd-lyricTime
         let length = Double(crossfade)
         guard audio.timeControlStatus == .playing, length > 0, speed == 1, repeatMode != 1, game == nil, !sleepAfterSong, duration > max(10,length*2),
               remaining > 0.12, remaining <= length+20, !audio.isExternalPlaybackActive,
@@ -804,6 +831,9 @@ import MediaPlayer
         if preparedFor !== next {
             stopBlend()
             let copy = AVPlayerItem(asset:next.asset)
+            copy.forwardPlaybackEndTime = next.forwardPlaybackEndTime
+            let from = next.currentTime()
+            if from.seconds > 0.1 { copy.seek(to:from,toleranceBefore:.zero,toleranceAfter:.zero,completionHandler:nil) }
             if LiveTap.on || BrewSound.active { LiveTap.attach(copy,song:queue[index+1].id) }
             let candidate = AVQueuePlayer(items:[copy])
             candidate.volume = 0

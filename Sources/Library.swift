@@ -227,6 +227,20 @@ enum API {
         }
         return data
     }
+    /// (1.2) a picture or another file as it is
+    static func send(_ path:String,_ bytes:Data,_ type:String,song:String? = nil) async throws -> Data {
+        var req = URLRequest(url:URL(string:path,relativeTo:root)!.absoluteURL)
+        req.httpMethod = "POST"
+        req.setValue("1",forHTTPHeaderField:"X-Brew"); req.setValue(type,forHTTPHeaderField:"Content-Type")
+        if let song { req.setValue(song,forHTTPHeaderField:"X-Brew-Song") }
+        let (data,response) = try await URLSession.shared.upload(for:req,from:bytes)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard (200...299).contains(status) else {
+            let said = (try? JSONSerialization.jsonObject(with:data) as? [String:Any])?["error"] as? String
+            throw NSError(domain:"Brew",code:status,userInfo:[NSLocalizedDescriptionKey:said ?? "Brew returned HTTP \(status). Try again."])
+        }
+        return data
+    }
     // (6.9) Lyrics of a cloud song are kept with your account by fingerprint, like the lyrics of your own files.
     static func lyricsPath(_ id:String) -> String {
         guard let fp = BrewFiles.cloudFingerprint(id) else { return "/api/lyrics/" + id }

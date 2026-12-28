@@ -131,14 +131,18 @@ struct GetStarted:View {
     }
 }
 
-// (6.9 build 21) Badges on a profile. Five are given by the owner on cukees.com; PLUS member and Top 10 are given by Brew.
-// The app only shows them.
+// Badges on a profile, all eighteen of the computer (1.2): the word with a small flat drawing in one colour. The special ones shine a little.
 struct BadgeRow:View {
     let ids:[String]
-    static let all:[String:(name:String,hex:UInt32)] = [
-        "staff":("Staff",0xff8fbb), "plus":("PLUS member",0xffc23d), "donator":("Donator",0xff9d5c), "nitro":("Discord Nitro",0xc9a0ff),
-        "bughunter":("Bug hunter",0xa8e07a), "alpha":("Alpha tester",0x3df0ff), "top10":("Top 10",0xf2f2f2)
+    static let all:[String:(name:String,icon:String,hex:UInt32)] = [
+        "staff":("Staff","cup.and.saucer",0xff8fbb), "plus":("PLUS member","sparkle",0xffc23d), "bestie":("Bear's bestie","pawprint",0xdba878),
+        "helper":("Helper","lifepreserver",0x5fdcaa), "donator":("Donator","heart",0xff9d5c), "nitro":("Discord booster","diamond",0xc9a0ff),
+        "goldbug":("Golden bug hunter","ladybug",0xffd65a), "bughunter":("Bug hunter","ladybug",0xa8e07a), "alpha":("Alpha tester","flask",0x5fe3f5),
+        "ideas":("Idea maker","lightbulb",0xffe07a), "artist":("Artist","paintpalette",0xff8a96), "beats":("Beat maker","waveform",0xdc9bff),
+        "lyrics":("Lyric smith","pencil.line",0x6fe0d2), "translator":("Translator","globe",0x8fb6ff), "champ":("Rhythm champ","arrowshape.up",0xff8fd0),
+        "event":("Party winner","crown",0xffa8c8), "top10":("Top 10","trophy",0xf2f2f2), "og":("Early bird","sunrise",0xffbe8a)
     ]
+    static let shine:Set<String> = ["staff","plus","bestie","goldbug","top10"]
     static func color(_ hex:UInt32) -> Color {
         Color(red:Double((hex >> 16) & 255) / 255,green:Double((hex >> 8) & 255) / 255,blue:Double(hex & 255) / 255)
     }
@@ -151,16 +155,17 @@ struct BadgeRow:View {
         let known = ids.filter { BadgeRow.all[$0] != nil }
         if !known.isEmpty {
             ScrollView(.horizontal,showsIndicators:false) {
-                HStack(spacing:6) {
+                HStack(spacing:7) {
                     ForEach(known,id:\.self) { id in
-                        let badge = BadgeRow.all[id] ?? (name:id,hex:UInt32(0xf2f2f2))
+                        let badge = BadgeRow.all[id] ?? (name:id,icon:"star",hex:UInt32(0xf2f2f2))
                         let c = BadgeRow.color(badge.hex)
                         HStack(spacing:5) {
-                            Circle().fill(c).frame(width:6,height:6)
-                            Text(badge.name).font(.brew(11.5,"ExtraBold"))
+                            Image(systemName:badge.icon).font(.system(size:12,weight:.bold))
+                            Text(L(badge.name)).font(.brew(12.5,"ExtraBold"))
                         }
-                        .foregroundStyle(c).padding(.horizontal,9).padding(.vertical,3)
+                        .foregroundStyle(c).padding(.horizontal,10).padding(.vertical,5)
                         .background(c.opacity(0.16),in:Capsule()).overlay(Capsule().stroke(c.opacity(0.45),lineWidth:1))
+                        .shadow(color:c.opacity(BadgeRow.shine.contains(id) ? 0.55 : 0),radius:6)
                     }
                 }
             }

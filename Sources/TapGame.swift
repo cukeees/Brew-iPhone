@@ -141,6 +141,12 @@ final class LaneBoard:UIView {
     private var rings = [CALayer](), lanes = [CAGradientLayer](), live = [Int:CALayer](), pool = [CALayer]()
     private let line = CALayer(), count = CATextLayer()
     private var arrows = [UIImage](), dead:UIImage?
+    /// (1.2) the cover's colours, when it has any
+    var colors = TapGame.colors { didSet {
+        guard colors != oldValue, colors.count == 4 else { return }
+        for i in 0..<4 { lanes[i].colors = [colors[i].withAlphaComponent(0).cgColor,colors[i].withAlphaComponent(0.14).cgColor]; rings[i].contents = LaneBoard.arrow(i,side,ring:true,color:colors[i]).cgImage }
+        clear()
+    } }
     private var made = CGSize.zero
     private let side:CGFloat = 78
     override init(frame:CGRect) {
@@ -221,7 +227,7 @@ final class LaneBoard:UIView {
             let l:CALayer
             if let have = live[i] { l = have } else {
                 l = pool.popLast() ?? CALayer(); l.bounds = CGRect(x:0,y:0,width:side,height:side); l.opacity = 1
-                l.contents = LaneBoard.arrow(note.lane,side,ring:false,color:TapGame.colors[note.lane],word:note.word).cgImage
+                l.contents = LaneBoard.arrow(note.lane,side,ring:false,color:colors[note.lane],word:note.word).cgImage
                 layer.addSublayer(l); live[i] = l
             }
             l.position = CGPoint(x:x(note.lane),y:y)
@@ -234,7 +240,7 @@ final class LaneBoard:UIView {
     func flash(_ lane:Int,_ good:Bool) {
         let k = CABasicAnimation(keyPath:"transform.scale"); k.fromValue = good ? 1.2 : 1.08; k.toValue = 1; k.duration = 0.18; rings[lane].add(k,forKey:"k")
         guard good, !calm else { return }
-        let c = CALayer(); c.frame = CGRect(x:x(lane) - 30,y:hit - 30,width:60,height:60); c.cornerRadius = 30; c.borderWidth = 4; c.borderColor = TapGame.colors[lane].cgColor; c.opacity = 0
+        let c = CALayer(); c.frame = CGRect(x:x(lane) - 30,y:hit - 30,width:60,height:60); c.cornerRadius = 30; c.borderWidth = 4; c.borderColor = colors[lane].cgColor; c.opacity = 0
         layer.addSublayer(c)
         let a = CABasicAnimation(keyPath:"transform.scale"); a.fromValue = 0.7; a.toValue = 2.1
         let o = CABasicAnimation(keyPath:"opacity"); o.fromValue = 0.9; o.toValue = 0
@@ -247,9 +253,9 @@ final class LaneBoard:UIView {
     }
 }
 private struct Board:UIViewRepresentable {
-    let game:TapGame; let calm:Bool
-    func makeUIView(context:Context) -> LaneBoard { let v = LaneBoard(); v.game = game; v.calm = calm; game.onHit = { [weak v] in v?.flash($0,$1) }; return v }
-    func updateUIView(_ v:LaneBoard,context:Context) { v.calm = calm }
+    let game:TapGame; let calm:Bool; let colors:[UIColor]
+    func makeUIView(context:Context) -> LaneBoard { let v = LaneBoard(); v.game = game; v.calm = calm; v.colors = colors; game.onHit = { [weak v] in v?.flash($0,$1) }; return v }
+    func updateUIView(_ v:LaneBoard,context:Context) { v.calm = calm; v.colors = colors }
 }
 
 struct TapGameScreen:View {
@@ -264,12 +270,13 @@ struct TapGameScreen:View {
     @AppStorage("brewGameSpeed") private var speed = "normal"
     @AppStorage("brewGameOff") private var off = 0
     @State private var picking = false
+    @State private var colours = TapGame.colors
     init(open:GameOpen) { self.open = open; _game = StateObject(wrappedValue:TapGame(open.song)) }
     private var mine:DuelRoom.Duel? { room.duel?.song.id == open.song.id ? room.duel : nil }
     var body:some View {
         ZStack {
-            LinearGradient(colors:[Color.rose.opacity(0.34),Color(red:0.1,green:0.066,blue:0.05),Color(red:0.066,green:0.043,blue:0.031)],startPoint:.top,endPoint:.bottom).background(Color.black).ignoresSafeArea()
-            Board(game:game,calm:reduce).ignoresSafeArea()
+            LinearGradient(colors:[Color(uiColor:colours[0]).opacity(0.34),Color(red:0.1,green:0.066,blue:0.05),Color(red:0.066,green:0.043,blue:0.031)],startPoint:.top,endPoint:.bottom).background(Color.black).ignoresSafeArea()
+            Board(game:game,calm:reduce,colors:colours).ignoresSafeArea()
             if game.playing && !game.say.isEmpty { said }
             VStack(spacing:10) {
                 HStack(spacing:12) {
@@ -287,6 +294,7 @@ struct TapGameScreen:View {
         .sheet(isPresented:$picking) { DuelPicker(song:open.song) }
         .task {
             game.p = p
+            if let url = open.song.art, let img = await CoverStore.shared.load(url,200), let c = GameColours.from(img) { colours = c } // (1.2)
             if Together.shared.id != nil { game.stage = .failed(L("Leave the listening session first.")) } else { await game.load() }
             if case .failed = game.stage { room.left("song") }
             begin()

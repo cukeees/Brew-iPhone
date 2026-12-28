@@ -12,7 +12,7 @@ struct BrewLookData:Codable,Equatable {
     init() { }
     init(from decoder:Decoder) throws {
         let c = try decoder.container(keyedBy:CodingKeys.self)
-        let b = (try? c.decode(String.self,forKey:.banner)) ?? "waves"; banner = ProfileArt.banners.contains { $0.0 == b } ? b : "waves"
+        let b = (try? c.decode(String.self,forKey:.banner)) ?? "waves"; banner = b == "photo" || ProfileArt.banners.contains { $0.0 == b } ? b : "waves"
         tint2 = try? c.decode(String.self,forKey:.tint2)
         let f = (try? c.decode(String.self,forKey:.frame)) ?? "none"; frame = ProfileArt.frames.contains { $0.0 == f } ? f : "none"
         let n = (try? c.decode(String.self,forKey:.font)) ?? "normal"; font = ProfileArt.fonts.contains { $0.0 == n } ? n : "normal"
@@ -63,13 +63,16 @@ enum ProfileArt {
 struct ProfileBanner:View {
     let name:String, tint:String?, look:BrewLookData
     var cover:URL? = nil
+    var id:Int? = nil; var bn:Int? = nil // (1.2) their own banner picture
+    private var photo:URL? { guard let id, let bn, bn > 0 else { return nil }; return URL(string:"/api/social/banner/\(id)?v=\(bn)",relativeTo:API.root)?.absoluteURL }
     var body:some View {
         let c = ProfileArt.colours(name,tint,look)
-        let kind = look.banner == "cover" && cover == nil ? "gradient" : look.banner
+        let kind = look.banner == "cover" && cover == nil || look.banner == "photo" ? "gradient" : look.banner
         ZStack {
             LinearGradient(colors:[c.0,c.1],startPoint:.topLeading,endPoint:.bottomTrailing)
             if kind == "cover" { CoverPicture(url:cover,edge:500) { Color.clear }.overlay(LinearGradient(colors:[.black.opacity(0.1),.black.opacity(0.4)],startPoint:.top,endPoint:.bottom)) }
             else { Canvas { x,size in draw(&x,size,kind,c.0) } }
+            if look.banner == "photo", let photo { GeometryReader { g in AsyncImage(url:photo) { $0.resizable().scaledToFill() } placeholder: { Color.clear }.frame(width:g.size.width,height:g.size.height).clipped() } }
         }.clipped().accessibilityHidden(true)
     }
     private func draw(_ x:inout GraphicsContext,_ size:CGSize,_ kind:String,_ a:Color) {
@@ -166,7 +169,7 @@ struct FramedFace:View {
 
 /// Everything about your own look in one sheet, with the result on top.
 struct ProfileEditor:View {
-    let me:SocialData.Me
+    @State var me:SocialData.Me
     let saved:() async -> Void
     @EnvironmentObject var p:Player
     @Environment(\.dismiss) private var dismiss
@@ -176,25 +179,32 @@ struct ProfileEditor:View {
     @State private var busy = false
     @State private var error = ""
     @State private var ready = false
+    @State private var animal:String?
+    @State private var pins = [SocialData.Pin]()
     private var cover:URL? { // the banner "Song cover" shows the first pinned song's cover, when that song is here
-        guard let pin = me.pins?.first else { return nil }
+        guard let pin = pins.first else { return nil }
         return p.songs.first { $0.title.lowercased() == pin.title.lowercased() && $0.artist.lowercased() == pin.artist.lowercased() }?.art
     }
     var body:some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment:.leading,spacing:18) {
-                    ProfileTop(name:me.username ?? "you",animal:me.animal,bio:bio,tint:tint,look:look,id:me.id,av:me.av,cover:cover)
+                    ProfileTop(name:me.username ?? "you",animal:animal,bio:bio,tint:tint,look:look,id:me.id,av:me.av,bn:me.bn,cover:cover)
+                    ProfilePictures(me:me,banner:look.banner,useBanner:{ look.banner = "photo" }) { await again() } // (1.2)
+                    if (me.av ?? 0) == 0 { part("Animal") { LazyVGrid(columns:[GridItem(.adaptive(minimum:48),spacing:8)],alignment:.leading,spacing:8) { ForEach(animalList,id:\.0) { k,e in
+                        Button { animal = k; Haptics.tick() } label: { Text(verbatim:e).font(.system(size:26)).frame(width:48,height:48).background(Color.rose.opacity(animal == k ? 0.3 : 0.1),in:Circle()).overlay(Circle().stroke(Color.rose,lineWidth:animal == k ? 2.5 : 0)) }.buttonStyle(BrewPress()).accessibilityLabel(Text(verbatim:k)).accessibilityAddTraits(animal == k ? .isSelected : [])
+                    } } } }
                     part("Banner") { grid(ProfileArt.banners,look.banner) { k in ProfileBanner(name:me.username ?? "",tint:tint,look:with { $0.banner = k },cover:cover).frame(height:46) } pick:{ look.banner = $0 } }
                     part("Colour") { colours(tint,ProfileArt.tints + (me.plus == true ? (me.plusTints ?? []) : [])) { tint = $0 } }
                     part("Second colour") { colours(look.tint2,ProfileArt.deep + ProfileArt.tints) { look.tint2 = $0 } }
-                    part("Frame") { grid(ProfileArt.frames,look.frame) { k in FramedFace(name:me.username ?? "?",animal:me.animal,tint:tint,look:with { $0.frame = k },size:34,id:me.id,av:me.av).frame(maxWidth:.infinity).frame(height:58) } pick:{ look.frame = $0 } }
+                    part("Frame") { grid(ProfileArt.frames,look.frame) { k in FramedFace(name:me.username ?? "?",animal:animal,tint:tint,look:with { $0.frame = k },size:34,id:me.id,av:me.av).frame(maxWidth:.infinity).frame(height:58) } pick:{ look.frame = $0 } }
                     part("Name") { grid(ProfileArt.fonts,look.font) { k in Text("@" + (me.username ?? "")).font(ProfileArt.font(k,15)).lineLimit(1).minimumScaleFactor(0.6).frame(maxWidth:.infinity).frame(height:44) } pick:{ look.font = $0 } }
                     part("Mood") {
                         TextField("What are you up to?",text:$look.mood).onChange(of:look.mood) { if look.mood.count > 40 { look.mood = String(look.mood.prefix(40)) } }.modifier(BrewField())
                         ScrollView(.horizontal,showsIndicators:false) { HStack(spacing:8) { ForEach(ProfileArt.moods,id:\.self) { m in Button(L(m)) { look.mood = L(m) }.font(.brew(13,"Bold")).foregroundStyle(Color.pale).padding(.horizontal,12).padding(.vertical,8).background(Color.cream.opacity(0.08),in:Capsule()) } } }
                     }
                     part("About you") { TextField("A line or two about you",text:$bio,axis:.vertical).lineLimit(1...3).onChange(of:bio) { if bio.count > 160 { bio = String(bio.prefix(160)) } }.modifier(BrewField()) }
+                    part((me.maxPins ?? 1) > 1 ? "Pinned songs" : "Pinned song") { ProfilePins(pins:$pins,most:me.maxPins ?? 1) }
                     part("Lists on your profile") {
                         ForEach(ProfileArt.lists,id:\.0) { k,label in Toggle(L(label),isOn:Binding(get:{ !look.hide.contains(k) },set:{ on in look.hide.removeAll { $0 == k }; if !on { look.hide.append(k) } })) }
                         Text("Lists you switch off are not sent to anyone else.").font(.brew(12.5)).foregroundStyle(Color.latte)
@@ -209,7 +219,7 @@ struct ProfileEditor:View {
                 ToolbarItem(placement:.confirmationAction) { Button("Save") { Task { await save() } }.disabled(busy) }
             }
         }.tint(Color.rose)
-        .onAppear { if !ready { ready = true; look = me.look ?? BrewLookData(); tint = me.tint; bio = me.bio } }
+        .onAppear { if !ready { ready = true; look = me.look ?? BrewLookData(); tint = me.tint; bio = me.bio; animal = me.animal; pins = me.pins ?? [] } }
     }
     private func with(_ change:(inout BrewLookData) -> Void) -> BrewLookData { var l = look; change(&l); return l }
     private func part<C:View>(_ title:String,@ViewBuilder _ c:() -> C) -> some View { VStack(alignment:.leading,spacing:10) { Text(L(title)).font(.brew(16,"ExtraBold")); c() } }
@@ -229,10 +239,17 @@ struct ProfileEditor:View {
             ForEach(list,id:\.self) { c in Button { pick(c); Haptics.tick() } label: { Circle().fill(ProfileArt.color(c)).frame(width:40,height:40).overlay(Circle().stroke(Color.cream,lineWidth:on == c ? 3 : 0).padding(-2)) }.buttonStyle(BrewPress()).accessibilityLabel(String(format:L("Colour %@"),c)) }
         }
     }
+    /// a new picture is up: show it here too
+    @MainActor private func again() async { if let d = try? await API.call("/api/social"), let s = try? JSONDecoder().decode(SocialData.self,from:d) { me.av = s.me.av; me.bn = s.me.bn; if (s.me.bn ?? 0) == 0 && look.banner == "photo" { look.banner = "waves" } }; await saved() }
     @MainActor private func save() async {
         busy = true; defer { busy = false }
         let l:[String:Any] = ["banner":look.banner,"tint2":look.tint2 ?? NSNull(),"frame":look.frame,"font":look.font,"mood":look.mood.trimmingCharacters(in:.whitespaces),"hide":look.hide]
-        do { _ = try await API.call("/api/social/profile",["look":l,"tint":tint ?? NSNull(),"bio":bio.trimmingCharacters(in:.whitespacesAndNewlines)],method:"PUT"); Haptics.success(); await saved(); dismiss() }
+        var body:[String:Any] = ["look":l,"tint":tint ?? NSNull(),"bio":bio.trimmingCharacters(in:.whitespacesAndNewlines)]
+        if pins != (me.pins ?? []) { body["pins"] = pins.map { ["title":$0.title,"artist":$0.artist] } }
+        do {
+            if let animal, animal != me.animal { _ = try await API.call("/api/animal",["animal":animal]) }
+            _ = try await API.call("/api/social/profile",body,method:"PUT"); Haptics.success(); await saved(); dismiss()
+        }
         catch { self.error = error.localizedDescription }
     }
 }
@@ -241,10 +258,10 @@ struct BrewField:ViewModifier { func body(content:Content) -> some View { conten
 /// The top of a profile: banner, picture in its frame, name, mood, badges, bio.
 struct ProfileTop:View {
     let name:String; let animal:String?; let bio:String; let tint:String?; let look:BrewLookData
-    var id:Int? = nil; var av:Int? = nil; var cover:URL? = nil; var badges:[String] = []; var line = ""
+    var id:Int? = nil; var av:Int? = nil; var bn:Int? = nil; var cover:URL? = nil; var badges:[String] = []; var line = ""
     var body:some View {
         VStack(alignment:.leading,spacing:0) {
-            ProfileBanner(name:name,tint:tint,look:look,cover:cover).frame(height:128)
+            ProfileBanner(name:name,tint:tint,look:look,cover:cover,id:id,bn:bn).frame(height:128)
             HStack(alignment:.bottom,spacing:10) {
                 FramedFace(name:name,animal:animal,tint:tint,look:look,size:84,id:id,av:av)
                 if !look.mood.isEmpty { Text(verbatim:look.mood).font(.brew(13,"Bold")).foregroundStyle(Color.ink).lineLimit(1).padding(.horizontal,12).padding(.vertical,7).background(Color.pale,in:Capsule()).padding(.bottom,10) }
@@ -267,7 +284,7 @@ struct FriendCard:View {
     var body:some View {
         let look = f.look ?? BrewLookData()
         VStack(alignment:.leading,spacing:0) {
-            ProfileBanner(name:f.username,tint:f.tint,look:look).frame(height:52)
+            ProfileBanner(name:f.username,tint:f.tint,look:look,id:f.id,bn:f.bn).frame(height:52)
             HStack(alignment:.top,spacing:0) {
                 FramedFace(name:f.username,animal:f.animal,tint:f.tint,look:look,size:48,id:f.id,av:f.av,ring:f.live != nil)
                 Spacer(minLength:4)

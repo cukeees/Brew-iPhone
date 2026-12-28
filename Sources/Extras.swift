@@ -156,7 +156,7 @@ struct VinylCover:View {
 
 // ---------------- what's new ----------------
 struct WhatsNew:View {
-    static let version = "1.1"
+    static let version = "1.2"
     /// someone who had Brew already sees what changed; a new person sees what Brew is
     static var updating:Bool { UserDefaults.standard.string(forKey:"brewNews") != nil }
     @State private var update = WhatsNew.updating
@@ -167,14 +167,13 @@ struct WhatsNew:View {
     private var items:[(String,LocalizedStringKey,LocalizedStringKey)] {
         if update {
             return [
-                ("gamecontroller.fill","Rhythm game","In the lyrics: tap each syllable as it is sung. For songs with word-timed lyrics."),
-                ("bolt.fill","Duels","Play the same song with a friend at the same moment and see both scores."),
-                ("person.2.fill","New Friends page","Banners, frames and moods on every profile, the same as on the computer."),
-                ("bell.badge.fill","Notifications","Friend requests, reactions, rooms and duels. Switch them on in Settings."),
-                ("infinity","No gaps","Songs flow into each other, also when one or all repeat."),
-                ("arrow.down.circle.fill","Downloads that keep going","Close Brew or lock the iPhone, the songs keep coming."),
-                ("externaldrive.fill","Backup of your songs","Settings → Backup: with your iPhone's backup, or a copy anywhere you like."),
-                ("globe","Top 5 worldwide","What the world listens to right now, in Search.")
+                ("character.cursor.ibeam","Fix lyrics","In the lyrics: tap the pen, or hold a line. Change a word, move a line, or remove wrong lyrics."),
+                ("infinity","No silence between songs","Brew skips silence at the start and end of a song."),
+                ("person.crop.square","Your own banner","Your picture, banner, animal and pinned songs: Friends → Customize. Profile pictures can move."),
+                ("checkmark.circle.fill","Several songs at once","••• → Select, then play, like, add or remove them together."),
+                ("slider.vertical.3","Your own sound","Settings → Sound → My own: five sliders."),
+                ("photo.fill","Covers for bear","/np on Discord shows the cover from your iPhone. You can hide it per song."),
+                ("laptopcomputer.and.iphone","Where you're signed in","Settings → Account lists your devices and signs them out.")
             ]
         }
         var list:[(String,LocalizedStringKey,LocalizedStringKey)] = [

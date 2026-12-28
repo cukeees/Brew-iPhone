@@ -7,7 +7,7 @@ import os
 // session get the sound before this, as the song is. With both off, songs play without a tap, exactly as before.
 
 enum BrewSoundPreset:String,CaseIterable,Identifiable {
-    case off,bass,warm,vocal,bright,late
+    case off,bass,warm,vocal,bright,late,own
     var id:String { rawValue }
     var name:LocalizedStringKey {
         switch self {
@@ -17,6 +17,7 @@ enum BrewSoundPreset:String,CaseIterable,Identifiable {
         case .vocal: return "Vocals"
         case .bright: return "Bright"
         case .late: return "Late night"
+        case .own: return "My own"
         }
     }
     var icon:String {
@@ -27,8 +28,11 @@ enum BrewSoundPreset:String,CaseIterable,Identifiable {
         case .vocal: return "music.mic"
         case .bright: return "sun.max.fill"
         case .late: return "moon.fill"
+        case .own: return "slider.vertical.3"
         }
     }
+    /// (1.2) the five sliders you set yourself
+    static var mine:[Double] { get { let v = UserDefaults.standard.array(forKey:"brewSoundOwn") as? [Double] ?? []; return v.count == 5 ? v.map { min(12,max(-12,$0)) } : [0,0,0,0,0] } set { UserDefaults.standard.set(newValue,forKey:"brewSoundOwn") } }
     /// dB for bass, low mids, mids, presence, treble
     var gains:[Double] {
         switch self {
@@ -38,6 +42,7 @@ enum BrewSoundPreset:String,CaseIterable,Identifiable {
         case .vocal: return [-2,0,3,3,1]
         case .bright: return [0,0,0,2,5]
         case .late: return [4,1,0,-2,-4]
+        case .own: return BrewSoundPreset.mine
         }
     }
 }
@@ -197,6 +202,19 @@ struct SoundSettings:View {
     @EnvironmentObject private var p:Player
     @AppStorage(BrewSound.presetKey) private var preset = "off"
     @AppStorage(BrewSound.evenKey) private var even = false
+    @State private var own = BrewSoundPreset.mine
+    private var sliders:some View {
+        VStack(spacing:4) {
+            ForEach(Array(["Bass","Low mids","Mids","Voices","Treble"].enumerated()),id:\.offset) { i,name in
+                HStack(spacing:10) {
+                    Text(L(name)).font(.brew(13,"Bold")).frame(width:74,alignment:.leading).lineLimit(1).minimumScaleFactor(0.7)
+                    Slider(value:Binding(get:{ own[i] },set:{ own[i] = $0; BrewSoundPreset.mine = own; BrewSound.reload() }),in:-12...12,step:0.5) { moving in if !moving { p.soundChanged() } }.accessibilityLabel(L(name))
+                    Text(verbatim:String(format:"%+.1f",own[i])).font(.brew(12.5)).monospacedDigit().foregroundStyle(Color.latte).frame(width:42,alignment:.trailing)
+                }.frame(height:40)
+            }
+            Button("Reset") { own = [0,0,0,0,0]; BrewSoundPreset.mine = own; p.soundChanged(); Haptics.tick() }.font(.brew(13,"Bold")).foregroundStyle(Color.rose).frame(maxWidth:.infinity,alignment:.trailing)
+        }
+    }
     var body:some View {
         VStack(alignment:.leading,spacing:14) {
             LazyVGrid(columns:[GridItem(.adaptive(minimum:98),spacing:8)],spacing:8) {
@@ -213,6 +231,7 @@ struct SoundSettings:View {
                     }.buttonStyle(BrewPress()).accessibilityAddTraits(on ? [.isSelected] : [])
                 }
             }
+            if BrewSoundPreset(rawValue:preset) == .own { sliders }
             Toggle("Even volume",isOn:$even).onChange(of:even) { p.soundChanged() }
             Text("Quiet and loud songs play at the same level. Works with songs on this iPhone. Your files aren't changed.").font(.brew(13)).foregroundStyle(Color.latte)
         }.padding().background(Color.mocha,in:RoundedRectangle(cornerRadius:16))

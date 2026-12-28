@@ -149,18 +149,8 @@ struct ListeningSettings:View {
                     Image(systemName:"arrow.clockwise").frame(width:44,height:44)
                 }.accessibilityLabel("Refresh library").disabled(p.busy)
             }
-            // (6.6) Sign out where you can see it, right under your name
-            Button {
-                let guest = p.visitor
-                p.ask = Ask(title:guest ? "Leave the samples?" : "Sign out of Brew?",
-                            text:guest ? nil : "Your music stays on this iPhone. Likes, playlists and lyrics are kept in your account.",
-                            button:guest ? "Leave" : "Sign out") { [p] in Task { await p.logout() } }
-            } label: {
-                Label(p.visitor ? "Leave the samples" : "Sign out",systemImage:"rectangle.portrait.and.arrow.right")
-                    .font(.brew(15,"ExtraBold")).frame(maxWidth:.infinity).padding(.vertical,11)
-                    .overlay(Capsule().stroke(Color.rose.opacity(0.55),lineWidth:1.5))
-            }.foregroundStyle(Color.rose)
-            // (1.0.1) the question is shown by the top of the app, never from inside this lazy list (see Ask.swift)
+            // (6.6) Sign out where you can see it, right under your name. (1.2) it asks in its own place, no pop-up
+            SignOutButton()
             SettingsPreview()
             Text("Appearance").font(.brew(20,"ExtraBold"))
             VStack(spacing:14) {
