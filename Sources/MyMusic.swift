@@ -1033,7 +1033,7 @@ import CryptoKit
                 entry["data"] = data
                 if saved.lyrGone?.contains(fp) == true { if here >= there { entry["lyrics"] = NSNull() }; lyricsGone.insert(fp) }
                 else if here >= there, let item = saved.items.first(where:{ $0.fp == fp && $0.lyrics && !$0.lyricsSent }), let raw = MyMusic.lyrics(item.id),
-                   let lyrics = try? JSONSerialization.jsonObject(with:raw), raw.count < 7_900_000 {
+                   let lyrics = try? JSONSerialization.jsonObject(with:raw), raw.count < 6_900_000 {
                     lyricIDs.insert(item.id)
                     entry["lyrics"] = lyrics
                     size += raw.count

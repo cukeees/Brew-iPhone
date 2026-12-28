@@ -10,15 +10,18 @@ permissions:
   contents: read
 jobs:
   simulator:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
-      - name: Select Xcode 26.3 (the same as the TestFlight build)
+      - name: Newest Xcode 26 on this machine
         run: |
-          set -euo pipefail
-          test -d /Applications/Xcode_26.3.app/Contents/Developer
-          echo "DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer" >> "$GITHUB_ENV"
+          x=$(ls -d /Applications/Xcode_26*.app | sort -V | grep -v beta | tail -1); echo "$x"
+          echo "DEVELOPER_DIR=$x/Contents/Developer" >> "$GITHUB_ENV"
       - name: Generate project
         run: |
           xcrun swiftc -swift-version 5 Sources/Words.swift Sources/Library.swift Sources/Listening.swift Sources/BrewFiles.swift Tests/ListeningTests.swift -o "$RUNNER_TEMP/brew-tests"
