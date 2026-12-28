@@ -17,7 +17,7 @@ struct MovingFace:UIViewRepresentable {
             if v.url == url { v.image = made }
         }
     }
-    static func image(_ data:Data) -> UIImage? {
+    nonisolated static func image(_ data:Data) -> UIImage? {
         guard let src = CGImageSourceCreateWithData(data as CFData,nil) else { return nil }
         let count = CGImageSourceGetCount(src); guard count > 1 else { return nil }
         let step = max(1,Int((Double(count) / 90).rounded(.up)))   // at most 90 pictures of 260 points, so it stays light
@@ -74,8 +74,8 @@ struct ProfilePictures:View {
             guard let raw = try? await item.loadTransferable(type:Data.self) else { note = L("That picture didn't work."); return }
             let gif = !wide && raw.starts(with:[0x47,0x49,0x46,0x38]) && (me.plus == true || me.offer != true)
             if gif && raw.count > 2_000_000 { note = L("That GIF is too big (2 MB at most)."); return }
-            let small = gif ? raw : await Task.detached(priority:.userInitiated) { LyricFix.filled(raw,wide ? CGSize(width:1600,height:520) : CGSize(width:256,height:256),most:wide ? 420_000 : 190_000) }.value
-            guard let small else { note = L("That picture didn't work."); return }
+            let made:Data? = gif ? raw : await Task.detached(priority:.userInitiated) { LyricFix.filled(raw,wide ? CGSize(width:1600,height:520) : CGSize(width:256,height:256),most:wide ? 420_000 : 190_000) }.value
+            guard let small = made else { note = L("That picture didn't work."); return }
             do { _ = try await API.send(wide ? "/api/social/banner" : "/api/social/avatar",small,gif ? "image/gif" : "image/jpeg"); Haptics.success(); await changed(); if wide { useBanner() } } catch { note = error.localizedDescription }
         }
     }
