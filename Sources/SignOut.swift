@@ -108,7 +108,7 @@ final class FakeBrew:URLProtocol {
 struct DemoSheets:ViewModifier {
     @State private var on = false
     private static let args = ProcessInfo.processInfo.arguments
-    private static let me = #"{"id":0,"av":0,"bn":0,"username":"tester","animal":"bear","vis":"friends","bio":"Coffee and music","live":true,"quiet":0,"streak":4,"best":9,"hidden":{"songs":0,"artists":[]},"tint":"#ff8fbb","look":{"banner":"hearts","tint2":null,"frame":"ears","font":"normal","mood":"on repeat","hide":[]},"plus":false,"maxPins":1,"offer":false,"pins":[{"title":"A song","artist":"An artist"}]}"#
+    private static let me = ##"{"id":0,"av":0,"bn":0,"username":"tester","animal":"bear","vis":"friends","bio":"Coffee and music","live":true,"quiet":0,"streak":4,"best":9,"hidden":{"songs":0,"artists":[]},"tint":"#ff8fbb","look":{"banner":"hearts","tint2":null,"frame":"ears","font":"normal","mood":"on repeat","hide":[]},"plus":false,"maxPins":1,"offer":false,"pins":[{"title":"A song","artist":"An artist"}]}"##
     func body(content:Content) -> some View {
         content.onAppear { on = Self.args.contains("-editProfile") || Self.args.contains("-badges") }
             .sheet(isPresented:$on) {

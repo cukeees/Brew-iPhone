@@ -10,7 +10,7 @@ enum LyrFixCode {
 const LyrFix = (() => {
   const r3 = v => Math.round(v * 1000) / 1000;
   const norm = s => { const x = String(s || '').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, ''); return x || String(s || '').trim(); };
-  const clean = s => String(s == null ? '' : s).replace(/[\s\u200b\ufeff]+/g, ' ').trim().slice(0, 500);
+  const clean = s => String(s == null ? '' : s).replace(/[\s\u200b\ufeff]+/g, ' ').trim(); // (build 67) a line may be as long as it is
   const copy = m => ({ ...m, lines: m.lines.map(l => ({ ...l, words: l.words ? l.words.map(w => ({ ...w })) : null })) });
 
   // pairs [i, j] of what stays the same in both lists, in order (longest common part)
@@ -115,7 +115,7 @@ const LyrFix = (() => {
   }
   // the text of the whole song as one box shows it: [Section] lines, then the lines
   function toText(model) { const out = []; for (const l of model.lines) { if (l.section) out.push((out.length ? '\n' : '') + `[${l.section}]`); out.push(l.text); } return out.join('\n'); }
-  const SEC = /^\[([^\]]{1,80})\]$/;
+  const SEC = /^\[([^\]]{1,300})\]$/;
   // the whole text at once: lines that stay the same are not touched; changed, split, joined and new lines get their words' times
   function text(model, full) {
     const own = new Set(model.lines.map(l => l.text)), want = []; let sec = null;
@@ -164,7 +164,14 @@ const LyrFix = (() => {
   function raw(model, meta = {}) {
     return JSON.stringify({ title: meta.title || undefined, artist: meta.artist || undefined, lines: model.lines.map(l => ({ start: l.start, end: l.end, text: l.text, section: l.section || undefined, bg: l.bg || undefined, words: l.words ? l.words.map((w, i) => ({ text: w.text, start: w.start, end: w.end, part: w.space === false && i < l.words.length - 1 ? true : undefined })) : undefined })) });
   }
-  return { line, setLine, moveLine, text, toText, sig, raw, clean };
+  // (build 67) how much two texts have in common, 0…1: the words they share. Under about a half it's another text, not a corrected one
+  function alike(a, b) {
+    const bag = x => { const m = new Map(); let n = 0; for (const w of (typeof x === 'string' ? x.split(/\r?\n/).filter(l => !SEC.test(l.trim())).join(' ') : x && x.lines ? x.lines.map(l => l.text).join(' ') : '').split(/\s+/).map(norm).filter(Boolean)) { m.set(w, (m.get(w) || 0) + 1); n++; } return [m, n]; };
+    const [A, n] = bag(a), [B, m] = bag(b); if (!n || !m) return 0;
+    let same = 0; for (const [w, k] of A) same += Math.min(k, B.get(w) || 0);
+    return same / Math.max(n, m);
+  }
+  return { alike, line, setLine, moveLine, text, toText, sig, raw, clean };
 })();
 return function(name, json) { const r = LyrFix[name].apply(null, JSON.parse(json)); return r === undefined || r === null ? null : JSON.stringify(r); };
 })()
