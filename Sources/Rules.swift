@@ -1,6 +1,6 @@
 import Foundation
 
-// (1.2) The parts without a screen: playlists that fill themselves by rules, reading a playlist from a file, and lyrics in our letters.
+// (1.2) The parts without a screen: playlists that fill themselves by rules, and reading a playlist from a file.
 
 /// One rule of a smart playlist.
 struct SmartRule:Codable,Equatable,Identifiable {
@@ -136,33 +136,5 @@ enum ListText {
             if let id { if seen.insert(id).inserted { ids.append(id) } } else { missing.append(r) }
         }
         return (ids,missing)
-    }
-}
-
-/// Japanese, Korean, Chinese, Russian, Greek and other lyrics in our letters, made on the iPhone.
-enum OurLetters {
-    static func foreign(_ s:String) -> Bool { s.unicodeScalars.contains { $0.properties.isAlphabetic && $0.value > 0x024F && !(0x1E00...0x1EFF).contains($0.value) && !(0xFF21...0xFF5A).contains($0.value) && !(0x02B0...0x036F).contains($0.value) } }
-    static func needed(_ lines:[String]) -> Bool { lines.filter(foreign).count * 4 >= max(1,lines.filter { $0.contains(where:\.isLetter) }.count) }
-    static func make(_ lines:[String]) -> [Int:String] {
-        let japanese = lines.contains { $0.unicodeScalars.contains { (0x3040...0x30FF).contains($0.value) } }
-        var out = [Int:String](), done = [String:String]()
-        for (i,l) in lines.enumerated() where foreign(l) {
-            if let d = done[l] { out[i] = d; continue }
-            let t = (japanese ? japaneseText(l) : l.applyingTransform(.toLatin,reverse:false) ?? "").replacingOccurrences(of:#"\s+"#,with:" ",options:.regularExpression).trimmingCharacters(in:.whitespaces)
-            if !t.isEmpty && t != l { done[l] = t; out[i] = t }
-        }
-        return out
-    }
-    private static func japaneseText(_ s:String) -> String {
-        let n = s as NSString, cf = s as CFString
-        guard let k = CFStringTokenizerCreate(kCFAllocatorDefault,cf,CFRangeMake(0,n.length),kCFStringTokenizerUnitWordBoundary,Locale(identifier:"ja") as CFLocale) else { return "" }
-        var words = [String]()
-        while !CFStringTokenizerAdvanceToNextToken(k).isEmpty {
-            let r = CFStringTokenizerGetCurrentTokenRange(k), own = n.substring(with:NSRange(location:r.location,length:r.length))
-            if own.trimmingCharacters(in:.whitespaces).isEmpty { continue }
-            let latin = foreign(own) ? CFStringTokenizerCopyCurrentTokenAttribute(k,kCFStringTokenizerAttributeLatinTranscription) as? String ?? own.applyingTransform(.toLatin,reverse:false) ?? own : own
-            if own.contains(where:{ $0.isLetter || $0.isNumber }) || words.isEmpty { words.append(latin) } else { words[words.count - 1] += latin }
-        }
-        return words.joined(separator:" ")
     }
 }

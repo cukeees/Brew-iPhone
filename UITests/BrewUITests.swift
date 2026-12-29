@@ -126,6 +126,21 @@ final class BrewUITests:XCTestCase {
         let found = app.staticTexts["ImportFound"].firstMatch; XCTAssertTrue(found.waitForExistence(timeout:5)); XCTAssertEqual(found.label,"2 of 3 songs found"); shot("Import")
         app.buttons["Create"].firstMatch.tap(); XCTAssertTrue(text.waitForNonExistence(timeout:5))
     }
+    func testReorder() { // (1.2) real drags: songs inside a playlist, and the playlists themselves; the new order stays
+        let app = start(["-library"])
+        app.staticTexts["Late nights"].firstMatch.tap()
+        let more = app.buttons["More for this playlist"].firstMatch; XCTAssertTrue(more.waitForExistence(timeout:8)); more.tap(); app.buttons["Reorder songs"].firstMatch.tap()
+        func handle(_ n:String) -> XCUIElement { app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Reorder' AND label CONTAINS %@",n)).firstMatch }
+        let last = handle("Window Seat"), first = handle("Pink Skies"); XCTAssertTrue(last.waitForExistence(timeout:5)); shot("ReorderBefore")
+        last.press(forDuration:0.7,thenDragTo:first); sleep(1); shot("ReorderAfter"); app.buttons["Done"].firstMatch.tap()
+        let a = app.staticTexts["Window Seat"].firstMatch, b = app.staticTexts["Pink Skies"].firstMatch
+        XCTAssertTrue(a.waitForExistence(timeout:5)); sleep(1); XCTAssertLessThan(a.frame.minY,b.frame.minY,"the song moved up"); shot("Reordered")
+        app.buttons["Back"].firstMatch.tap(); let lists = app.buttons["OrderLists"].firstMatch; find(app,lists); lists.tap()
+        let two = handle("First coffee"); XCTAssertTrue(two.waitForExistence(timeout:5)); two.press(forDuration:0.7,thenDragTo:handle("Late nights")); sleep(1); shot("ReorderLists"); app.buttons["Done"].firstMatch.tap(); sleep(1)
+        let c = app.staticTexts["First coffee"].firstMatch, d = app.staticTexts["Late nights"].firstMatch
+        for _ in 0..<4 where !d.isHittable { app.swipeDown() }
+        XCTAssertLessThan(c.frame.minY,d.frame.minY,"the playlist moved up")
+    }
     func testPad() throws { // (1.2) only on an iPad: both ways up, the sidebar, the player with lyrics beside it
         try XCTSkipIf(UIDevice.current.userInterfaceIdiom != .pad)
         XCUIDevice.shared.orientation = .landscapeLeft

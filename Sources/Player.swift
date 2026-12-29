@@ -199,7 +199,7 @@ import MediaPlayer
         }
         if ProcessInfo.processInfo.arguments.contains("-video") { songs[0].video = "preview" }
         songs[0].hasLyrics = true
-        mixes = [Mix(id: "demo", name: "Late nights", ids: ["2","1","4"])]
+        mixes = [Mix(id: "demo", name: "Late nights", ids: ["2","1","4"]),Mix(id: "demo2", name: "First coffee", ids: ["3","5"])]
         likes = ["0","4"]
         recent = ["1":9,"3":8,"2":5,"4":4]
         name = "Simo"; guest = false
@@ -397,7 +397,7 @@ import MediaPlayer
                 hearts[state.id] = state.likedAt
             }
             recent = dates; plays = counts; likedAt = hearts
-            mixes = data.playlists
+            mixes = inMyOrder(data.playlists)
             likes = Set(data.state.filter(\.liked).map(\.id))
             signedIn = true
             widgetsRecent()
@@ -442,7 +442,7 @@ import MediaPlayer
             if m.lk { liked.insert(song.id); hearts[song.id] = m.la }
         }
         recent = dates; plays = counts; likedAt = hearts; likes = liked
-        mixes = mine.mixes
+        mixes = inMyOrder(mine.mixes)
     }
     // Home Screen widgets: what's playing and the last songs you heard.
     func widgets() {

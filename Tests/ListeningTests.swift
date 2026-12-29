@@ -133,10 +133,6 @@ import Foundation
         precondition(ListText.parse("1. Juice WRLD – Bandit\nhttps://x.y/z\n\nHalo") == [.init(title:"Bandit",artist:"Juice WRLD"),.init(title:"Halo",artist:"")])
         let hit = ListText.match([.init(title:"Lucid Dreams - Remastered 2020",artist:"Juice WRLD"),.init(title:"Beyonce",artist:"Halo"),.init(title:"Bandit",artist:"YoungBoy"),.init(title:"no year",artist:""),.init(title:"Nope",artist:"X"),.init(title:"Halo",artist:"Beyoncé")],lib)
         precondition(hit.ids == ["1","2","3","4"] && hit.missing.map(\.title) == ["Nope"])
-        // lyrics in our letters
-        precondition(!OurLetters.needed(["Café olé","It’s fine"]) && OurLetters.needed(["さくら さくら","oh yeah"]) && OurLetters.make(["Hello","Привет"]) [1]?.lowercased().hasPrefix("priv") == true)
-        let sakura = OurLetters.make(["さくらが咲く","Love you"]); print("in our letters:",sakura)
-        precondition(sakura[0]?.lowercased().contains("sakura") == true && sakura[1] == nil && !OurLetters.foreign(sakura[0] ?? "あ"))
         print("Brew album, calendar, recap, charts, search, files and fingerprint checks passed")
     }
 }

@@ -297,10 +297,6 @@ struct LyricView: View {
     @AppStorage("brewLyricMeaning") private var wantMeaning = true
     @State private var meaning = [Int:String]()
     @State private var foreign = false
-    // (1.2) Japanese, Korean, Russian… in our letters under the line, to sing along
-    @AppStorage("brewOurLetters") private var wantLetters = true
-    @State private var letters = [Int:String]()
-    @State private var otherLetters = false
     @Environment(\.horizontalSizeClass) private var width
     private func adjust(_ delta:Double) {
         offsetAdjust = max(-10,min(10,((offsetAdjust + delta)*10).rounded()/10))
@@ -342,8 +338,6 @@ struct LyricView: View {
         ink = incoming.enumerated().map { LyricInk($0.element,index:$0.offset) }
         lines = incoming
         meaning = [:]; foreign = LyricMeaning.needed(incoming.map(\.text))
-        let words = incoming.map(\.text); letters = [:]; otherLetters = OurLetters.needed(words)   // (1.2)
-        if otherLetters { let rev = lyricRevision, id = song.id; Task { let made = await Task.detached(priority:.userInitiated) { OurLetters.make(words) }.value; if rev == lyricRevision && id == song.id { letters = made } } }
         synced = timed && incoming.contains { $0.start != nil }
         locate((song.m.lyricsOffset ?? 0) + offsetAdjust)
     }
@@ -381,7 +375,6 @@ struct LyricView: View {
                 } else {
                     phrase(item,size:size,current:current,past:past,clock:clock)
                 }
-                if wantLetters, let m = letters[i] { Text(verbatim:m).font(.brew(max(14,size * 0.56),"Bold")).foregroundStyle(Color.pale.opacity(current ? 0.95 : 0.5)) }
                 if wantMeaning, let m = meaning[i] { Text(verbatim:m).font(.brew(max(13,size * 0.5),"Bold")).foregroundStyle(Color.veil.opacity(current ? 0.8 : 0.45)) }
             }
             .multilineTextAlignment(.leading).fixedSize(horizontal:false,vertical:true)
@@ -494,9 +487,6 @@ struct LyricView: View {
                     if stored && canFix { pen }
                     if lines.contains(where:{ $0.words != nil }) && !p.visitor && !song.id.hasPrefix("tog:") {
                         Button { p.game = GameOpen(song:song) } label: { Image(systemName:"gamecontroller").foregroundStyle(Color.pale).frame(width:40,height:38) }.accessibilityLabel("Rhythm game")
-                    }
-                    if otherLetters {
-                        Button { wantLetters.toggle() } label: { Image(systemName:"textformat.abc").font(.system(size:16,weight:.bold)).foregroundStyle(wantLetters ? Color.rose : Color.pale).frame(width:40,height:38) }.accessibilityLabel("In our letters")
                     }
                     if foreign {
                         Button { wantMeaning.toggle() } label: { Image(systemName:"character.bubble" + (wantMeaning ? ".fill" : "")).foregroundStyle(wantMeaning ? Color.rose : Color.pale).frame(width:40,height:38) }.accessibilityLabel("Translation")
