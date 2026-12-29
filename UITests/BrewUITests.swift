@@ -43,9 +43,8 @@ final class BrewUITests:XCTestCase {
         let field = app.descendants(matching:.any)["LyricField"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout:3)); let ready = XCTNSPredicateExpectation(predicate:NSPredicate(format:"hasKeyboardFocus == true"),object:field)
         XCTAssertEqual(XCTWaiter().wait(for:[ready],timeout:5),.completed,"the keyboard is there at once"); 
-        let key = app.keys["t"].firstMatch; XCTAssertTrue(key.waitForExistence(timeout:5)); sleep(1)
-        for k in ["space","t","o","n","i","g","h","t"] { app.keys[k].firstMatch.tap() }   // on the iPhone's own keyboard, like a person
-        print("error: (not one) the field says: \(field.value ?? "nothing")"); shot("FixLine")
+        let hint = app.buttons["Continue"].firstMatch; if hint.waitForExistence(timeout:4) { hint.tap(); sleep(1) }   // iOS explains its keyboard the first time
+        field.typeText(" tonight"); XCTAssertEqual(field.value as? String,"Leave the light on tonight"); shot("FixLine")
         app.buttons["Save"].firstMatch.tap()
         XCTAssertTrue(line.waitForExistence(timeout:3)); XCTAssertEqual(line.label,"Leave the light on tonight")
         app.buttons["WrongLyrics"].tap(); XCTAssertTrue(app.buttons["RemoveLyrics"].waitForExistence(timeout:3)); shot("WrongLyrics")
