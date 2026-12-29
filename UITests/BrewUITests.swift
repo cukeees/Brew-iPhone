@@ -103,6 +103,38 @@ final class BrewUITests:XCTestCase {
         let there = app.descendants(matching:.any)["DiscordServer"].firstMatch
         find(app,there,swipes:6); XCTAssertTrue(there.isHittable); shot("DiscordFriends")
     }
+    func testGuessTheSong() { // (1.2) one whole question, and more of the song
+        let app = start(["-guess"]), go = app.buttons["Start"].firstMatch
+        XCTAssertTrue(go.waitForExistence(timeout:20)); shot("Guess"); go.tap()
+        let option = app.buttons["GuessOption"].firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout:5)); XCTAssertEqual(app.buttons.matching(identifier:"GuessOption").count,4)
+        app.buttons["Hear 3 seconds"].firstMatch.tap(); shot("GuessAsk"); option.tap(); sleep(1); shot("GuessTold")
+        app.buttons["Next song"].firstMatch.tap(); XCTAssertTrue(app.staticTexts["2 / 10"].waitForExistence(timeout:4))
+        app.buttons["Close"].firstMatch.tap(); XCTAssertTrue(option.waitForNonExistence(timeout:4))
+    }
+    func testSmartPlaylistAndImport() { // (1.2) make one by a rule, open it, and a playlist from pasted lines
+        let app = start(["-library"]); let new = app.buttons["NewSmart"].firstMatch
+        find(app,new); new.tap()
+        let name = app.textFields["SmartName"].firstMatch; XCTAssertTrue(name.waitForExistence(timeout:5)); name.tap()
+        let hint = app.buttons["Continue"].firstMatch; if hint.waitForExistence(timeout:3) { hint.tap(); sleep(1) }
+        name.typeText("Only Simo"); app.textFields["SmartWords"].firstMatch.tap(); app.textFields["SmartWords"].firstMatch.typeText("simo"); sleep(1); shot("Smart")
+        app.buttons["Save"].firstMatch.tap()
+        let made = app.staticTexts["Only Simo"].firstMatch; XCTAssertTrue(made.waitForExistence(timeout:5)); shot("Library"); made.tap()
+        XCTAssertTrue(app.staticTexts["After Hours"].firstMatch.waitForExistence(timeout:4)); shot("SmartOpen"); app.buttons["Back"].firstMatch.tap()
+        let bring = app.buttons["ImportList"].firstMatch; find(app,bring); bring.tap()
+        let text = app.textViews["ImportText"].firstMatch; XCTAssertTrue(text.waitForExistence(timeout:5)); text.tap(); text.typeText("Bear - Coffee Break\nCookie - Pink Skies\nNobody - Not Mine")
+        let found = app.staticTexts["ImportFound"].firstMatch; XCTAssertTrue(found.waitForExistence(timeout:5)); XCTAssertEqual(found.label,"2 of 3 songs found"); shot("Import")
+        app.buttons["Create"].firstMatch.tap(); XCTAssertTrue(text.waitForNonExistence(timeout:5))
+    }
+    func testPad() throws { // (1.2) only on an iPad: both ways up, the sidebar, the player with lyrics beside it
+        try XCTSkipIf(UIDevice.current.userInterfaceIdiom != .pad)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        var app = start(); XCTAssertTrue(app.buttons["Side-home"].waitForExistence(timeout:20)); sleep(2); shot("Pad-Home")
+        app.buttons["Side-library"].tap(); sleep(1); shot("Pad-Library"); app.buttons["Side-settings"].tap(); sleep(1); shot("Pad-Settings"); app.terminate()
+        app = start(["-player"]); sleep(5); shot("Pad-Player"); XCUIDevice.shared.orientation = .portrait; sleep(2); shot("Pad-Player-Up"); app.terminate()
+        app = start(["-game"]); XCTAssertTrue(app.buttons["Start"].firstMatch.waitForExistence(timeout:20)); shot("Pad-Game"); app.terminate()
+        app = start(); sleep(4); shot("Pad-Home-Up")
+    }
     func testLibraryCheckOpensAndCloses() {
         let app = start(["-checkup"])
         XCTAssertTrue(app.navigationBars["Library check"].waitForExistence(timeout:20)); shot("LibraryCheck")

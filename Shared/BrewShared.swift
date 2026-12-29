@@ -51,6 +51,14 @@ struct BrewTogglePlayback:AudioPlaybackIntent {
         return .result()
     }
 }
+struct BrewStartShuffle:AudioPlaybackIntent { // (1.2) buttons for Control Center, the Lock Screen and the Action button
+    static var title:LocalizedStringResource = "Shuffle Brew"
+    func perform() async throws -> some IntentResult { await BrewRemote.run("shuffle"); return .result() }
+}
+struct BrewStartLiked:AudioPlaybackIntent {
+    static var title:LocalizedStringResource = "Play Liked Songs"
+    func perform() async throws -> some IntentResult { await BrewRemote.run("liked"); return .result() }
+}
 struct BrewNextSong:AudioPlaybackIntent {
     static var title:LocalizedStringResource = "Next song in Brew"
     func perform() async throws -> some IntentResult {

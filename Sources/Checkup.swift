@@ -157,6 +157,7 @@ struct EditSongSheet:View {
                         }.accessibilityLabel("Choose a cover")
                         Spacer() }
                 }.listRowBackground(Color.clear)
+                RightDetails(title:$title,artist:$artist,album:$album,picture:$picture)
                 Section { field("Title",$title); field("Artist",$artist); field("Album",$album) } footer: {
                     Text("Brew matches songs between your devices by title and artist. If you change them here, change them on your PC too, so likes and lyrics stay together.").font(.brew(12)).foregroundStyle(Color.latte)
                 }.listRowBackground(Color.mocha)

@@ -19,6 +19,7 @@ extension Player {
     func removeOwn(_ ids:Set<String>) {
         MyMusic.shared.remove(ids)
         applyOwn()
+        note(ids.count == 1 ? "In Recently deleted for 30 days" : "Songs are in Recently deleted for 30 days")
     }
 }
 

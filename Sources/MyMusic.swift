@@ -169,6 +169,7 @@ import CryptoKit
         account = id
         saved = (try? Data(contentsOf:indexFile)).flatMap { try? JSONDecoder().decode(Saved.self,from:$0) } ?? Saved()
         syncedAt = nil; lastPull = .distantPast; lastCloud = .distantPast; problem = nil
+        burnOld()   // (1.2) deleted more than 30 days ago
     }
     func close() { soonTask?.cancel(); account = -1; saved = Saved(); syncedAt = nil; cloudOn = false; lastCloud = .distantPast }
     private func store() {
@@ -287,6 +288,7 @@ import CryptoKit
         saved.dirty.insert("pl:" + id); store(); soon()
     }
     func deleteList(_ id:String) {
+        if let l = saved.lists.first(where:{ $0.id == id }) { setAsideDeleted(l) }
         saved.lists.removeAll { $0.id == id }
         saved.gone[id] = MyMusic.now
         saved.dirty.insert("pl:" + id); store(); soon()
@@ -295,21 +297,27 @@ import CryptoKit
     func remove(_ ids:Set<String>) {
         let gone = saved.items.filter { ids.contains($0.id) }
         saved.items.removeAll { ids.contains($0.id) }   // first, so a cover that only these songs shared goes with them
-        for item in gone { wipe(item) }
+        for item in gone { wipe(item,keptFor30Days:setAsideDeleted(item)) }   // (1.2) Recently deleted
         store()
+    }
+    /// (1.2) back from Recently deleted (Trash.swift)
+    func bringItem(_ item:Item) { var i = item; i.lyricsSent = false; saved.items.append(i); saved.dirty.insert(i.fp); store(); soon() }
+    func bringList(_ l:PlaylistEntry) {
+        let id = "i" + UUID().uuidString.replacingOccurrences(of:"-",with:"").prefix(15).lowercased()
+        saved.lists.append(PlaylistEntry(id:id,name:l.name,fps:l.fps,at:MyMusic.now,made:l.made)); saved.dirty.insert("pl:" + id); store(); soon()
     }
     func removeAll() {
         for item in saved.items { wipe(item) }
-        saved.items.removeAll()
+        saved.items.removeAll(); burnAll()
         store()
     }
-    private func wipe(_ item:Item) {
+    private func wipe(_ item:Item,keptFor30Days kept:Bool = false) {
         let fm = FileManager.default
         try? fm.removeItem(at:MyMusic.fileURL(item.file))
         try? fm.removeItem(at:MyMusic.lyricsFile(item.id))
         try? fm.removeItem(at:MyMusic.lyricsFile(item.id).appendingPathExtension("source"))
         saved.manualLyrics = saved.manualLyrics?.filter { $0.value != item.id }
-        try? PhoneVideos.shared.unlink(item.id,account)
+        if !kept { try? PhoneVideos.shared.unlink(item.id,account) }
         if let key = item.cover, !saved.items.contains(where: { $0.cover == key && $0.id != item.id }) {
             for large in [true,false] { try? fm.removeItem(at:MyMusic.folder.appendingPathComponent("covers/" + Downloads.safe(key) + (large ? ".jpg" : ".t.jpg"))) }
         }

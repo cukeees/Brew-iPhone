@@ -127,5 +127,6 @@ struct BrewLyricsLive:Widget {
         BrewRecentWidget()
         BrewWidgets()
         BrewLyricsLive()
+        if #available(iOSApplicationExtension 18.0,*) { BrewToggleControl(); BrewShuffleControl(); BrewLikedControl() }
     }
 }

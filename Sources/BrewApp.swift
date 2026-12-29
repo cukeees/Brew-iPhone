@@ -5,7 +5,7 @@ import CoreSpotlight
 @main
 struct BrewApp: App {
     @UIApplicationDelegateAdaptor(BrewDelegate.self) private var delegate // (1.1) downloads and notifications while Brew is closed
-    @StateObject private var player = Player()
+    @StateObject private var player = Player.main
     // (6.3) the look: picking another one redraws every screen in its colours (the music keeps playing)
     @AppStorage(BrewLook.appliedKey) private var look = BrewLook.current.rawValue
     var body: some Scene {
@@ -13,6 +13,18 @@ struct BrewApp: App {
             Root().id(look).environmentObject(player).preferredColorScheme(BrewLook.current.light ? .light : .dark)
                 .tint(.rose).font(.brew(15)).foregroundStyle(Color.cream)
                 .onAppear { BrewNotes.shared.player = player; DuelRoom.shared.player = player; if !BrewNotes.shared.pending.isEmpty { let k = BrewNotes.shared.pending; BrewNotes.shared.pending = ""; BrewNotes.shared.open(k) } }
+        }
+        .commands { // (1.2) the keyboard of an iPad
+            CommandMenu("Playback") {
+                Button("Play or pause") { player.toggle() }.keyboardShortcut(.space,modifiers:[])
+                Button("Next") { player.next() }.keyboardShortcut(.rightArrow)
+                Button("Previous") { player.previous() }.keyboardShortcut(.leftArrow)
+                Button("Shuffle") { player.changeShuffle() }.keyboardShortcut("s")
+                Button("Like") { if let s = player.current { Task { await player.like(s) } } }.keyboardShortcut("l")
+                Divider()
+                Button("Search") { player.route = "search" }.keyboardShortcut("f")
+                Button("Lyrics") { player.route = "lyrics" }.keyboardShortcut("y")
+            }
         }
         .backgroundTask(.appRefresh(BrewNotes.task)) { await BrewNotes.shared.check(); await MainActor.run { BrewNotes.plan() } }
     }

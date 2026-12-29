@@ -60,6 +60,17 @@ struct LibraryPage:View {
     }
     @AppStorage("brewSongSort") private var sort = "Recently added"
     @State private var creating = false
+    @State private var smart:SmartList?
+    @State private var importing = false
+    private func plus(_ icon:String,_ a:LocalizedStringKey,_ b:LocalizedStringKey,_ go:@escaping () -> Void) -> some View {
+        Button(action:go) {
+            HStack(spacing:12) {
+                Image(systemName:icon).font(.system(size:18,weight:.semibold)).frame(width:48,height:48).background(Color.mocha,in:RoundedRectangle(cornerRadius:5))
+                VStack(alignment:.leading,spacing:3) { Text(a); Text(b).font(.brew(13,"Regular")).foregroundStyle(Color.faded) }
+                Spacer()
+            }.frame(height:62).contentShape(Rectangle())
+        }
+    }
     @State private var title = ""
     var sorted:[Song] {
         switch sort {
@@ -95,6 +106,13 @@ struct LibraryPage:View {
                     Text("New playlist")
                 }.frame(height:62)
             }
+            .sheet(item:$smart) { SmartListSheet(list:$0,new:true).environmentObject(p) }
+            if !p.guest && !p.sample && !p.visitor { // (1.2)
+                plus("wand.and.stars","Smart playlist","Fills itself by your rules") { smart = SmartList() }.accessibilityIdentifier("NewSmart")
+                plus("doc.text","Playlist from a file","M3U, CSV or pasted lines") { importing = true }.accessibilityIdentifier("ImportList")
+                    .sheet(isPresented:$importing) { ListImportSheet().environmentObject(p) }
+            }
+            Color.clear.frame(height:0)
             .sheet(isPresented:$creating) { NewPlaylistSheet().environmentObject(p) } // (build 32) a sheet: the old text alert didn't open from the list
         } else if category == "Charts" && !p.sample {
             ChartsPage(detail:$detail)

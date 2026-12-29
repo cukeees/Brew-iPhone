@@ -100,6 +100,42 @@ import Foundation
         precondition(mixes[0].picture == "c2" && mixes[1].picture == "c3")
         let own = try JSONDecoder().decode(Library.self,from:Data(#"{"me":{"id":7,"name":"Zed","username":"zed","kind":"listener","sample":true,"own":true},"tracks":[],"playlists":[],"state":[]}"#.utf8))
         precondition(own.me?.own == true && own.me?.username == "zed")
+        // 1.2: long lyric lines in pieces for the Lock Screen
+        func line(_ t:Double,_ text:String,_ w:[(String,Double)] = []) throws -> Lyrics.Line {
+            let words = w.map { ["text":$0.0,"start":$0.1,"space":true] as [String:Any] }
+            return try JSONDecoder().decode(Lyrics.Line.self,from:JSONSerialization.data(withJSONObject:["start":t,"text":text,"words":words.isEmpty ? NSNull() : words as Any]))
+        }
+        let short = LockLines.make([try line(1,"Pour another cup"),try line(4,"")])
+        precondition(short.count == 2 && short[0].text == "Pour another cup" && short[1].text == "♪")
+        let sung = ["I","been","running","through","the","city","with","my","headphones","on","all","night"]
+        let long = LockLines.make([try line(10,sung.joined(separator:" "),sung.enumerated().map { ($1,10 + Double($0) * 0.5) }),try line(17,"Next")])
+        precondition(long.count == 4 && long.map(\.text).joined(separator:" ") == sung.joined(separator:" ") + " Next")
+        precondition(long.allSatisfy { LockLines.width($0.text) <= LockLines.room } && long[0].start == 10 && long[1].start > 11 && long[2].start > long[1].start && long[2].start < 17)
+        let plain = LockLines.make([try line(5,"This one has no word times but it is far too long for the little card"),try line(9,"Next")])
+        precondition(plain.count >= 4 && zip(plain,plain.dropFirst()).allSatisfy { $0.start < $1.start } && plain.last?.text == "Next")
+        precondition(LockLines.make([try line(0,String(repeating:"a",count:90)),try line(3,"b")]).map(\.text).contains("b"))
+        precondition(LockLines.make([try line(0,"桜の花が咲く頃にまた会いましょう約束したあの場所で"),try line(6,"b")]).allSatisfy { LockLines.width($0.text) <= LockLines.room })
+        // smart playlists
+        func song(_ id:String,_ t:String,_ a:String,year:String = "",added:Double = 0) throws -> Song { try JSONDecoder().decode(Song.self,from:JSONSerialization.data(withJSONObject:["id":id,"akey":"","m":["title":t,"artist":a,"year":year],"addedAt":added])) }
+        let nowMs = 100.0 * 86_400_000, lib = [try song("1","Lucid Dreams","Juice WRLD",year:"2018",added:nowMs - 5 * 86_400_000),try song("2","Halo","Beyoncé",year:"2008"),try song("3","Bandit (v2)","Juice WRLD feat. YoungBoy",year:"2019-10-04",added:1),try song("4","No Year","slayr")]
+        let facts = ["1":SmartList.Facts(plays:9,last:nowMs - 86_400_000,liked:true),"2":SmartList.Facts(plays:3,last:1,liked:false)]
+        func ask(_ r:[SmartRule],every:Bool = true,_ o:SmartList.Order = .title,most:Int = 100) -> [String] { var l = SmartList(); l.rules = r; l.every = every; l.order = o; l.most = most; return l.fill(lib,now:nowMs) { facts[$0.id] ?? SmartList.Facts() }.map(\.id) }
+        precondition(ask([SmartRule(kind:.artist,text:"juice wrld")]) == ["3","1"] && ask([SmartRule(kind:.artist,text:"beyonce, slayr")]) == ["2","4"])
+        precondition(ask([SmartRule(kind:.artist,text:" ")]).isEmpty && ask([SmartRule(kind:.since,n:2010)]) == ["3","1"] && ask([SmartRule(kind:.until,n:2010)]) == ["2"])
+        precondition(ask([SmartRule(kind:.away,n:30)]) == ["3","2","4"] && ask([SmartRule(kind:.fresh,n:30)]) == ["1"] && ask([SmartRule(kind:.lately,n:7),SmartRule(kind:.liked)]) == ["1"])
+        precondition(ask([SmartRule(kind:.rarely,n:0),SmartRule(kind:.liked)],every:false,.most) .first == "1" && ask([SmartRule(kind:.rarely,n:99)],.random).count == 4 && ask([SmartRule(kind:.rarely,n:99)],.most,most:2) == ["1","2"])
+        // playlists from a file
+        let m3u = ListText.parse("#EXTM3U\n#EXTINF:240,Juice WRLD - Lucid Dreams\n/music/a.mp3\nC:\\Songs\\02 - Beyonc%C3%A9 - Halo.flac\n")
+        precondition(m3u == [.init(title:"Lucid Dreams",artist:"Juice WRLD"),.init(title:"Halo",artist:"Beyoncé")])
+        let csv = ListText.parse("\u{FEFF}\"Track Name\",\"Artist Name(s)\",\"Album\"\r\n\"Bandit, \"\"live\"\"\",\"Juice WRLD,YoungBoy\",x\r\nHalo,Beyoncé,y")
+        precondition(csv == [.init(title:"Bandit, \"live\"",artist:"Juice WRLD,YoungBoy"),.init(title:"Halo",artist:"Beyoncé")])
+        precondition(ListText.parse("1. Juice WRLD – Bandit\nhttps://x.y/z\n\nHalo") == [.init(title:"Bandit",artist:"Juice WRLD"),.init(title:"Halo",artist:"")])
+        let hit = ListText.match([.init(title:"Lucid Dreams - Remastered 2020",artist:"Juice WRLD"),.init(title:"Beyonce",artist:"Halo"),.init(title:"Bandit",artist:"YoungBoy"),.init(title:"no year",artist:""),.init(title:"Nope",artist:"X"),.init(title:"Halo",artist:"Beyoncé")],lib)
+        precondition(hit.ids == ["1","2","3","4"] && hit.missing.map(\.title) == ["Nope"])
+        // lyrics in our letters
+        precondition(!OurLetters.needed(["Café olé","It’s fine"]) && OurLetters.needed(["さくら さくら","oh yeah"]) && OurLetters.make(["Hello","Привет"]) [1]?.lowercased().hasPrefix("priv") == true)
+        let sakura = OurLetters.make(["さくらが咲く","Love you"]); print("in our letters:",sakura)
+        precondition(sakura[0]?.lowercased().contains("sakura") == true && sakura[1] == nil && !OurLetters.foreign(sakura[0] ?? "あ"))
         print("Brew album, calendar, recap, charts, search, files and fingerprint checks passed")
     }
 }

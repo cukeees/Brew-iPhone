@@ -321,3 +321,60 @@ enum SessionSync {
     /// How old the session's answer is when it arrives: half of the round trip, between 0.03 and 1 second.
     static func lag(roundTrip:Double) -> Double { min(1,max(0.03,roundTrip / 2)) }
 }
+
+// (1.2) Lyrics on the Lock Screen, in Control Center, in the car and on the Watch: iOS cuts a long title off, so a long line is
+// shown in pieces there, each at the moment it is sung. Only for those places: the lines in Brew itself stay as they are.
+enum LockLines {
+    static let room = 28   // letters that fit the player on the Lock Screen
+    typealias Piece = (start:Double,text:String)
+    /// how wide a text is, in letters: Japanese, Chinese and Korean letters are twice as wide
+    static func width(_ s:String) -> Int {
+        s.unicodeScalars.reduce(0) { n,c in
+            let v = c.value
+            return n + (CharacterSet.nonBaseCharacters.contains(c) ? 0 : (0x1100...0x115F).contains(v) || (0x2E80...0xA4CF).contains(v) || (0xAC00...0xD7A3).contains(v) || (0xF900...0xFAFF).contains(v) || (0xFF00...0xFF60).contains(v) ? 2 : 1)
+        }
+    }
+    static func make(_ lines:[Lyrics.Line]) -> [Piece] {
+        let timed = lines.filter { $0.start != nil }.sorted { ($0.start ?? 0) < ($1.start ?? 0) }
+        var out = [Piece]()
+        for (i,l) in timed.enumerated() {
+            let text = l.text.trimmingCharacters(in:.whitespacesAndNewlines), start = l.start ?? 0
+            if text.isEmpty { out.append((start,"♪")); continue }
+            let next = i + 1 < timed.count ? timed[i + 1].start ?? start + 8 : start + 8
+            out += split(tokens(l,text,start,next)).enumerated().map { k,p in (k == 0 ? start : max(start,min(p.start,max(start,next - 0.3))),p.text) }
+        }
+        return out.enumerated().sorted { ($0.element.start,$0.offset) < ($1.element.start,$1.offset) }.map(\.element)
+    }
+    /// the words with the moment they are sung; without word times the moments are spread over the line
+    private static func tokens(_ l:Lyrics.Line,_ text:String,_ start:Double,_ next:Double) -> [Piece] {
+        if let words = l.words, words.count > 1, words.allSatisfy({ $0.start != nil }) {
+            let said = words.contains { $0.space != nil }
+            var out = [Piece](), glue = false
+            for w in words {
+                let t = w.text.trimmingCharacters(in:.whitespaces); if t.isEmpty { continue }
+                if glue, let last = out.last { out[out.count - 1] = (last.start,last.text + t) } else { out.append((w.start ?? start,t)) }
+                glue = !(w.space ?? !said) && w.text.last?.isWhitespace != true
+            }
+            if out.map(\.text).joined().filter({ !$0.isWhitespace }) == text.filter({ !$0.isWhitespace }) { return out }
+        }
+        var parts = text.split(whereSeparator:\.isWhitespace).map(String.init)
+        if parts.count == 1 && width(text) > room { parts = text.map(String.init) }   // Japanese has no spaces
+        let all = Double(max(1,parts.reduce(0) { $0 + width($1) + 1 })), length = min(max(0.4,next - start),all * 0.11)
+        var at = 0.0
+        return parts.map { p in defer { at += Double(width(p) + 1) }; return (start + at / all * length,p) }
+    }
+    /// as few pieces as possible, about equally long
+    static func split(_ t:[Piece]) -> [Piece] {
+        guard !t.isEmpty else { return [] }
+        let letters = t.count > 1 && t.allSatisfy { $0.text.count == 1 && width($0.text) == 2 || $0.text.count == 1 && !$0.text.allSatisfy(\.isASCII) }
+        let gap = letters ? "" : " ", g = letters ? 0 : 1
+        func pack(_ most:Int) -> [Piece] {
+            var out = [Piece]()
+            for w in t { if let last = out.last, width(last.text) + g + width(w.text) <= most { out[out.count - 1] = (last.start,last.text + gap + w.text) } else { out.append(w) } }
+            return out
+        }
+        let best = pack(room); if best.count < 2 { return best }
+        for most in min(room,width(t.map(\.text).joined(separator:gap)) / best.count)...room { let p = pack(most); if p.count == best.count { return p } }
+        return best
+    }
+}

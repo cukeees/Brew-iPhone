@@ -79,6 +79,8 @@ import MediaPlayer
     @Published private(set) var quality:FileQuality?
     private var qualities = [String:FileQuality]()
     private var qualityTask:Task<Void,Never>?
+    /// (1.2) the one player, also when the car, a button in Control Center or Siri starts Brew without a window
+    static let main = Player()
     @Published var current: Song? = nil {
         didSet {
             guard oldValue?.id != current?.id || oldValue?.cover != current?.cover else { return }
@@ -229,6 +231,7 @@ import MediaPlayer
             switch command {
             case "toggle": self?.toggle()
             case "next": self?.next()
+            case "liked","shuffle","recent": Task { _ = await BrewVoice.start?(command) } // (1.2) Control Center
             default: break
             }
         }
@@ -926,13 +929,9 @@ import MediaPlayer
             guard let data = fetched,
                   let model = (try? JSONDecoder().decode(Lyrics.self,from:data))?.model,
                   model.synced == true, !Task.isCancelled else { return }
-            let lines:[(start:Double,text:String)] = model.lines.compactMap { line in
-                guard let start = line.start else { return nil }
-                let text = line.text.trimmingCharacters(in:.whitespacesAndNewlines)
-                return (start:start,text:text.isEmpty ? "♪" : text)
-            }
+            let lines = LockLines.make(model.lines)   // (1.2) long lines in pieces that fit
             guard let self, self.liveSong == id else { return }
-            self.liveLines = lines.sorted { $0.start < $1.start }
+            self.liveLines = lines
             self.liveUpdate()
         }
     }

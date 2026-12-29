@@ -10,6 +10,9 @@ struct Shelf: View {
     @ObservedObject private var together = Together.shared // (build 33) the session bar
     @State private var renaming:Mix?
     @State private var reordering:ReorderJob?
+    @ObservedObject private var smart = SmartLists.shared // (1.2)
+    @State private var editSmart:SmartList?
+    @State private var guess = false
     @SceneStorage("brewTab") private var tab = BrewTab.home // (6.4) kept when a new look redraws the app
     @State private var category = "Playlists"
     @State private var detail:CollectionCard?
@@ -25,6 +28,8 @@ struct Shelf: View {
     @State private var flashID = UUID()
     @State private var news = false
     @Environment(\.scenePhase) private var phase
+    @Environment(\.horizontalSizeClass) private var width
+    private var pad:Bool { width == .regular } // (1.2) an iPad with room for a sidebar
     private var ambient:some View {
         BrewSky(song:detail?.tracks.first ?? p.current,playing:p.playing,celebration:p.celebration,aura:p.aura,
                 level:{ [p] in p.bass(at:p.lyricTime) })
@@ -46,12 +51,31 @@ struct Shelf: View {
             // (build 32) a picture chosen on this iPhone, even before the playlist has songs
             if let mine = pics.map["mix:" + mix.id] { face = face.map { $0.pictured(mine) } ?? Song.picture(mine,title:mix.name) }
             return CollectionCard(id:"mix:"+mix.id,name:mix.name,subtitle:"Playlist · "+CollectionCard.count(songs.count),tracks:songs,face:face)
-        }
+        } + p.smartCards // (1.2)
     }
     var recent:[Song] {
         p.recent.keys.sorted { p.recent[$0,default:0] > p.recent[$1,default:0] }.prefix(20).compactMap { p.catalog.lookup[$0] }
     }
     private var shelves:some View {
+        HStack(spacing:0) {
+            if pad { sidebar }
+            page
+        }.animation(.snappy(duration:0.25),value:p.current != nil).animation(.snappy(duration:0.25),value:together.id != nil).buttonStyle(BrewPress()).background { ambient }
+        .overlay(alignment:.top) { Garland().offset(y:-8) }
+        .overlay(alignment:.bottom) {
+            if let notice = p.notice {
+                Text(L(notice)).font(.brew(14,"Bold")).foregroundStyle(Color.ink)
+                    .padding(.horizontal,16).padding(.vertical,10)
+                    .background(Color.cream,in:Capsule())
+                    .shadow(color:.black.opacity(0.35),radius:12,y:6)
+                    .padding(.bottom,p.current == nil ? 80 : 150)
+                    .transition(.move(edge:.bottom).combined(with:.opacity))
+                    .allowsHitTesting(false)
+            }
+        }
+        .animation(reduce ? nil : .snappy(duration:0.25),value:p.notice)
+    }
+    private var page:some View {
         VStack(spacing:0) {
             if detail == nil && tab == .friends && friendsTab {
                 FriendsScreen(embedded:true).environmentObject(p).transition(.opacity) // (build 34) Friends as its own tab
@@ -72,6 +96,7 @@ struct Shelf: View {
                         }
                     }
                 }.padding(.horizontal,16).padding(.bottom,24)
+                    .frame(maxWidth:pad && detail == nil && (tab == .settings || tab == .upload) ? 720 : .infinity).frame(maxWidth:.infinity)
             }.id(detail?.id ?? (tab == .library ? "library:" + category : tab.rawValue)) // (build 46) a new category is a new list: the lazy list kept showing the old one until you left and came back
                 .transition(reduce ? .opacity : .opacity.combined(with:.offset(y:8)))
                 .scrollDismissesKeyboard(.immediately)
@@ -83,27 +108,53 @@ struct Shelf: View {
             if together.id != nil { SessionBar { p.sessionOpen = true }.transition(.move(edge:.bottom).combined(with:.opacity)) } // (build 33)
             PickBar()
             if let t = p.current { mini(t).transition(.move(edge:.bottom).combined(with:.opacity)) }
-            bar
-        }.animation(.snappy(duration:0.25),value:p.current != nil).animation(.snappy(duration:0.25),value:together.id != nil).buttonStyle(BrewPress()).background { ambient }
-        .overlay(alignment:.top) { Garland().offset(y:-8) }
-        .overlay(alignment:.bottom) {
-            if let notice = p.notice {
-                Text(L(notice)).font(.brew(14,"Bold")).foregroundStyle(Color.ink)
-                    .padding(.horizontal,16).padding(.vertical,10)
-                    .background(Color.cream,in:Capsule())
-                    .shadow(color:.black.opacity(0.35),radius:12,y:6)
-                    .padding(.bottom,p.current == nil ? 80 : 150)
-                    .transition(.move(edge:.bottom).combined(with:.opacity))
-                    .allowsHitTesting(false)
-            }
+            if !pad { bar }
         }
-        .animation(reduce ? nil : .snappy(duration:0.25),value:p.notice)
+    }
+    /// (1.2) on the iPad: the pages and your playlists at the side
+    private var sidebar:some View {
+        VStack(alignment:.leading,spacing:4) {
+            HStack(spacing:10) {
+                BrewArt.image("cup").resizable().scaledToFit().frame(width:38,height:38)
+                Text("brew").font(.custom("BagelFatOne-Regular",size:32)).foregroundStyle(Color.rose)
+            }.padding(.horizontal,12).padding(.top,12).padding(.bottom,14).accessibilityHidden(true)
+            ForEach(BrewTab.allCases.filter { ($0 != .upload || !p.guest) && ($0 != .friends || friendsTab) },id:\.self) { item in
+                Button { detail = nil; tab = item } label: {
+                    HStack(spacing:13) {
+                        Group {
+                            if item == .friends { Image(systemName:"person.2.fill").font(.system(size:18,weight:.semibold)) }
+                            else if item == .settings { Image(systemName:"gearshape.fill").font(.system(size:18,weight:.semibold)) }
+                            else { Glyph(item.rawValue) }
+                        }.frame(width:26,height:26).foregroundStyle(tab == item ? Color.rose : .faded)
+                        Text(L(item == .upload && p.own ? "Add" : item.rawValue.capitalized)).font(.brew(16,"ExtraBold")).foregroundStyle(tab == item ? Color.cream : .latte)
+                        Spacer(minLength:0)
+                    }.padding(.horizontal,12).frame(height:46).background(Color.rose.opacity(tab == item ? 0.16 : 0),in:RoundedRectangle(cornerRadius:14,style:.continuous)).contentShape(Rectangle())
+                }.accessibilityAddTraits(item == tab ? .isSelected : []).accessibilityIdentifier("Side-" + item.rawValue)
+            }
+            Text("Playlists").font(.brew(13,"ExtraBold")).foregroundStyle(Color.faded).padding(.horizontal,12).padding(.top,18).padding(.bottom,4)
+            ScrollView(showsIndicators:false) {
+                LazyVStack(spacing:2) {
+                    ForEach(playlists) { card in
+                        Button { detail = card } label: {
+                            HStack(spacing:11) {
+                                Cover(song:card.faceSong,liked:card.id == "liked").frame(width:38,height:38)
+                                Text(verbatim:card.name).font(.brew(14.5,"Bold")).foregroundStyle(detail?.id == card.id ? Color.rose : .cream).lineLimit(1)
+                                Spacer(minLength:0)
+                            }.padding(.horizontal,12).frame(height:48).contentShape(Rectangle())
+                        }
+                    }
+                }.padding(.bottom,20)
+            }
+        }.padding(.horizontal,10).frame(width:250).background(Color.mocha.opacity(0.5).ignoresSafeArea()).sensoryFeedback(.selection,trigger:tab)
     }
     var body: some View {
         presentedShelf
             .onChange(of: welcome, initial: true) { scheduleNews() }
             .onChange(of: p.route, initial: true) { handleRoute() }
             .onAppear { configurePreview() }
+            .onChange(of: p.accountID, initial: true) { smart.open(p.accountID) }
+            .sheet(item: $editSmart) { SmartListSheet(list: $0).environmentObject(p) }
+            .fullScreenCover(isPresented: $guess) { GuessGame().environmentObject(p) }
             #if DEBUG
             .modifier(DemoSheets())
             #endif
@@ -201,6 +252,7 @@ struct Shelf: View {
         if args.contains("-charts") { tab = .library; category = "Charts" }
         if args.contains("-settings") { tab = .settings }
         if args.contains("-search") { tab = .search }
+        if args.contains("-guess") { guess = true }
         if args.contains("-friends") { p.friendsOpen = true }
         if args.contains("-checkup") { tab = .settings; p.checkup = true }
         if args.contains("-library") { tab = .library }
@@ -250,7 +302,7 @@ struct Shelf: View {
         HStack {
             Text(tab == .home ? greeting : L(tab == .upload && p.own ? "Your music" : tab.rawValue.capitalized)).font(.brew(28,"ExtraBold")).tracking(-0.55).lineLimit(1).minimumScaleFactor(0.7)
             Spacer()
-            if tab != .settings {
+            if tab != .settings && !pad {
                 Button { tab = .settings } label: {
                     Text(String(p.name.prefix(1)).uppercased()).font(.brew(16,"ExtraBold")).foregroundStyle(Color.pale)
                         .frame(width:36,height:36).background(Color.mocha,in:Circle())
@@ -371,6 +423,8 @@ struct Shelf: View {
             if !p.autoMixes.isEmpty { autoShelf(p.autoMixes) }
             // (build 34) Friends has its own tab now
             historyShelf(recent)
+            GuessTile { guess = true }
+            NewReleases(artists: featuredArtists.map(\.name)) // (1.2)
             Rediscover()
             newSongs
             collectionShelves
@@ -381,7 +435,7 @@ struct Shelf: View {
         VStack(spacing:0) { SectionTitle(title:String(localized:"Made for you")); CardShelf(cards:cards,detail:$detail) }
     }
     private var quickGrid: some View {
-        let columns = [GridItem(.flexible(), spacing: 8), GridItem(.flexible())]
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: pad ? 4 : 2)
         return LazyVGrid(columns: columns, spacing: 8) {
             ForEach(quick) { card in
                 Button { detail = card } label: { quickLabel(card) }
@@ -511,6 +565,13 @@ struct Shelf: View {
                                 }
                             } label: { Glyph("more").frame(width:44,height:44).contentShape(Rectangle()) }.accessibilityLabel("More for this playlist")
                         }
+                        if card.id.hasPrefix("smart:"), let l = smart.lists.first(where:{ "smart:" + $0.id.uuidString == card.id }) { // (1.2)
+                            Menu {
+                                Button("Change the rules",systemImage:"slider.horizontal.3") { editSmart = l }
+                                Button("Keep as a normal playlist",systemImage:"music.note.list") { Task { if await p.createPlaylist(l.name,including:card.tracks.map(\.id)) != nil { p.note("Playlist \u{201C}\(l.name)\u{201D} made") } } }
+                                Button("Delete playlist",systemImage:"trash",role:.destructive) { p.ask = Ask(title:"Delete \u{201C}\(l.name)\u{201D}?",text:"The songs stay in your library.",button:"Delete playlist") { detail = nil; smart.drop(l.id) } }
+                            } label: { Glyph("more").frame(width:44,height:44).contentShape(Rectangle()) }.accessibilityLabel("More for this playlist")
+                        }
                         // (build 48) an album of your own files: put its songs in your order
                         if p.own && card.id.hasPrefix("album:") && card.tracks.count > 1 && card.tracks.allSatisfy({ MyMusic.isLocal($0.id) }) {
                             Menu {
@@ -545,6 +606,7 @@ struct Shelf: View {
                     }
                 }
             } else {
+                if card.tracks.isEmpty && card.id.hasPrefix("smart:") { BearEmpty(title:"No song fits yet",text:"Songs show up here by themselves as soon as they fit your rules.") }
                 if card.tracks.isEmpty && card.id.hasPrefix("mix:") {
                     BearEmpty(title:"No songs yet",text:"Tap ••• next to any song and choose Add to playlist.")
                 }
