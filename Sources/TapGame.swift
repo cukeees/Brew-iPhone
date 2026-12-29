@@ -6,7 +6,7 @@ import QuartzCore
 // cool and can't disturb the music. The notes are made by the computer version's own code (GameNotes), so a song has the same arrows
 // everywhere. "Relaxed" leaves out arrows that come closer than two thumbs can manage.
 @MainActor final class TapGame:ObservableObject {
-    struct Note { let t:Double; let lane:Int; let word:String; var hit:Character = " " } // p perfect, o okay, m missed
+    struct Note { let t:Double; let lane:Int; let word:String; var part = ""; var line = -1; var last = true; var all = 0; var hit:Character = " " } // p perfect, o okay, m missed; all = its place among every syllable
     enum Stage { case loading, start, play, pause, end, failed(String) }
     static let perfect = 0.085, okay = 0.17
     static let colors = [UIColor(red:1,green:0.5,blue:0.71,alpha:1),UIColor(red:1,green:0.7,blue:0.42,alpha:1),UIColor(red:0.95,green:0.89,blue:0.83,alpha:1),UIColor(red:0.79,green:0.63,blue:1,alpha:1)]
@@ -18,6 +18,19 @@ import QuartzCore
     @Published private(set) var say = ""
     @Published private(set) var sayLane = 0
     @Published private(set) var newBest = false
+    @Published private(set) var strip = [Int]()   // (1.2) the syllables of the line being sung, as places in `all`
+    private(set) var ahead = [Int]()              // and of the next one
+    private(set) var before = 0                   // your best until now
+    private var lines = [[Int]](), at = -1
+    private var offs = [Double]()                 // how early (−) or late (+) each hit was, in seconds
+    func syllable(_ i:Int) -> Note { all[i] }
+    /// ×1 to ×4: ten in a row each
+    var times:Int { min(4,1 + combo / 10) }
+    /// 21 steps of 15 ms, from early to late; nil when there were too few hits to say anything
+    var spread:[Int]? { guard offs.count >= 12 else { return nil }; var h = [Int](repeating:0,count:21); for d in offs { h[max(0,min(20,Int((d * 1000 / 15).rounded()) + 10))] += 1 }; return h }
+    /// how late (+) or early (−) you were in general, in steps of 10 ms: the middle one, so a few wild taps don't count
+    var lean:Int { guard offs.count >= 12 else { return 0 }; return Int((offs.sorted()[offs.count / 2] * 100).rounded()) * 10 }
+    var part:Double { guard let a = notes.first?.t, let b = notes.last?.t, b > a else { return 0 }; return max(0,min(1,(last - shift - a) / (b - a))) }
     private(set) var top = 0, good = 0, fine = 0, missed = 0
     private(set) var notes = [Note]()
     private var all = [Note]()
@@ -36,7 +49,7 @@ import QuartzCore
 
     func load() async {
         guard let p else { return }
-        if p.preview { all = (0..<60).map { Note(t:1 + Double($0) * 0.42,lane:[0,2,1,3,2,0,3,1][$0 % 8],word:["pour","an","oth","er","cup","leave","the","light"][$0 % 8]) }; notes = thin(); stage = .start; return }
+        if p.preview { all = (0..<60).map { Note(t:1 + Double($0) * 0.42,lane:[0,2,1,3,2,0,3,1][$0 % 8],word:["pour","an-","oth-","er","cup","leave","the","light"][$0 % 8],part:["pour","an","oth","er","cup","leave","the","light"][$0 % 8],line:$0 / 8,last:$0 % 8 != 1 && $0 % 8 != 2,all:$0) }; group(); notes = thin(); stage = .start; return }
         var data = TempSongs.lyrics[song.id] ?? MyMusic.lyrics(song.id)
         if data == nil && !MyMusic.isLocal(song.id) { data = try? await API.call(API.lyricsPath(song.id)) }
         if data == nil { data = Downloads.localLyrics(song.id) }
@@ -46,8 +59,24 @@ import QuartzCore
         guard model["kind"] as? String == "word", let input = try? JSONSerialization.data(withJSONObject:ask) else { stage = .failed(L("The game needs a word-timed JSON for this song.")); return }
         let made = await Task.detached(priority:.userInitiated) { GameNotes.make(input) }.value
         guard made.count >= 4 else { stage = .failed(L("There are too few words in this song's lyrics to make a game")); return }
-        all = made.sorted { $0.t < $1.t }.map { Note(t:$0.t,lane:$0.lane,word:$0.word) }
-        notes = thin(); stage = .start
+        all = made.sorted { $0.t < $1.t }.enumerated().map { Note(t:$1.t,lane:$1.lane,word:$1.word,part:$1.part,line:$1.line,last:$1.last,all:$0) }
+        group(); notes = thin(); stage = .start
+    }
+    /// the syllables of each line, in the order they are sung
+    private func group() {
+        lines = []; var place = [Int:Int](), loose = -1
+        for i in all.indices {
+            if all[i].line >= 0 { if let k = place[all[i].line] { lines[k].append(i) } else { place[all[i].line] = lines.count; lines.append([i]) } }
+            else if loose >= 0, let last = lines[loose].last, all[i].t - all[last].t < 1, lines[loose].count < 12 { lines[loose].append(i) } // no line known: up to twelve, or until a pause
+            else { loose = lines.count; lines.append([i]) }
+        }
+    }
+    /// a line comes up as soon as the one before is sung (at most 1.6 s early), so there is time to read
+    private func follow(_ t:Double) {
+        var n = max(0,at)
+        while n + 1 < lines.count, let next = lines[n + 1].first, let end = lines[n].last, all[next].t - 1.6 <= t, all[end].t + 0.2 <= t { n += 1 }
+        guard n != at, lines.indices.contains(n) else { return }
+        at = n; ahead = lines.indices.contains(n + 1) ? lines[n + 1] : []; strip = lines[n]
     }
     private func thin() -> [Note] {
         if TapGame.level == "all" { return all }
@@ -58,6 +87,7 @@ import QuartzCore
     func start(after wait:Double = 2.6) {
         guard let p else { return }
         notes = thin(); score = 0; combo = 0; top = 0; good = 0; fine = 0; missed = 0; first = 0; newBest = false; say = ""
+        for i in all.indices { all[i].hit = " " }; offs = []; at = -1; strip = []; ahead = []; before = best
         going = false; settled = false; last = 0; reported = 0
         if !p.preview {
             if p.current?.id != song.id || !p.loaded { p.begin([song],at:0,from:"Rhythm game") }
@@ -81,11 +111,17 @@ import QuartzCore
         if !going && clock >= lead { going = true; if !p.preview { p.resume() } }
         let song = now(), t = song - shift
         if going && !p.preview && (p.current?.id != self.song.id || (settled && song < last - 4)) { finish(); return t } // the music went on to something else
-        if settled { last = song }
+        if settled || p.preview { last = song }
+        #if DEBUG
+        if p.preview && ProcessInfo.processInfo.arguments.contains("-gameBot") { // plays by itself, 40 ms late, for the picture of the results
+            for i in notes.indices where i >= first && notes[i].hit == " " && i % 9 != 5 && t >= notes[i].t + (i % 7 == 3 ? 0.1 : 0.03) { tap(notes[i].lane,at:clock); break }
+        }
+        #endif
         while first < notes.count, notes[first].hit != " " || notes[first].t < t - TapGame.okay {
-            if notes[first].hit == " " { notes[first].hit = "m"; missed += 1; if combo > 0 { combo = 0 }; tell("miss",notes[first].lane) }
+            if notes[first].hit == " " { notes[first].hit = "m"; all[notes[first].all].hit = "m"; missed += 1; if combo > 0 { combo = 0 }; tell("miss",notes[first].lane) }
             first += 1
         }
+        follow(t)
         if clock - reported > 1.2 { reported = clock; DuelRoom.shared.points(points,combo:combo,part:notes.isEmpty ? 0 : first * 100 / notes.count) }
         if first >= notes.count, let end = notes.last, t > end.t + 1.6 { finish() }
         return t
@@ -103,11 +139,12 @@ import QuartzCore
         }
         guard let pick, near <= TapGame.okay else { onHit?(lane,false); return }
         let great = near <= TapGame.perfect
-        notes[pick].hit = great ? "p" : "o"
+        notes[pick].hit = great ? "p" : "o"; all[notes[pick].all].hit = notes[pick].hit; offs.append(t - notes[pick].t)
+        let was = times
         if great { good += 1 } else { fine += 1 }
-        combo += 1; top = max(top,combo); score += (great ? 300 : 100) * min(4,1 + combo / 10)
+        combo += 1; top = max(top,combo); score += (great ? 300 : 100) * times
         tell(great ? "perfect" : t > notes[pick].t ? "late" : "early",lane)
-        onHit?(lane,true); if great { Haptics.tap(0.5) }
+        onHit?(lane,true); if times > was { Haptics.firm() } else if great { Haptics.tap(0.5) }
     }
     func pause() {
         guard playing, let p else { return }
@@ -118,7 +155,7 @@ import QuartzCore
         stage = .play
         if going && !p.preview {
             let back = max(0,p.lyricTime - 1.2); p.seek(back); last = back
-            for i in notes.indices where notes[i].hit == "m" && notes[i].t > back { notes[i].hit = " "; missed -= 1 }
+            for i in notes.indices where notes[i].hit == "m" && notes[i].t > back { notes[i].hit = " "; all[notes[i].all].hit = " "; missed -= 1 }
             first = 0; p.resume()
         } else { going = false; lead = CACurrentMediaTime() + leftOver }
     }
@@ -139,12 +176,14 @@ final class LaneBoard:UIView {
     var calm = false
     private var link:CADisplayLink?
     private var rings = [CALayer](), lanes = [CAGradientLayer](), live = [Int:CALayer](), pool = [CALayer]()
-    private let line = CALayer(), count = CATextLayer()
+    private let line = CALayer(), count = CATextLayer(), done = CALayer()
+    private var press = [CAGradientLayer](), fingers = [ObjectIdentifier:Int]()
     private var arrows = [UIImage](), dead:UIImage?
     /// (1.2) the cover's colours, when it has any
     var colors = TapGame.colors { didSet {
         guard colors != oldValue, colors.count == 4 else { return }
-        for i in 0..<4 { lanes[i].colors = [colors[i].withAlphaComponent(0).cgColor,colors[i].withAlphaComponent(0.14).cgColor]; rings[i].contents = LaneBoard.arrow(i,side,ring:true,color:colors[i]).cgImage }
+        for i in 0..<4 { lanes[i].colors = [colors[i].withAlphaComponent(0).cgColor,colors[i].withAlphaComponent(0.14).cgColor]; rings[i].contents = LaneBoard.arrow(i,side,ring:true,color:colors[i]).cgImage; press[i].colors = [colors[i].withAlphaComponent(0).cgColor,colors[i].withAlphaComponent(0.42).cgColor] }
+        done.backgroundColor = colors[0].withAlphaComponent(0.8).cgColor
         clear()
     } }
     private var made = CGSize.zero
@@ -154,7 +193,9 @@ final class LaneBoard:UIView {
         isMultipleTouchEnabled = true; backgroundColor = .clear; isAccessibilityElement = true; accessibilityIdentifier = "GameBoard"
         accessibilityTraits = .allowsDirectInteraction
         for c in TapGame.colors { let g = CAGradientLayer(); g.colors = [c.withAlphaComponent(0).cgColor,c.withAlphaComponent(0.14).cgColor]; layer.addSublayer(g); lanes.append(g) }
+        for c in TapGame.colors { let g = CAGradientLayer(); g.colors = [c.withAlphaComponent(0).cgColor,c.withAlphaComponent(0.42).cgColor]; g.startPoint = CGPoint(x:0.5,y:0.45); g.opacity = 0; layer.addSublayer(g); press.append(g) } // under your finger
         line.backgroundColor = UIColor(white:1,alpha:0.16).cgColor; layer.addSublayer(line)
+        done.backgroundColor = TapGame.colors[0].withAlphaComponent(0.8).cgColor; done.anchorPoint = .zero; layer.addSublayer(done) // how far the song is
         for i in 0..<4 { let r = CALayer(); r.contents = LaneBoard.arrow(i,side,ring:true,color:TapGame.colors[i]).cgImage; layer.addSublayer(r); rings.append(r) }
         arrows = (0..<4).map { LaneBoard.arrow($0,side,ring:false,color:TapGame.colors[$0]) }
         count.alignmentMode = .center; count.fontSize = 110; count.font = UIFont(name:"BagelFatOne-Regular",size:110); count.foregroundColor = UIColor(white:1,alpha:0.9).cgColor
@@ -175,6 +216,7 @@ final class LaneBoard:UIView {
         CATransaction.begin(); CATransaction.setDisableActions(true)
         for i in 0..<4 {
             lanes[i].frame = CGRect(x:left + CGFloat(i) * road / 4 + 2,y:0,width:road / 4 - 4,height:bounds.height)
+            press[i].frame = lanes[i].frame
             rings[i].bounds = CGRect(x:0,y:0,width:side,height:side); rings[i].position = CGPoint(x:x(i),y:hit)
         }
         line.frame = CGRect(x:left,y:hit - 1,width:road,height:2)
@@ -210,6 +252,7 @@ final class LaneBoard:UIView {
         guard game.playing else {
             if wasPlaying { wasPlaying = false; count.string = "" }
             if case .pause = game.stage { } else if !live.isEmpty { clear() }
+            if !fingers.isEmpty { fingers.removeAll(); glow() }
             return
         }
         if !wasPlaying { wasPlaying = true; clear() }
@@ -233,9 +276,23 @@ final class LaneBoard:UIView {
             l.position = CGPoint(x:x(note.lane),y:y)
             if note.hit == "m" { l.opacity = 0.35 }
         }
-        for (k,l) in live where !keep.contains(k) { l.removeFromSuperlayer(); pool.append(l); live[k] = nil }
+        for (k,l) in live where !keep.contains(k) {
+            live[k] = nil
+            if !calm, game.notes.indices.contains(k), game.notes[k].hit == "p" || game.notes[k].hit == "o" { pop(l,game.notes[k].hit == "p") } else { l.removeFromSuperlayer(); pool.append(l) }
+        }
+        done.bounds = CGRect(x:0,y:0,width:bounds.width * game.part,height:4); done.position = CGPoint(x:0,y:bounds.height - 4)
         CATransaction.commit()
     }
+    /// a hit arrow opens up and is gone; nothing is drawn again for it, iOS only scales its picture
+    private func pop(_ l:CALayer,_ great:Bool) {
+        l.position.y = hit; l.opacity = 0
+        let a = CABasicAnimation(keyPath:"transform.scale"); a.fromValue = 1; a.toValue = great ? 1.55 : 1.25
+        let o = CABasicAnimation(keyPath:"opacity"); o.fromValue = 1; o.toValue = 0
+        let g = CAAnimationGroup(); g.animations = [a,o]; g.duration = great ? 0.22 : 0.16; g.timingFunction = CAMediaTimingFunction(name:.easeOut)
+        CATransaction.begin(); CATransaction.setCompletionBlock { [weak self] in l.removeAllAnimations(); l.removeFromSuperlayer(); self?.pool.append(l) }; l.add(g,forKey:"pop"); CATransaction.commit()
+    }
+    /// the lane under a finger stays lit until it is lifted
+    private func glow() { for i in press.indices { press[i].opacity = fingers.values.contains(i) ? 1 : 0 } }
     /// a ring jumps when its lane is tapped, and one light circle runs out of it on a hit
     func flash(_ lane:Int,_ good:Bool) {
         let k = CABasicAnimation(keyPath:"transform.scale"); k.fromValue = good ? 1.2 : 1.08; k.toValue = 1; k.duration = 0.18; rings[lane].add(k,forKey:"k")
@@ -249,8 +306,12 @@ final class LaneBoard:UIView {
     }
     override func touchesBegan(_ touches:Set<UITouch>,with event:UIEvent?) {
         guard let game, road > 0 else { return }
-        for t in touches { game.tap(max(0,min(3,Int((t.location(in:self).x - left) / (road / 4)))),at:t.timestamp) }
+        for t in touches { let lane = max(0,min(3,Int((t.location(in:self).x - left) / (road / 4)))); fingers[ObjectIdentifier(t)] = lane; game.tap(lane,at:t.timestamp) }
+        glow()
     }
+    private func lift(_ touches:Set<UITouch>) { for t in touches { fingers[ObjectIdentifier(t)] = nil }; glow() }
+    override func touchesEnded(_ touches:Set<UITouch>,with event:UIEvent?) { lift(touches) }
+    override func touchesCancelled(_ touches:Set<UITouch>,with event:UIEvent?) { lift(touches) }
 }
 private struct Board:UIViewRepresentable {
     let game:TapGame; let calm:Bool; let colors:[UIColor]
@@ -283,9 +344,18 @@ struct TapGameScreen:View {
                     if game.playing { Button { game.pause() } label: { Image(systemName:"pause.fill").frame(width:44,height:44).background(.white.opacity(0.1),in:Circle()) }.accessibilityLabel("Pause") }
                     VStack(alignment:.leading,spacing:1) { Text(verbatim:open.song.title).font(.brew(15,"ExtraBold")); Text(verbatim:open.song.artist).font(.brew(12.5)).opacity(0.7) }.lineLimit(1)
                     Spacer()
-                    VStack(alignment:.trailing,spacing:0) { Text(verbatim:game.score.formatted()).font(.brew(20,"ExtraBold")).monospacedDigit(); if game.combo > 4 { Text(verbatim:"\(game.combo)×").font(.brew(13,"ExtraBold")).foregroundStyle(Color.rose) } }
+                    VStack(alignment:.trailing,spacing:3) {
+                        Text(verbatim:game.score.formatted()).font(.brew(20,"ExtraBold")).monospacedDigit()
+                        if game.combo > 4 {
+                            HStack(spacing:6) {
+                                if game.times > 1 { Text(verbatim:"×\(game.times)").font(.brew(12.5,"ExtraBold")).foregroundStyle(Color.ink).padding(.horizontal,7).padding(.vertical,1).background(Color(uiColor:colours[0]),in:Capsule()) }
+                                Text(verbatim:"\(game.combo)").font(.brew(13,"ExtraBold")).monospacedDigit().foregroundStyle(Color(uiColor:colours[0]))
+                            }
+                        }
+                    }
                 }
                 if let d = mine, d.state != .asked { versus(d) }
+                if game.playing && !game.strip.isEmpty { words }
                 Spacer()
             }.padding(.horizontal,18).padding(.top,6).allowsHitTesting(game.playing)
             card
@@ -306,7 +376,23 @@ struct TapGameScreen:View {
     }
     private func begin() { // both said yes: the game starts by itself
         guard let d = mine, d.state == .play, case .start = game.stage else { return }
-        picking = false; game.start(after:max(1.5,d.startAt - CACurrentMediaTime()))
+        picking = false; fixed = false; game.start(after:max(1.5,d.startAt - CACurrentMediaTime()))
+    }
+    /// (1.2) the line being sung, coloured by how each syllable was hit, and the next one to read ahead
+    private var words:some View {
+        VStack(spacing:4) {
+            text(game.strip).font(.brew(21,"ExtraBold")).lineLimit(2).minimumScaleFactor(0.7)
+            Text(verbatim:plain(game.ahead)).font(.brew(14,"Bold")).opacity(0.4).lineLimit(1)
+        }.multilineTextAlignment(.center).frame(maxWidth:.infinity).padding(.horizontal,14).padding(.vertical,10).background(.black.opacity(0.32),in:RoundedRectangle(cornerRadius:18,style:.continuous))
+            .allowsHitTesting(false).accessibilityElement(children:.ignore).accessibilityLabel(Text(verbatim:plain(game.strip)))
+    }
+    private func piece(_ n:TapGame.Note) -> String { n.part + (n.last ? " " : "") }
+    private func plain(_ list:[Int]) -> String { list.map { piece(game.syllable($0)) }.joined().trimmingCharacters(in:.whitespaces) }
+    private func text(_ list:[Int]) -> Text {
+        list.reduce(Text(verbatim:"")) { out,i in
+            let n = game.syllable(i), c = n.hit == "p" ? Color(uiColor:colours[0]) : n.hit == "o" ? Color(uiColor:colours[1]) : n.hit == "m" ? Color.white.opacity(0.28) : .white
+            return out + Text(verbatim:piece(n)).foregroundColor(c)
+        }
     }
     private var said:some View {
         GeometryReader { g in
@@ -360,13 +446,30 @@ struct TapGameScreen:View {
                 Text(verbatim:a >= 0.95 ? "S" : a >= 0.9 ? "A" : a >= 0.8 ? "B" : a >= 0.7 ? "C" : "D").font(.custom("BagelFatOne-Regular",size:74)).foregroundStyle(Color.rose)
                 Text(verbatim:game.score.formatted()).font(.brew(28,"ExtraBold")).monospacedDigit()
                 if game.newBest { Text("New personal best!").font(.brew(14,"ExtraBold")).foregroundStyle(Color.rose) }
-                HStack(spacing:16) { number("\(game.good)",L("perfect")); number("\(game.fine)",L("okay")); number("\(game.missed)",L("missed")); number("\(game.top)",L("in a row")) }
+                if game.missed == 0 { Text("Not one missed!").font(.brew(14,"ExtraBold")).foregroundStyle(Color(uiColor:colours[0])) }
+                if !game.newBest && game.before > 0 { Text(verbatim:String(format:L("Your best: %@"),game.before.formatted())).font(.brew(13)).opacity(0.7) }
+                HStack(spacing:11) { number("\(game.good)",L("perfect")); number("\(game.fine)",L("okay")); number("\(game.missed)",L("missed")); number("\(game.top)",L("in a row")); number("\(Int((a * 100).rounded()))%",L("accuracy")) }
             }
-            HStack { pill("Back") { dismiss() }; pill("Play again",main:true) { room.left(); game.start() } }
+            if let h = game.spread { timing(h) }
+            HStack { pill("Back") { dismiss() }; pill("Play again",main:true) { room.left(); fixed = false; game.start() } }
         }
         }
     }
-    private func number(_ n:String,_ t:String) -> some View { VStack(spacing:0) { Text(verbatim:n).font(.brew(18,"ExtraBold")).monospacedDigit(); Text(verbatim:t).font(.brew(12)).opacity(0.7) } }
+    /// (1.2) were you early or late? One tap moves the arrows to where you hit.
+    @State private var fixed = false
+    private func timing(_ h:[Int]) -> some View {
+        let most = CGFloat(max(1,h.max() ?? 1)), lean = game.lean
+        return VStack(spacing:6) {
+            HStack(alignment:.bottom,spacing:3) { ForEach(h.indices,id:\.self) { i in Capsule().fill(i == 10 ? Color(uiColor:colours[0]) : .white.opacity(0.35)).frame(height:4 + CGFloat(h[i]) / most * 34) } }.frame(height:38,alignment:.bottom).accessibilityHidden(true)
+            HStack { Text("early"); Spacer(); Text("late") }.font(.brew(11.5)).opacity(0.6)
+            if fixed { Text("Done. It counts from the next round.").font(.brew(13,"Bold")) }
+            else if abs(lean) >= 20 {
+                Text(lean > 0 ? "You tap about \(abs(lean)) ms late." : "You tap about \(abs(lean)) ms early.").font(.brew(13))
+                pill("Fix my timing") { off = max(-300,min(300,off + lean)); fixed = true; Haptics.success() }
+            }
+        }.padding(.top,2)
+    }
+    private func number(_ n:String,_ t:String) -> some View { VStack(spacing:0) { Text(verbatim:n).font(.brew(18,"ExtraBold")).monospacedDigit(); Text(verbatim:t).font(.brew(12)).opacity(0.7) }.lineLimit(1).minimumScaleFactor(0.6) }
     private func box<V:View>(@ViewBuilder _ v:() -> V) -> some View {
         VStack(spacing:14) { v() }.padding(22).frame(maxWidth:350)
             .background(Color(red:0.14,green:0.095,blue:0.075).opacity(0.96),in:RoundedRectangle(cornerRadius:28,style:.continuous))

@@ -2,15 +2,15 @@ import Foundation
 import JavaScriptCore
 
 // Made by Tools/game-notes.mjs from Brew's game.js, syl.js and taps.js: change those, not this file.
-// The lyrics go in as text (an argument, never as script); the notes come back as [seconds, lane, syllable].
+// The lyrics go in as text (an argument, never as script); the notes come back as [seconds, lane, syllable, the same as it is written, line, 1 = the last one of its word].
 enum GameNotes {
-    static func make(_ song:Data) -> [(t:Double,lane:Int,word:String)] {
+    static func make(_ song:Data) -> [(t:Double,lane:Int,word:String,part:String,line:Int,last:Bool)] {
         guard let text = String(data:song,encoding:.utf8), let context = JSContext(), let f = context.evaluateScript(source),
               let back = f.call(withArguments:[text]), !back.isUndefined, !back.isNull, let s = back.toString(), let data = s.data(using:.utf8),
               let list = try? JSONSerialization.jsonObject(with:data) as? [[Any]] else { return [] }
         return list.compactMap { n in
-            guard n.count == 3, let t = (n[0] as? NSNumber)?.doubleValue, let lane = (n[1] as? NSNumber)?.intValue, (0..<4).contains(lane), t.isFinite else { return nil }
-            return (t:t,lane:lane,word:n[2] as? String ?? "")
+            guard n.count == 6, let t = (n[0] as? NSNumber)?.doubleValue, let lane = (n[1] as? NSNumber)?.intValue, (0..<4).contains(lane), t.isFinite else { return nil }
+            return (t:t,lane:lane,word:n[2] as? String ?? "",part:n[3] as? String ?? "",line:(n[4] as? NSNumber)?.intValue ?? -1,last:(n[5] as? NSNumber)?.intValue == 1)
         }
     }
     private static let source = ###"""
@@ -472,7 +472,7 @@ const Game = { PERFECT: 0.07, OKAY: 0.15, HOLD_MIN: 0.6, HOLD_MAX: 1.5, HOLD_MAX
     return notes;
   },
 };
-const t = JSON.parse(raw); return JSON.stringify(Game.chart(t).map(n => [n.t, n.lane, n.word]));
+const t = JSON.parse(raw); return JSON.stringify(Game.chart(t).map((n, i, a) => [n.t, n.lane, n.word, n.part == null ? n.word : n.part, n.li == null ? -1 : n.li, a[i + 1] && a[i + 1].li === n.li && a[i + 1].wi === n.wi ? 0 : 1]));
 })
 """###
 }

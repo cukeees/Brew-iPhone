@@ -19,6 +19,10 @@ enum LyricFix {
         return m
     }
     static func lines(_ data:Data) -> [String]? { model(data)?["lines"].flatMap { $0 as? [[String:Any]] }?.map { $0["text"] as? String ?? "" } }
+    /// the same words at the same times
+    static func alike(_ a:[String:Any],_ b:[String:Any]) -> Bool {
+        (a["synced"] as? Bool ?? false) == (b["synced"] as? Bool ?? false) && (a["lines"] as? NSArray).map { $0.isEqual(b["lines"]) } == true
+    }
     /// what the lyrics say as one short number, to know them again
     static func sig(_ data:Data) -> String? {
         guard let l = lines(data) else { return nil }
@@ -102,6 +106,8 @@ struct LyricFixSheet:View {
                 ToolbarItem(placement:.confirmationAction) { Button("Done") { if all { saveAll() } else { keep(); dismiss() } }.disabled(busy) }
             }
         }.tint(.rose).presentationDetents([.large])
+        .interactiveDismissDisabled(all)
+        .onDisappear { keep() }   // swiped away with a line still open: that is saved too
         .task { await load() }
         .fileImporter(isPresented:$pick,allowedContentTypes:[.json,.plainText] + ["lrc"].compactMap { UTType(filenameExtension:$0) }) { r in if case .success(let url) = r { use(url) } }
     }
@@ -164,7 +170,7 @@ struct LyricFixSheet:View {
             }
             if synced, let t = lines[i]["start"] as? Double { Text(verbatim:String(format:"%d:%05.2f",Int(t) / 60,t.truncatingRemainder(dividingBy:60))).font(.brew(12.5)).monospacedDigit().foregroundStyle(Color.latte) }
         }.padding(14).background(Color.mocha,in:RoundedRectangle(cornerRadius:16)).overlay(RoundedRectangle(cornerRadius:16).stroke(Color.rose.opacity(0.6),lineWidth:1.5))
-        .task { try? await Task.sleep(for:.milliseconds(60)); typing = true }
+        .task { for _ in 0..<6 where !typing { typing = true; try? await Task.sleep(for:.milliseconds(120)) } }
     }
     private var trouble:some View {
         VStack(spacing:10) {
@@ -206,13 +212,24 @@ struct LyricFixSheet:View {
             if twins == nil { twins = MyMusic.shared.lyricTwins(song.id) }
             MyMusic.shared.setLyrics(twins ?? [song.id],data,undo:undoing); p.applyOwn(); return
         }
-        busy = true
-        Task {
-            defer { busy = false }
-            do { try await MyMusic.shared.setCloudLyrics(song.id,data); p.applyOwn() }
-            catch { raw = before; model = before.flatMap(LyricFix.model); if !undoing { _ = undo.popLast() }; note = "That didn't save. Check your internet and try again." }
+        // one after the other, and only the newest when you change several things quickly
+        if serial == 0 { kept = before }
+        serial += 1; busy = true
+        let mine = serial, ahead = saving
+        saving = Task { @MainActor in
+            await ahead?.value
+            guard mine == serial else { return }
+            defer { if mine == serial { busy = false } }
+            do { try await MyMusic.shared.setCloudLyrics(song.id,data); kept = data; p.applyOwn() }
+            catch {
+                if mine == serial { raw = kept; model = kept.flatMap(LyricFix.model); if !undoing { _ = undo.popLast() }; note = "That didn't save. Check your internet and try again." }
+                p.note(L("That didn't save. Check your internet and try again."))
+            }
         }
     }
+    @State private var serial = 0
+    @State private var saving:Task<Void,Never>?
+    @State private var kept:Data?   // what the account has for sure
     @State private var twins:[String]?
     private func use(_ url:URL) {
         let access = url.startAccessingSecurityScopedResource(); defer { if access { url.stopAccessingSecurityScopedResource() } }

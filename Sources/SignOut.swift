@@ -95,6 +95,7 @@ final class FakeBrew:URLProtocol {
             if known { body = #"{"me":{"name":"Tester","kind":"listener","id":7,"username":"tester","own":true},"tracks":[],"playlists":[],"state":[]}"# } else { status = 401 }
         case "/api/login": FakeBrew.signIn()
         case "/api/local": body = #"{"items":[],"more":false}"#
+        case "/api/social": body = #"{"room":null,"me":{"id":7,"username":"tester","animal":"bear","vis":"friends","bio":"Coffee and loud music","live":true,"quiet":0,"streak":4,"best":9,"hidden":{"songs":0,"artists":[]},"badges":["alpha"]},"friends":[{"id":8,"username":"milo","name":"Milo","animal":"fox","bio":"","streak":2,"live":{"title":"Leave the light on","artist":"Brew"},"room":null},{"id":9,"username":"june","name":"June","animal":"frog","bio":"","streak":0,"live":null,"room":null}],"incoming":[],"outgoing":[],"reacts":[]}"#
         case "/api/me/sessions": body = "[]"
         default: if !known && path != "/api/logout" { status = 401 }
         }

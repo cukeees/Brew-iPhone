@@ -79,6 +79,25 @@ struct FriendsLink:View {
     }
 }
 
+/// (1.2) cookie's Discord server: opens in the Discord app, or in the browser without it.
+struct DiscordServer:View {
+    static let link = URL(string:"https://discord.gg/cukees")!
+    var body:some View {
+        Link(destination:Self.link) {
+            HStack(spacing:12) {
+                Image(systemName:"bubble.left.and.bubble.right.fill").font(.system(size:17,weight:.bold)).foregroundStyle(Color.ink)
+                    .frame(width:44,height:44).background(Color.rose,in:RoundedRectangle(cornerRadius:14,style:.continuous))
+                VStack(alignment:.leading,spacing:2) {
+                    Text("Join the Discord").font(.brew(16,"ExtraBold")).foregroundStyle(Color.cream)
+                    Text("Talk music, play with bear, tell us what Brew needs.").font(.brew(13)).foregroundStyle(Color.latte).multilineTextAlignment(.leading)
+                }
+                Spacer(minLength:0)
+                Image(systemName:"arrow.up.right").font(.system(size:14,weight:.bold)).foregroundStyle(Color.latte)
+            }.padding(14).background(Color.mocha,in:RoundedRectangle(cornerRadius:16,style:.continuous)).contentShape(Rectangle())
+        }.buttonStyle(BrewPress()).accessibilityIdentifier("DiscordServer")
+    }
+}
+
 struct FriendsScreen:View {
     var embedded = false // (build 34) shown as a tab: no close button, the app's own background
     @EnvironmentObject var p:Player
@@ -275,6 +294,7 @@ struct FriendsScreen:View {
         LazyVGrid(columns:[GridItem(.flexible(),spacing:12),GridItem(.flexible(),spacing:12)],spacing:12) {
             ForEach(d.friends) { f in Button { path.append(f.username) } label: { FriendCard(f:f) }.buttonStyle(BrewPress()).accessibilityElement(children:.combine) }
         }
+        DiscordServer()
         if !d.reacts.isEmpty {
             heading("Reactions")
             ForEach(d.reacts.prefix(12)) { r in

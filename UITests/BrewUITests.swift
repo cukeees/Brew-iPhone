@@ -41,7 +41,8 @@ final class BrewUITests:XCTestCase {
         let line = app.buttons["LyricRow1"].firstMatch
         XCTAssertTrue(line.waitForExistence(timeout:5)); shot("FixLyrics"); line.tap()
         let field = app.descendants(matching:.any)["LyricField"].firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout:3)); field.typeText(" tonight"); shot("FixLine")
+        XCTAssertTrue(field.waitForExistence(timeout:3)); let ready = XCTNSPredicateExpectation(predicate:NSPredicate(format:"hasKeyboardFocus == true"),object:field)
+        XCTAssertEqual(XCTWaiter().wait(for:[ready],timeout:5),.completed,"the keyboard is there at once"); app.typeText(" tonight"); shot("FixLine")
         app.buttons["Save"].firstMatch.tap()
         XCTAssertTrue(line.waitForExistence(timeout:3)); XCTAssertEqual(line.label,"Leave the light on tonight")
         app.buttons["WrongLyrics"].tap(); XCTAssertTrue(app.buttons["RemoveLyrics"].waitForExistence(timeout:3)); shot("WrongLyrics")
@@ -80,8 +81,25 @@ final class BrewUITests:XCTestCase {
         XCTAssertTrue(board.waitForExistence(timeout:5)); sleep(3)
         for i in 0..<14 { board.coordinate(withNormalizedOffset:CGVector(dx:[0.12,0.62,0.37,0.87][i % 4],dy:0.8)).tap() }
         shot("GamePlay")
-        app.buttons["Pause"].firstMatch.tap(); XCTAssertTrue(app.buttons["Keep playing"].waitForExistence(timeout:3)); shot("GamePause")
+        sleep(1); shot("GameLater"); app.buttons["Pause"].firstMatch.tap(); XCTAssertTrue(app.buttons["Keep playing"].waitForExistence(timeout:3)); shot("GamePause")
         app.buttons["Back"].firstMatch.tap(); XCTAssertTrue(board.waitForNonExistence(timeout:5))
+    }
+    func testRhythmGameResults() { // (1.2) the app plays the song itself, a little late: the results say so, and one tap fixes it
+        let app = start(["-game","-gameBot","-brewGameOff","0"]), go = app.buttons["Start"].firstMatch
+        XCTAssertTrue(go.waitForExistence(timeout:20)); go.tap(); sleep(15); shot("GameFull")
+        XCTAssertTrue(app.buttons["Play again"].waitForExistence(timeout:45)); shot("GameEnd")
+        let fix = app.buttons["Fix my timing"].firstMatch
+        XCTAssertTrue(fix.exists); fix.tap(); XCTAssertTrue(app.staticTexts["Done. It counts from the next round."].waitForExistence(timeout:3)); shot("GameFixed")
+        app.buttons["Play again"].firstMatch.tap(); XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:5))
+    }
+    func testDiscordServer() { // (1.2) in Settings and on the Friends page
+        var app = start(["-settings"]); let card = app.descendants(matching:.any)["DiscordServer"].firstMatch
+        find(app,card); XCTAssertTrue(card.isHittable); shot("DiscordSettings"); app.terminate()
+        continueAfterFailure = false
+        app = XCUIApplication(); app.launchArguments = ["-fakeAccount","-fakeSignedIn","-friends","-brewNews","1.2","-brewIntros","NO"]; app.launch()
+        XCTAssertTrue(app.staticTexts["Add a friend"].waitForExistence(timeout:30)); shot("Friends")
+        let there = app.descendants(matching:.any)["DiscordServer"].firstMatch
+        find(app,there,swipes:6); XCTAssertTrue(there.isHittable); shot("DiscordFriends")
     }
     func testLibraryCheckOpensAndCloses() {
         let app = start(["-checkup"])

@@ -201,6 +201,7 @@ struct Shelf: View {
         if args.contains("-charts") { tab = .library; category = "Charts" }
         if args.contains("-settings") { tab = .settings }
         if args.contains("-search") { tab = .search }
+        if args.contains("-friends") { p.friendsOpen = true }
         if args.contains("-checkup") { tab = .settings; p.checkup = true }
         if args.contains("-library") { tab = .library }
         if args.contains("-game") { p.game = GameOpen(song:p.songs[0]) }

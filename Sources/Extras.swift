@@ -171,6 +171,8 @@ struct WhatsNew:View {
                 ("infinity","No silence between songs","Brew skips silence at the start and end of a song."),
                 ("person.crop.square","Your own banner","Your picture, banner, animal and pinned songs: Friends → Customize. Profile pictures can move."),
                 ("checkmark.circle.fill","Several songs at once","••• → Select, then play, like, add or remove them together."),
+                ("gamecontroller.fill","A better rhythm game","The line being sung lights up as you hit it. After a song you see if you tap early or late, and one tap fixes it."),
+                ("bubble.left.and.bubble.right.fill","Join the Discord","The server is one tap away: in Friends and in Settings."),
                 ("slider.vertical.3","Your own sound","Settings → Sound → My own: five sliders."),
                 ("photo.fill","Covers for bear","/np on Discord shows the cover from your iPhone. You can hide it per song."),
                 ("laptopcomputer.and.iphone","Where you're signed in","Settings → Account lists your devices and signs them out.")

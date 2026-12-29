@@ -171,6 +171,7 @@ struct ListeningSettings:View {
                 }.pickerStyle(.segmented)
                 Toggle("Pink highlighting",isOn:$pink)
             }.padding().background(Color.mocha,in:RoundedRectangle(cornerRadius:16))
+            DiscordServer()
             if !p.visitor { DiscordSettings() }
             RecapShortcut()
             if p.own { Button { p.checkup = true } label: { Label("Library check",systemImage:"checklist").font(.brew(15,"ExtraBold")).frame(maxWidth:.infinity).padding(.vertical,12).background(Color.mocha,in:RoundedRectangle(cornerRadius:14)) }

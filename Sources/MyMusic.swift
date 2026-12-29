@@ -675,12 +675,13 @@ import CryptoKit
         if saved.lyrNo == nil { saved.lyrNo = [:] }
         saved.lyrNo?[fp] = Array(((saved.lyrNo?[fp] ?? []).filter { $0 != sig } + [sig]).suffix(8))
     }
-    /// your own files that carry the very same lyrics as this one (its other versions): changed or cleared together
+    /// your own files that carry the very same lyrics as this one, words and times (its other versions): changed or cleared together.
+    /// A slowed version with the same words has its own times and is left alone.
     func lyricTwins(_ id:String) -> [String] {
-        guard let me = saved.items.first(where:{ $0.id == id }), let mine = MyMusic.lyrics(id), let same = LyricFix.lines(mine) else { return [id] }
+        guard let me = saved.items.first(where:{ $0.id == id }), let same = MyMusic.lyrics(id).flatMap(LyricFix.model) else { return [id] }
         func key(_ i:Item) -> String { Song.key(Song.baseTitle(i.title)) + "|" + Song.key(i.artist) }
         let k = key(me)
-        return [id] + saved.items.filter { $0.id != id && $0.lyrics && key($0) == k && MyMusic.lyrics($0.id).flatMap(LyricFix.lines) == same }.map(\.id)
+        return [id] + saved.items.filter { $0.id != id && $0.lyrics && key($0) == k && MyMusic.lyrics($0.id).flatMap(LyricFix.model).map { LyricFix.alike($0,same) } == true }.map(\.id)
     }
     /// nil = remove. The JSON or LRC file you once added stays where it is.
     func setLyrics(_ ids:[String],_ data:Data?,undo:Bool = false) {
@@ -732,7 +733,10 @@ import CryptoKit
         let owner = account
         for (fp,key) in saved.artOut ?? [:] {
             guard let i = saved.items.first(where:{ $0.fp == fp }), i.cover == key, let url = BrewFiles.coverURL(key,large:true), let raw = try? Data(contentsOf:url), let small = LyricFix.jpeg(raw,edge:600,most:200_000) else { saved.artOut?[fp] = nil; continue }
-            guard let answer = try? await API.send("/api/art",small,"image/jpeg"), owner == account else { return }
+            let answer:Data
+            do { answer = try await API.send("/api/art",small,"image/jpeg") }
+            catch { if owner == account, [400,403,413,415].contains((error as NSError).code) { saved.artOut?[fp] = nil; continue }; return }   // refused for good: not tried forever
+            guard owner == account else { return }
             saved.artOut?[fp] = nil
             guard let sha = ((try? JSONSerialization.jsonObject(with:answer)) as? [String:Any])?["sha"] as? String, sha.count == 64 else { continue }
             var d = remoteObject(fp); d["cv"] = sha; if d["nc"] == nil { d["nc"] = 0 }

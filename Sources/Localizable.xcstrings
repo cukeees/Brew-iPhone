@@ -23150,6 +23150,325 @@
      }
     }
    }
+  },
+  "accuracy": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Genauigkeit"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "precisão"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "précision"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "precisión"
+     }
+    }
+   }
+  },
+  "Not one missed!": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Keinen verpasst!"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não falhaste nenhuma!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas une de ratée !"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Ni un fallo!"
+     }
+    }
+   }
+  },
+  "Fix my timing": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Timing anpassen"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Acertar o meu tempo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajuster mon timing"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajustar mi tiempo"
+     }
+    }
+   }
+  },
+  "Done. It counts from the next round.": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Erledigt. Es gilt ab der nächsten Runde."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Feito. Conta a partir da próxima ronda."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "C'est fait. Ça compte dès la prochaine partie."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hecho. Cuenta desde la próxima ronda."
+     }
+    }
+   }
+  },
+  "You tap about %lld ms late.": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du tippst etwa %lld ms zu spät."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tocas cerca de %lld ms tarde."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu touches environ %lld ms trop tard."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tocas unos %lld ms tarde."
+     }
+    }
+   }
+  },
+  "You tap about %lld ms early.": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du tippst etwa %lld ms zu früh."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tocas cerca de %lld ms cedo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu touches environ %lld ms trop tôt."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tocas unos %lld ms antes."
+     }
+    }
+   }
+  },
+  "Join the Discord": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Komm auf den Discord"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entra no Discord"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rejoins le Discord"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Únete al Discord"
+     }
+    }
+   }
+  },
+  "Talk music, play with bear, tell us what Brew needs.": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Über Musik reden, mit bear spielen, sagen, was Brew noch braucht."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fala de música, joga com o bear, diz o que falta ao Brew."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parler musique, jouer avec bear, dire ce qu'il manque à Brew."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Habla de música, juega con bear, di qué le falta a Brew."
+     }
+    }
+   }
+  },
+  "A better rhythm game": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ein besseres Rhythmusspiel"
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Um jogo de ritmo melhor"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un meilleur jeu de rythme"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un mejor juego de ritmo"
+     }
+    }
+   }
+  },
+  "The line being sung lights up as you hit it. After a song you see if you tap early or late, and one tap fixes it.": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die gesungene Zeile leuchtet auf, wenn du triffst. Nach dem Song siehst du, ob du zu früh oder zu spät tippst, und ein Tipp behebt es."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A linha cantada acende-se quando acertas. No fim da música vês se tocas cedo ou tarde, e um toque corrige isso."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La ligne chantée s'allume quand tu touches juste. Après un titre, tu vois si tu touches trop tôt ou trop tard, et une touche corrige ça."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La línea cantada se ilumina cuando aciertas. Al final ves si tocas antes o tarde, y un toque lo corrige."
+     }
+    }
+   }
+  },
+  "The server is one tap away: in Friends and in Settings.": {
+   "extractionState": "manual",
+   "localizations": {
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Der Server ist einen Tipp entfernt: unter Freunde und in den Einstellungen."
+     }
+    },
+    "pt-PT": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O servidor está a um toque: em Amigos e nas Definições."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le serveur est à une touche : dans Amis et dans Réglages."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El servidor está a un toque: en Amigos y en Ajustes."
+     }
+    }
+   }
   }
  },
  "version": "1.0"
