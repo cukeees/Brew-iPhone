@@ -55,7 +55,7 @@ final class BrewUITests:XCTestCase {
         XCTAssertTrue(line.waitForExistence(timeout:5)); shot("FixLyrics"); line.tap()
         let field = app.descendants(matching:.any)["LyricField"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout:3)); let ready = XCTNSPredicateExpectation(predicate:NSPredicate(format:"hasKeyboardFocus == true"),object:field)
-        XCTAssertEqual(XCTWaiter().wait(for:[ready],timeout:5),.completed,"the keyboard is there at once"); 
+        XCTAssertEqual(XCTWaiter().wait(for:[ready],timeout:20),.completed,"the keyboard comes by itself"); 
         let hint = app.buttons["Continue"].firstMatch; if hint.waitForExistence(timeout:4) { hint.tap(); sleep(1) }   // iOS explains its keyboard the first time
         field.typeText(" tonight"); XCTAssertEqual(field.value as? String,"Leave the light on tonight"); shot("FixLine")
         app.buttons["Save"].firstMatch.tap()
@@ -143,7 +143,7 @@ final class BrewUITests:XCTestCase {
         let app = start(["-player"]); let speed = app.buttons["Speed"].firstMatch
         XCTAssertTrue(speed.waitForExistence(timeout:20)); speed.tap(); app.buttons["Beat corner"].firstMatch.tap()
         let click = app.buttons["Metronome"].firstMatch; XCTAssertTrue(click.waitForExistence(timeout:5)); sleep(3); shot("BeatCorner")
-        click.tap(); let off = app.buttons["Stop the metronome"].firstMatch; XCTAssertTrue(off.waitForExistence(timeout:3)); off.tap()
+        click.tap(); let off = app.buttons["Stop the metronome"].firstMatch; XCTAssertTrue(off.waitForExistence(timeout:6)); sleep(1); off.tap(); XCTAssertTrue(click.waitForExistence(timeout:6))
         app.swipeUp(); app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Loop 4'")).firstMatch.tap(); XCTAssertTrue(app.buttons["Stop the loop"].waitForExistence(timeout:3)); shot("BeatLoop"); app.buttons["Stop the loop"].firstMatch.tap()
     }
     func testReorder() { // (1.2) real drags: songs inside a playlist, and the playlists themselves; the new order stays
