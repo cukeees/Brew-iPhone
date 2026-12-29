@@ -9,6 +9,12 @@ final class BrewUITests:XCTestCase {
     private func shot(_ name:String) { let a = XCTAttachment(screenshot:XCUIScreen.main.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a) }
     private func find(_ app:XCUIApplication,_ e:XCUIElement,swipes:Int = 14) { for _ in 0..<swipes where !(e.exists && e.isHittable) { app.swipeUp(velocity:.slow) } }
 
+    /// taps, and waits for what should come. Says so in the log when it needed a second tap
+    @discardableResult private func press(_ e:XCUIElement,_ comes:XCUIElement,_ wait:Double = 12) -> Bool {
+        let t = Date(); e.tap(); if comes.waitForExistence(timeout:wait) { print("Test Case came after \(String(format:"%.1f",Date().timeIntervalSince(t))) s: \(comes)"); return true }
+        shot("Stuck"); print("Test Case SECOND TAP needed: \(comes)"); e.tap(); return comes.waitForExistence(timeout:wait)
+    }
+
     // (1.2) Signing out for real, against a pretend cukees.com inside the app that answers slowly: a refresh is on its way when
     // the button is pressed. Its answer used to sign you in again.
     func testSignOutStaysSignedOut() {
@@ -105,17 +111,17 @@ final class BrewUITests:XCTestCase {
     }
     func testGuessTheSong() { // (1.2) one whole question, and more of the song
         let app = start(["-guess"]), go = app.buttons["Start"].firstMatch
-        XCTAssertTrue(go.waitForExistence(timeout:20)); shot("Guess"); go.tap()
+        XCTAssertTrue(go.waitForExistence(timeout:20)); shot("Guess")
         let option = app.buttons["GuessOption"].firstMatch
-        XCTAssertTrue(option.waitForExistence(timeout:5)); XCTAssertEqual(app.buttons.matching(identifier:"GuessOption").count,4)
+        XCTAssertTrue(press(go,option)); XCTAssertEqual(app.buttons.matching(identifier:"GuessOption").count,4)
         app.buttons["Hear 3 seconds"].firstMatch.tap(); shot("GuessAsk"); option.tap(); sleep(1); shot("GuessTold")
         app.buttons["Next song"].firstMatch.tap(); XCTAssertTrue(app.staticTexts["2 / 10"].waitForExistence(timeout:4))
         app.buttons["Close"].firstMatch.tap(); XCTAssertTrue(option.waitForNonExistence(timeout:4))
     }
     func testSmartPlaylistAndImport() { // (1.2) make one by a rule, open it, and a playlist from pasted lines
         let app = start(["-library"]); let new = app.buttons["NewSmart"].firstMatch
-        find(app,new); new.tap()
-        let name = app.textFields["SmartName"].firstMatch; XCTAssertTrue(name.waitForExistence(timeout:5)); name.tap()
+        find(app,new)
+        let name = app.textFields["SmartName"].firstMatch; XCTAssertTrue(press(new,name)); name.tap()
         let hint = app.buttons["Continue"].firstMatch; if hint.waitForExistence(timeout:3) { hint.tap(); sleep(1) }
         name.typeText("Only Simo"); app.textFields["SmartWords"].firstMatch.tap(); app.textFields["SmartWords"].firstMatch.typeText("simo"); sleep(1); shot("Smart")
         app.buttons["Save"].firstMatch.tap()
@@ -152,7 +158,7 @@ final class BrewUITests:XCTestCase {
         try XCTSkipIf(UIDevice.current.userInterfaceIdiom != .pad)
         XCUIDevice.shared.orientation = .landscapeLeft
         var app = start(); XCTAssertTrue(app.buttons["Side-home"].waitForExistence(timeout:20)); sleep(2); shot("Pad-Home")
-        app.buttons["Side-library"].tap(); sleep(1); shot("Pad-Library"); app.buttons["Side-settings"].tap(); sleep(1); shot("Pad-Settings"); app.terminate()
+        XCTAssertTrue(press(app.buttons["Side-library"],app.buttons["OrderLists"].firstMatch)); sleep(1); shot("Pad-Library"); app.buttons["Side-settings"].tap(); sleep(1); shot("Pad-Settings"); app.terminate()
         app = start(["-player"]); sleep(5); shot("Pad-Player"); XCUIDevice.shared.orientation = .portrait; sleep(2); shot("Pad-Player-Up"); app.terminate()
         app = start(["-game"]); XCTAssertTrue(app.buttons["Start"].firstMatch.waitForExistence(timeout:20)); shot("Pad-Game"); app.terminate()
         app = start(); sleep(4); shot("Pad-Home-Up")

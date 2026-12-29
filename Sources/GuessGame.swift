@@ -32,11 +32,15 @@ import AVFoundation
     }
     func start() {
         if let p, p.playing { p.pauseForHandoff() }
-        try? AVAudioSession.sharedInstance().setCategory(.playback); try? AVAudioSession.sharedInstance().setActive(true)
         n = 0; score = 0; right = 0; record = false; left = Array(pool.indices).shuffled()
-        next()
+        next(silent:true)
+        // switching the sound on can take a moment: never while the button waits
+        stop = Task { [weak self] in
+            await Task.detached { try? AVAudioSession.sharedInstance().setCategory(.playback); try? AVAudioSession.sharedInstance().setActive(true) }.value
+            if !Task.isCancelled, let self, self.stage == .ask { self.play() }
+        }
     }
-    func next() {
+    func next(silent:Bool = false) {
         quiet()
         guard n < GuessRound.rounds else { finish(); return }
         var tries = 0
@@ -54,7 +58,7 @@ import AVFoundation
             for x in Array(same) + pool.shuffled() where others.count < 3 { if others.count == 2 && same.contains(where:{ $0.song.id == x.song.id }) && pool.count > 12 { continue }; if names.insert(name(x.song)).inserted { others.append(x.song) } }
             guard others.count == 3 else { continue }
             options = (others + [pool[i].song]).shuffled()
-            n += 1; step = 0; picked = nil; stage = .ask; play(); return
+            n += 1; step = 0; picked = nil; stage = .ask; if !silent { play() }; return
         }
         stage = .few
     }

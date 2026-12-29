@@ -60,7 +60,7 @@ struct LibraryPage:View {
     }
     @AppStorage("brewSongSort") private var sort = "Recently added"
     @State private var creating = false
-    @State private var smart:SmartList?
+    @State private var smart = false
     @State private var importing = false
     @State private var ordering = false
     private func plus(_ icon:String,_ a:LocalizedStringKey,_ b:LocalizedStringKey,_ go:@escaping () -> Void) -> some View {
@@ -107,13 +107,13 @@ struct LibraryPage:View {
                     Text("New playlist")
                 }.frame(height:62)
             }
-            .sheet(item:$smart) { SmartListSheet(list:$0,new:true).environmentObject(p) }
             if p.mixes.count > 1 {
                 plus("arrow.up.arrow.down","Reorder playlists","Drag them into your own order") { ordering = true }.accessibilityIdentifier("OrderLists")
                     .sheet(isPresented:$ordering) { ReorderLists().environmentObject(p) }
             }
             if !p.guest && !p.sample && !p.visitor { // (1.2)
-                plus("wand.and.stars","Smart playlist","Fills itself by your rules") { smart = SmartList() }.accessibilityIdentifier("NewSmart")
+                plus("wand.and.stars","Smart playlist","Fills itself by your rules") { smart = true }.accessibilityIdentifier("NewSmart")
+                    .sheet(isPresented:$smart) { SmartListSheet(list:SmartList(),new:true).environmentObject(p) }
                 plus("doc.text","Playlist from a file","M3U, CSV or pasted lines") { importing = true }.accessibilityIdentifier("ImportList")
                     .sheet(isPresented:$importing) { ListImportSheet().environmentObject(p) }
             }
