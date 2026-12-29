@@ -86,6 +86,12 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild test -project Brew.xcodeproj -scheme Brew -destination "platform=iOS Simulator,id=$(xcrun simctl list devices booted -j | python3 -c 'import json,sys; print(next(d["udid"] for v in json.load(sys.stdin)["devices"].values() for d in v))')" -derivedDataPath build -resultBundlePath UITests.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|Test Case|passed|failed|XCTAssert" | tail -40
+      - name: Crash reports
+        if: always()
+        run: |
+          mkdir -p Screens/crash; cp ~/Library/Logs/DiagnosticReports/Brew-*.ips Screens/crash/ 2>/dev/null || true
+          xcrun simctl spawn booted log show --last 40m --style compact --predicate 'eventMessage CONTAINS "app<com.cukees.brew>" AND eventMessage CONTAINS "Process exited"' 2>/dev/null | grep -v SIGTERM | tail -80 > Screens/crash/exits.txt || true
+          for f in Screens/crash/*.ips; do [ -f "$f" ] && echo "BREW CRASHED: $f"; done; true
       - name: The same on an iPad
         if: always()
         run: |
