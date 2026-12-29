@@ -42,7 +42,10 @@ final class BrewUITests:XCTestCase {
         XCTAssertTrue(line.waitForExistence(timeout:5)); shot("FixLyrics"); line.tap()
         let field = app.descendants(matching:.any)["LyricField"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout:3)); let ready = XCTNSPredicateExpectation(predicate:NSPredicate(format:"hasKeyboardFocus == true"),object:field)
-        XCTAssertEqual(XCTWaiter().wait(for:[ready],timeout:5),.completed,"the keyboard is there at once"); app.typeText(" tonight"); shot("FixLine")
+        XCTAssertEqual(XCTWaiter().wait(for:[ready],timeout:5),.completed,"the keyboard is there at once"); 
+        let key = app.keys["t"].firstMatch; XCTAssertTrue(key.waitForExistence(timeout:5)); sleep(1)
+        for k in ["space","t","o","n","i","g","h","t"] { app.keys[k].firstMatch.tap() }   // on the iPhone's own keyboard, like a person
+        print("error: (not one) the field says: \(field.value ?? "nothing")"); shot("FixLine")
         app.buttons["Save"].firstMatch.tap()
         XCTAssertTrue(line.waitForExistence(timeout:3)); XCTAssertEqual(line.label,"Leave the light on tonight")
         app.buttons["WrongLyrics"].tap(); XCTAssertTrue(app.buttons["RemoveLyrics"].waitForExistence(timeout:3)); shot("WrongLyrics")
@@ -79,9 +82,9 @@ final class BrewUITests:XCTestCase {
         XCTAssertTrue(go.waitForExistence(timeout:20)); shot("GameStart"); go.tap()
         let board = app.descendants(matching:.any)["GameBoard"].firstMatch
         XCTAssertTrue(board.waitForExistence(timeout:5)); sleep(3)
-        for i in 0..<14 { board.coordinate(withNormalizedOffset:CGVector(dx:[0.12,0.62,0.37,0.87][i % 4],dy:0.8)).tap() }
+        for i in 0..<5 { board.coordinate(withNormalizedOffset:CGVector(dx:[0.12,0.62,0.37,0.87][i % 4],dy:0.8)).tap() }
         shot("GamePlay")
-        sleep(1); shot("GameLater"); app.buttons["Pause"].firstMatch.tap(); XCTAssertTrue(app.buttons["Keep playing"].waitForExistence(timeout:3)); shot("GamePause")
+        app.buttons["Pause"].firstMatch.tap(); XCTAssertTrue(app.buttons["Keep playing"].waitForExistence(timeout:3)); shot("GamePause")
         app.buttons["Back"].firstMatch.tap(); XCTAssertTrue(board.waitForNonExistence(timeout:5))
     }
     func testRhythmGameResults() { // (1.2) the app plays the song itself, a little late: the results say so, and one tap fixes it

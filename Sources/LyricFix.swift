@@ -161,8 +161,8 @@ struct LyricFixSheet:View {
                 .onChange(of:word) { if word.contains("\n") { word = word.replacingOccurrences(of:"\n",with:""); keep() } }
             HStack(spacing:8) {
                 if synced {
-                    small("Earlier","gobackward") { nudge(i,-0.1) }
-                    small("Later","goforward") { nudge(i,0.1) }
+                    small("Earlier","",text:"−0.1") { nudge(i,-0.1) }
+                    small("Later","",text:"+0.1") { nudge(i,0.1) }
                 }
                 Spacer()
                 small("Delete line","trash") { word = ""; keep(delete:true) }
@@ -184,8 +184,8 @@ struct LyricFixSheet:View {
     private func big(_ t:LocalizedStringKey,_ icon:String?,_ fill:Color,_ ink:Color) -> some View {
         HStack(spacing:8) { if let icon { Image(systemName:icon) }; Text(t).lineLimit(1).minimumScaleFactor(0.7) }.font(.brew(15,"ExtraBold")).foregroundStyle(ink).padding(.horizontal,12).frame(maxWidth:.infinity,minHeight:48).background(fill,in:Capsule()).contentShape(Capsule())
     }
-    private func small(_ t:LocalizedStringKey,_ icon:String,on:Bool = false,_ go:@escaping () -> Void) -> some View {
-        Button(action:go) { Image(systemName:icon).font(.system(size:16,weight:.bold)).frame(width:46,height:42).foregroundStyle(on ? Color.ink : Color.cream).background(on ? Color.rose : Color.cream.opacity(0.1),in:Capsule()) }.buttonStyle(BrewPress()).accessibilityLabel(t)
+    private func small(_ t:LocalizedStringKey,_ icon:String,text:String? = nil,on:Bool = false,_ go:@escaping () -> Void) -> some View {
+        Button(action:go) { Group { if let text { Text(verbatim:text).font(.brew(15,"ExtraBold")).monospacedDigit() } else { Image(systemName:icon).font(.system(size:16,weight:.bold)) } }.frame(width:46,height:42).foregroundStyle(on ? Color.ink : Color.cream).background(on ? Color.rose : Color.cream.opacity(0.1),in:Capsule()) }.buttonStyle(BrewPress()).accessibilityLabel(t)
     }
     private func edit(_ i:Int) { keep(); guard lines.indices.contains(i) else { return }; word = lines[i]["text"] as? String ?? ""; withAnimation(.snappy(duration:0.18)) { open = i } }
     private func keep(delete:Bool = false) {
