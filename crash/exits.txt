@@ -1,0 +1,2 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-29 15:22:25.606 Df log[92457:0] [com.apple.log:] log run noninteractively, parent: 4803 (launchd_sim), args: 'log' 'show' '--last' '40m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "app<com.cukees.brew>" AND eventMessage CONTAINS "Process exited"'
