@@ -153,7 +153,7 @@ struct BeatCorner:View {
                 }.padding(16).background(Color.mocha,in:RoundedRectangle(cornerRadius:18))
                 if !looking && found == nil { Text("Tempo and key need the song's file on this iPhone. Tap the tempo yourself instead.").font(.brew(13)).foregroundStyle(Color.latte).multilineTextAlignment(.center) }
             }.padding(20)
-        }.foregroundStyle(Color.cream).buttonStyle(BrewPress()).background(Color.roast.ignoresSafeArea()).presentationDetents([.medium,.large]).presentationDragIndicator(.visible).tint(.rose)
+        }.foregroundStyle(Color.cream).buttonStyle(BrewPress()).background(Color.roast.ignoresSafeArea()).presentationDetents([.height(630),.large]).presentationDragIndicator(.visible).tint(.rose)
         .task(id:p.current?.id) { await look() }.onDisappear { click.stop() }
     }
     private func box<V:View>(_ t:LocalizedStringKey,@ViewBuilder _ v:() -> V) -> some View { VStack(spacing:4) { Text(t).font(.brew(13,"Bold")).foregroundStyle(Color.latte); v().frame(height:60) }.frame(maxWidth:.infinity).padding(.vertical,14).background(Color.mocha,in:RoundedRectangle(cornerRadius:18)) }
