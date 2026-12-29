@@ -19,6 +19,11 @@ import UIKit
         p.seek(range!.lowerBound)
         if !p.playing { p.toggle() }
     }
+    /// (1.2) a part of the song, from the Beat corner
+    func part(_ p:Player,from:Double,to:Double) {
+        guard let id = p.current?.id, to > from + 0.2 else { return }
+        song = id; range = max(0,from)...to; lines = nil; Haptics.tap(0.6); p.seek(max(0,from)); if !p.playing { p.toggle() }
+    }
     func stop(_ p:Player?) {
         guard range != nil else { return }
         range = nil; lines = nil; song = ""

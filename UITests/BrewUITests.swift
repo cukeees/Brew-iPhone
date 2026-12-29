@@ -126,6 +126,13 @@ final class BrewUITests:XCTestCase {
         let found = app.staticTexts["ImportFound"].firstMatch; XCTAssertTrue(found.waitForExistence(timeout:5)); XCTAssertEqual(found.label,"2 of 3 songs found"); shot("Import")
         app.buttons["Create"].firstMatch.tap(); XCTAssertTrue(text.waitForNonExistence(timeout:5))
     }
+    func testBeatCorner() { // (1.2) hidden in the speed menu
+        let app = start(["-player"]); let speed = app.buttons["Speed"].firstMatch
+        XCTAssertTrue(speed.waitForExistence(timeout:20)); speed.tap(); app.buttons["Beat corner"].firstMatch.tap()
+        let click = app.buttons["Metronome"].firstMatch; XCTAssertTrue(click.waitForExistence(timeout:5)); sleep(3); shot("BeatCorner")
+        click.tap(); let off = app.buttons["Stop the metronome"].firstMatch; XCTAssertTrue(off.waitForExistence(timeout:3)); off.tap()
+        app.swipeUp(); app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Loop 4'")).firstMatch.tap(); XCTAssertTrue(app.buttons["Stop the loop"].waitForExistence(timeout:3)); shot("BeatLoop"); app.buttons["Stop the loop"].firstMatch.tap()
+    }
     func testReorder() { // (1.2) real drags: songs inside a playlist, and the playlists themselves; the new order stays
         let app = start(["-library"])
         app.staticTexts["Late nights"].firstMatch.tap()

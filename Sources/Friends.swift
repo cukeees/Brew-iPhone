@@ -479,7 +479,43 @@ struct ProfileScreen:View {
         }
         if out != chat { chat = out }
     }
-    private func clearChat() { chat = []; waiting = []; served = [] }
+    private func clearChat() { chat = []; waiting = []; served = []; wishes = []; canWish = false; wishSig = ""; wishNext = nil; wishAsked = false; knowsWishes = false }
+    // ---------------- (1.2) wishes: what plays next is voted on ----------------
+    struct Wish:Identifiable,Equatable { let id:String; let title:String; let artist:String; let by:String; let votes:Int; let mine:Bool; let have:Bool? }
+    @Published var wishes:[Wish] = []
+    /// the host takes wishes; and cukees.com knows about them at all
+    @Published var canWish = false
+    @Published var knowsWishes = false
+    private var wishSig = "", wishNext:String?, wishAsked = false, wishBusy = false
+    private func sendWish(_ b:[String:Any]) async -> String? {
+        guard let rid = id else { return nil }
+        do { _ = try await API.call("/api/together/\(rid)/wish",b); poke(); return nil } catch { return error.localizedDescription }
+    }
+    func wish(_ title:String,_ artist:String) async -> String? { await sendWish(["add":["title":title,"artist":artist]]) }
+    func vote(_ w:Wish) async -> String? { await sendWish(["vote":w.id,"on":!w.mine]) }
+    func allowWishes(_ on:Bool) async -> String? { wishSig = ""; return await sendWish(["open":on]) }
+    private func showWishes(_ j:[String:Any],_ p:Player,_ rid:String) {
+        guard let on = j["wish"] as? Bool else { return }   // an older cukees.com
+        if !knowsWishes { knowsWishes = true }
+        let l = (j["wishes"] as? [[String:Any]] ?? []).compactMap { w -> Wish? in
+            guard let fp = w["fp"] as? String, let t = w["title"] as? String else { return nil }
+            return Wish(id:fp,title:t,artist:w["artist"] as? String ?? "",by:w["by"] as? String ?? "",votes:(w["votes"] as? NSNumber)?.intValue ?? 0,mine:w["mine"] as? Bool ?? false,have:w["have"] as? Bool)
+        }
+        if l != wishes { wishes = l }; if on != canWish { canWish = on }
+        guard host, !otherDevice, !wishBusy, on || !wishAsked else { return }
+        // the host's Brew: suggests its next songs, looks wishes up in this library, and puts the winner next
+        func mine(_ w:Wish) -> Song? { mySongs(p,nk(w.title) + "|" + nk(w.artist),length:0).first }
+        let cur = (j["song"] as? [String:Any])?["fp"] as? String ?? ""
+        var ask = [String:Any]()
+        let new = l.filter { $0.have == nil }
+        if !new.isEmpty { ask["have"] = new.filter { mine($0) != nil }.map(\.id); ask["no"] = new.filter { mine($0) == nil }.map(\.id) }
+        if !cur.isEmpty, l.contains(where:{ $0.id == cur }) { ask["done"] = cur }
+        let next = Array(p.queue.dropFirst(p.index + 1).prefix(4)), sig = cur + "|\(next.isEmpty)"
+        if !next.isEmpty && sig != wishSig { wishSig = sig; ask["offer"] = next.map { ["title":$0.title,"artist":$0.artist] } }
+        if !ask.isEmpty { wishBusy = true; wishAsked = true; Task { _ = await sendWish(ask); wishBusy = false } }
+        let best = l.first { $0.votes > 0 && $0.have != false && $0.id != cur }
+        if let best, let s = mine(best), s.id != p.current?.id { if wishNext != s.id { p.putNext(s,insteadOf:wishNext); wishNext = s.id } } else if let was = wishNext, best == nil || was == p.current?.id { wishNext = nil }
+    }
     /// this app's own id, so cukees.com can tell my devices apart
     static let device:String = { let c = Array("abcdefghijklmnopqrstuvwxyz0123456789"); return String((0..<16).map { _ in c[Int.random(in:0..<c.count)] }) }()
     /// "Host from here": this iPhone takes over from my other device
@@ -661,6 +697,7 @@ struct ProfileScreen:View {
             guard id == rid else { return }
             if let me = (j["me"] as? NSNumber)?.intValue { myId = me }
             showChat(j["chat"] as? [[String:Any]] ?? [])
+            showWishes(j,p,rid)
             let live = j["live"] as? String
             hostLive = live != nil
             let needing = !host && canLive && missing && !song.isEmpty

@@ -25,6 +25,7 @@ struct NowPlaying: View {
     @State private var queueTitle = ""
     @AppStorage("brewVinyl") private var vinyl = false
     @State private var nightstand = false
+    @State private var beats = false
     @Environment(\.horizontalSizeClass) private var width
     var body:some View {
         ZStack {
@@ -215,7 +216,9 @@ struct NowPlaying: View {
                 ForEach([Float(0.75),1,1.25,1.5,1.75,2],id:\.self) { value in
                     Button(String(format:"%gx",value)) { p.changeSpeed(value) }
                 }
-            } label: { Text(String(format:"%gx",p.speed)).font(.brew(14,"ExtraBold")).frame(minWidth:44,minHeight:44) }
+                Divider(); Button("Beat corner",systemImage:"metronome") { beats = true } // (1.2)
+            } label: { Text(String(format:"%gx",p.speed)).font(.brew(14,"ExtraBold")).frame(minWidth:44,minHeight:44) }.accessibilityIdentifier("Speed")
+                .sheet(isPresented:$beats) { BeatCorner().environmentObject(p) }
             Spacer()
             Button { queueTitle = "Queue · "+p.source; saveQueue = true } label: {
                 Image(systemName:"text.badge.plus").frame(width:44,height:44)

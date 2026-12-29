@@ -135,6 +135,7 @@ struct SessionPanel:View {
                 }.tint(Color.rose)
             }
             if together.endsInMin > 0 { Text("This session ends in \(together.endsInMin) min (sessions last 4 hours at most).").font(.brew(12.5)).foregroundStyle(Color.latte) }
+            if together.knowsWishes && (together.canWish || together.host) { SessionWishes(together:together) } // (1.2)
             SessionChat(together:together)
             Button { together.leave(); Haptics.tap(); left?() } label: {
                 Label(together.host ? "End session for everyone" : "Leave session",systemImage:"rectangle.portrait.and.arrow.right")

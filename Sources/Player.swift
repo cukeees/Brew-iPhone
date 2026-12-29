@@ -600,6 +600,16 @@ import MediaPlayer
         queuedAhead += 1
         reloadUpcoming()
     }
+    /// (1.2) the song most people in the session want: right after this one, in place of the last winner
+    func putNext(_ s:Song,insteadOf old:String?) {
+        guard audio.currentItem != nil, index < queue.count else { return }
+        var ahead = Array(queue.dropFirst(index + 1))
+        if let old, ahead.first?.id == old { ahead.removeFirst() }
+        if let i = ahead.firstIndex(where:{ $0.id == s.id }) { ahead.remove(at:i) }
+        queue = Array(queue.prefix(index + 1)) + [s] + ahead
+        if !shuffled { original = queue }
+        reloadUpcoming()
+    }
     func editUpcoming(_ i:Int,moveTo target:Int?) {
         guard i > index, queue.indices.contains(i) else { return }
         if let target, target <= index || !queue.indices.contains(target) { return }

@@ -176,6 +176,12 @@ struct SelfTest:View {
         guard car.home.sections.count >= 2, car.lists.sections.first?.items.count ?? 0 >= 1, !car.albums.sections.isEmpty, !car.artists.sections.isEmpty else { return "FAIL car \(car.home.sections.count) \(car.lists.sections.count)" }
         car.play(Player.main.songs,2,"Car"); guard Player.main.current?.id == Player.main.songs[2].id else { return "FAIL car play" }
         Player.main.pauseForHandoff()
+        // the Beat corner: 100 beats a minute over an A minor chord
+        var beat = [Float](repeating:0,count:11025 * 40), seed:UInt32 = 7
+        for i in beat.indices { let t = Double(i) / 11025; for f in [110,220,261.63,329.63] { beat[i] += Float(0.05 * sin(2 * .pi * f * t)) } }
+        for k in 0..<60 { let s = Int(Double(k) * 0.6 * 11025); for i in 0..<1500 where s + i < beat.count { seed = seed &* 1_664_525 &+ 1_013_904_223; let noise = Double(seed >> 16) / 32768 - 1, e = exp(-Double(i) / 250); beat[s + i] += Float(k % 2 == 0 ? sin(2 * .pi * 60 * Double(i) / 11025) * e : noise * 0.5 * e) } }
+        let speed = BeatLab.tempo(beat) ?? 0, tone = BeatLab.key(beat)
+        guard speed == 100, tone?.0 == "A minor", tone?.1 == "8A" else { return "FAIL beat \(speed) \(tone?.0 ?? "-")" }
         return "ok, second song after \(String(format:"%.2f",changed)) s at \(String(format:"%.2f",at))"
     }
 }
