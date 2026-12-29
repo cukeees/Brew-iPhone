@@ -49,7 +49,12 @@ import QuartzCore
 
     func load() async {
         guard let p else { return }
-        if p.preview { all = (0..<60).map { Note(t:1 + Double($0) * 0.42,lane:[0,2,1,3,2,0,3,1][$0 % 8],word:["pour","an-","oth-","er","cup","leave","the","light"][$0 % 8],part:["pour","an","oth","er","cup","leave","the","light"][$0 % 8],line:$0 / 8,last:$0 % 8 != 1 && $0 % 8 != 2,all:$0) }; group(); notes = thin(); stage = .start; return }
+        if p.preview {
+            let words = ["pour","an-","oth-","er","cup","leave","the","light"], parts = ["pour","an","oth","er","cup","leave","the","light"], lanes = [0,2,1,3,2,0,3,1]
+            all = []
+            for i in 0..<60 { let k = i % 8; all.append(Note(t:1 + Double(i) * 0.42,lane:lanes[k],word:words[k],part:parts[k],line:i / 8,last:k != 1 && k != 2,all:i)) }
+            group(); notes = thin(); stage = .start; return
+        }
         var data = TempSongs.lyrics[song.id] ?? MyMusic.lyrics(song.id)
         if data == nil && !MyMusic.isLocal(song.id) { data = try? await API.call(API.lyricsPath(song.id)) }
         if data == nil { data = Downloads.localLyrics(song.id) }

@@ -85,7 +85,7 @@ final class BrewUITests:XCTestCase {
         app.buttons["Back"].firstMatch.tap(); XCTAssertTrue(board.waitForNonExistence(timeout:5))
     }
     func testRhythmGameResults() { // (1.2) the app plays the song itself, a little late: the results say so, and one tap fixes it
-        let app = start(["-game","-gameBot","-brewGameOff","0"]), go = app.buttons["Start"].firstMatch
+        let app = start(["-game","-gameBot"]), go = app.buttons["Start"].firstMatch
         XCTAssertTrue(go.waitForExistence(timeout:20)); go.tap(); sleep(15); shot("GameFull")
         XCTAssertTrue(app.buttons["Play again"].waitForExistence(timeout:45)); shot("GameEnd")
         let fix = app.buttons["Fix my timing"].firstMatch
