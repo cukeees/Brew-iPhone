@@ -141,7 +141,8 @@ final class BrewUITests:XCTestCase {
     }
     func testBeatCorner() { // (1.2) hidden in the speed menu
         let app = start(["-player"]); let speed = app.buttons["Speed"].firstMatch
-        XCTAssertTrue(speed.waitForExistence(timeout:20)); XCTAssertTrue(press(speed,app.buttons["Beat corner"].firstMatch)); app.buttons["Beat corner"].firstMatch.tap()
+        XCTAssertTrue(speed.waitForExistence(timeout:20)); app.buttons["Pause"].firstMatch.tap(); XCTAssertTrue(app.buttons["Play"].firstMatch.waitForExistence(timeout:15)) // the test song is 11 seconds long, and the next one stops the metronome
+        XCTAssertTrue(press(speed,app.buttons["Beat corner"].firstMatch)); app.buttons["Beat corner"].firstMatch.tap()
         let click = app.buttons["Metronome"].firstMatch; XCTAssertTrue(click.waitForExistence(timeout:15)); sleep(3); shot("BeatCorner")
         click.tap(); let off = app.buttons["Stop the metronome"].firstMatch; XCTAssertTrue(off.waitForExistence(timeout:15)); sleep(1); off.tap(); XCTAssertTrue(click.waitForExistence(timeout:15))
         app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Loop 4'")).firstMatch.tap(); XCTAssertTrue(app.buttons["Stop the loop"].waitForExistence(timeout:15)); shot("BeatLoop"); app.buttons["Stop the loop"].firstMatch.tap()
