@@ -113,8 +113,9 @@ import Foundation
         precondition(long.allSatisfy { LockLines.width($0.text) <= LockLines.room } && long[0].start == 10 && long[1].start > 11 && long[2].start > long[1].start && long[2].start < 17)
         let plain = LockLines.make([try line(5,"This one has no word times but it is far too long for the little card"),try line(9,"Next")])
         precondition(plain.count >= 4 && zip(plain,plain.dropFirst()).allSatisfy { $0.start < $1.start } && plain.last?.text == "Next")
-        precondition(LockLines.make([try line(0,String(repeating:"a",count:90)),try line(3,"b")]).map(\.text).contains("b"))
-        precondition(LockLines.make([try line(0,"桜の花が咲く頃にまた会いましょう約束したあの場所で"),try line(6,"b")]).allSatisfy { LockLines.width($0.text) <= LockLines.room })
+        let wall = [try line(0,String(repeating:"a",count:90)),try line(3,"b")], kana = [try line(0,"桜の花が咲く頃にまた会いましょう約束したあの場所で"),try line(6,"b")]
+        precondition(LockLines.make(wall).map(\.text).contains("b"))
+        precondition(LockLines.make(kana).count >= 3 && LockLines.make(kana).allSatisfy { LockLines.width($0.text) <= LockLines.room })
         // smart playlists
         func song(_ id:String,_ t:String,_ a:String,year:String = "",added:Double = 0) throws -> Song { try JSONDecoder().decode(Song.self,from:JSONSerialization.data(withJSONObject:["id":id,"akey":"","m":["title":t,"artist":a,"year":year],"addedAt":added])) }
         let nowMs = 100.0 * 86_400_000, lib = [try song("1","Lucid Dreams","Juice WRLD",year:"2018",added:nowMs - 5 * 86_400_000),try song("2","Halo","Beyoncé",year:"2008"),try song("3","Bandit (v2)","Juice WRLD feat. YoungBoy",year:"2019-10-04",added:1),try song("4","No Year","slayr")]
