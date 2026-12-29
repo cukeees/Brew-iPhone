@@ -117,9 +117,10 @@ enum BeatLab {
             }.value
             guard let self, self.engine === e else { e.stop(); return }   // stopped again in the meantime
             guard ok else { self.stop(); return }
-            n.scheduleBuffer(b,at:nil,options:.loops); n.play()
+            self.click(n,b)
         }
     }
+    private func click(_ n:AVAudioPlayerNode,_ b:AVAudioPCMBuffer) { n.scheduleBuffer(b,at:nil,options:.loops,completionHandler:nil); n.play() }
     func stop() { node?.stop(); engine?.stop(); engine = nil; node = nil; if on { on = false } }
 }
 
