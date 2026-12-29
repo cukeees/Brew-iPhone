@@ -297,7 +297,7 @@ import CryptoKit
     func remove(_ ids:Set<String>) {
         let gone = saved.items.filter { ids.contains($0.id) }
         saved.items.removeAll { ids.contains($0.id) }   // first, so a cover that only these songs shared goes with them
-        for item in gone { wipe(item,keptFor30Days:setAsideDeleted(item)) }   // (1.2) Recently deleted
+        let kept = setAsideDeleted(gone); for item in gone { wipe(item,keptFor30Days:kept.contains(item.id)) }   // (1.2) Recently deleted
         store()
     }
     /// (1.2) back from Recently deleted (Trash.swift)

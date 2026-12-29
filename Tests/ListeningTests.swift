@@ -122,6 +122,7 @@ import Foundation
         let facts = ["1":SmartList.Facts(plays:9,last:nowMs - 86_400_000,liked:true),"2":SmartList.Facts(plays:3,last:1,liked:false)]
         func ask(_ r:[SmartRule],every:Bool = true,_ o:SmartList.Order = .title,most:Int = 100) -> [String] { var l = SmartList(); l.rules = r; l.every = every; l.order = o; l.most = most; return l.fill(lib,now:nowMs) { facts[$0.id] ?? SmartList.Facts() }.map(\.id) }
         precondition(ask([SmartRule(kind:.artist,text:"juice wrld")]) == ["3","1"] && ask([SmartRule(kind:.artist,text:"beyonce, slayr")]) == ["2","4"])
+        precondition(ask([SmartRule(kind:.artist,text:"ce")]).isEmpty && ask([SmartRule(kind:.artist,text:"juice")]) == ask([SmartRule(kind:.artist,text:"juice wrld")]))   // no pieces of names
         precondition(ask([SmartRule(kind:.artist,text:" ")]).isEmpty && ask([SmartRule(kind:.since,n:2010)]) == ["3","1"] && ask([SmartRule(kind:.until,n:2010)]) == ["2"])
         precondition(ask([SmartRule(kind:.away,n:30)]) == ["3","2","4"] && ask([SmartRule(kind:.fresh,n:30)]) == ["1"] && ask([SmartRule(kind:.lately,n:7),SmartRule(kind:.liked)]) == ["1"])
         precondition(ask([SmartRule(kind:.rarely,n:0),SmartRule(kind:.liked)],every:false,.most) .first == "1" && ask([SmartRule(kind:.rarely,n:99)],.random).count == 4 && ask([SmartRule(kind:.rarely,n:99)],.most,most:2) == ["1","2"])

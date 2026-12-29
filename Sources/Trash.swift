@@ -28,17 +28,23 @@ extension MyMusic {
     private func box(_ id:String) -> URL { trashFolder.appendingPathComponent(Downloads.safe(id),isDirectory:true) }
     var trashBytes:Int64 { trash.reduce(0) { $0 + ($1.item?.bytes ?? 0) } }
 
-    /// moves the files of a song aside. false = it couldn't (then it is deleted like before)
-    func setAsideDeleted(_ item:Item) -> Bool {
+    /// moves the files of songs aside, all in one go: the list is written once, also for a thousand songs. Gives the ones it kept;
+    /// the others are deleted like before
+    func setAsideDeleted(_ items:[Item]) -> Set<String> {
+        guard account >= 0, !items.isEmpty else { return [] }
+        let kept = items.filter(moveAside), ids = Set(kept.map(\.id))
+        if !kept.isEmpty { keepTrash(kept.map { Gone(id:$0.id,at:MyMusic.now,item:$0) } + trash.filter { !ids.contains($0.id) }) }
+        return ids
+    }
+    private func moveAside(_ item:Item) -> Bool {
         let fm = FileManager.default, from = MyMusic.fileURL(item.file)
-        guard account >= 0, fm.fileExists(atPath:from.path) else { return false }
+        guard fm.fileExists(atPath:from.path) else { return false }
         let to = box(item.id); try? fm.removeItem(at:to)
         guard (try? fm.createDirectory(at:to,withIntermediateDirectories:true)) != nil, (try? fm.moveItem(at:from,to:to.appendingPathComponent("audio." + from.pathExtension))) != nil else { return false }
         let words = MyMusic.lyricsFile(item.id)
         try? fm.copyItem(at:words,to:to.appendingPathComponent("lyrics"))
         try? fm.copyItem(at:words.appendingPathExtension("source"),to:to.appendingPathComponent("lyrics.source"))
         if let key = item.cover { for l in [true,false] { if let c = MyMusic.coverURL(key,large:l) { try? fm.copyItem(at:c,to:to.appendingPathComponent(l ? "cover" : "thumb")) } } }
-        keepTrash([Gone(id:item.id,at:MyMusic.now,item:item)] + trash.filter { $0.id != item.id })
         return true
     }
     func setAsideDeleted(_ list:PlaylistEntry) { guard account >= 0, !list.fps.isEmpty else { return }; keepTrash([Gone(id:"pl:" + list.id,at:MyMusic.now,list:list)] + trash.filter { $0.id != "pl:" + list.id }) }
@@ -70,12 +76,16 @@ extension MyMusic {
         return .back
     }
     /// really gone
-    func burn(_ g:Gone) {
-        if g.item != nil { try? FileManager.default.removeItem(at:box(g.id)); if !saved.items.contains(where:{ $0.id == g.id }) { try? PhoneVideos.shared.unlink(g.id,account) } }
-        keepTrash(trash.filter { $0.id != g.id })
+    func burn(_ g:Gone) { burn([g]) }
+    private func burn(_ l:[Gone]) {
+        if l.isEmpty { return }
+        for g in l where g.item != nil {
+            try? FileManager.default.removeItem(at:box(g.id)); if !saved.items.contains(where:{ $0.id == g.id }) { try? PhoneVideos.shared.unlink(g.id,account) }
+        }
+        let ids = Set(l.map(\.id)); keepTrash(trash.filter { !ids.contains($0.id) })
     }
-    func burnAll() { for g in trash { burn(g) }; if account >= 0 { try? FileManager.default.removeItem(at:trashFolder) }; objectWillChange.send() }
-    func burnOld() { let old = trash.filter { $0.left <= 0 }; for g in old { burn(g) } }
+    func burnAll() { burn(trash); if account >= 0 { try? FileManager.default.removeItem(at:trashFolder) }; objectWillChange.send() }
+    func burnOld() { burn(trash.filter { $0.left <= 0 }) }
 }
 
 struct TrashCard:View {

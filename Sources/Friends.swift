@@ -486,7 +486,7 @@ struct ProfileScreen:View {
     /// the host takes wishes; and cukees.com knows about them at all
     @Published var canWish = false
     @Published var knowsWishes = false
-    private var wishSig = "", wishNext:String?, wishAsked = false, wishBusy = false
+    private var wishSig = "", wishNext:String?, wishAsked = false, wishBusy = false, wishWaited = false
     private func sendWish(_ b:[String:Any]) async -> String? {
         guard let rid = id else { return nil }
         do { _ = try await API.call("/api/together/\(rid)/wish",b); poke(); return nil } catch { return error.localizedDescription }
@@ -514,7 +514,7 @@ struct ProfileScreen:View {
         if !next.isEmpty && sig != wishSig { wishSig = sig; ask["offer"] = next.map { ["title":$0.title,"artist":$0.artist] } }
         if !ask.isEmpty { wishBusy = true; wishAsked = true; Task { _ = await sendWish(ask); wishBusy = false } }
         let best = l.first { $0.votes > 0 && $0.have != false && $0.id != cur }
-        if let best, let s = mine(best), s.id != p.current?.id { if wishNext != s.id { p.putNext(s,insteadOf:wishNext); wishNext = s.id } } else if let was = wishNext, best == nil || was == p.current?.id { wishNext = nil }
+        if let best, let s = mine(best), s.id != p.current?.id { if wishNext != s.id { wishWaited = p.putNext(s,insteadOf:wishWaited ? nil : wishNext); wishNext = s.id } } else if let was = wishNext, best == nil || was == p.current?.id { wishNext = nil }
     }
     /// this app's own id, so cukees.com can tell my devices apart
     static let device:String = { let c = Array("abcdefghijklmnopqrstuvwxyz0123456789"); return String((0..<16).map { _ in c[Int.random(in:0..<c.count)] }) }()

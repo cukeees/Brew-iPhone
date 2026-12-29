@@ -602,14 +602,15 @@ import MediaPlayer
         reloadUpcoming()
     }
     /// (1.2) the song most people in the session want: right after this one, in place of the last winner
-    func putNext(_ s:Song,insteadOf old:String?) {
-        guard audio.currentItem != nil, index < queue.count else { return }
+    /// says whether the song was waiting in the queue anyway: then it must not be thrown out when another one wins
+    @discardableResult func putNext(_ s:Song,insteadOf old:String?) -> Bool {
+        guard audio.currentItem != nil, index < queue.count else { return false }
         var ahead = Array(queue.dropFirst(index + 1))
         if let old, ahead.first?.id == old { ahead.removeFirst() }
-        if let i = ahead.firstIndex(where:{ $0.id == s.id }) { ahead.remove(at:i) }
+        let i = ahead.firstIndex(where:{ $0.id == s.id }); if let i { ahead.remove(at:i) }
         queue = Array(queue.prefix(index + 1)) + [s] + ahead
         if !shuffled { original = queue }
-        reloadUpcoming()
+        reloadUpcoming(); return i != nil
     }
     func editUpcoming(_ i:Int,moveTo target:Int?) {
         guard i > index, queue.indices.contains(i) else { return }

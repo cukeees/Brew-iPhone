@@ -56,6 +56,7 @@ import AVFoundation
             // two by the same artist when there are some, so it isn't too easy
             let same = pool.filter { Song.key($0.song.mainArtist) == Song.key(pool[i].song.mainArtist) }.shuffled().prefix(12)
             for x in Array(same) + pool.shuffled() where others.count < 3 { if others.count == 2 && same.contains(where:{ $0.song.id == x.song.id }) && pool.count > 12 { continue }; if names.insert(name(x.song)).inserted { others.append(x.song) } }
+            for x in pool.shuffled() where others.count < 3 && names.insert(name(x.song)).inserted { others.append(x.song) }   // only one artist in the whole library
             guard others.count == 3 else { continue }
             options = (others + [pool[i].song]).shuffled()
             n += 1; step = 0; picked = nil; stage = .ask; if !silent { play() }; return

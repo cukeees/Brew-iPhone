@@ -33,7 +33,10 @@ struct SmartList:Codable,Equatable,Identifiable {
             let days = Double(r.n) * 86_400_000
             func has(_ v:String?) -> Bool { let k = Song.key(v ?? ""); return r.text.split(separator:",").contains { let q = Song.key(String($0)); return !q.isEmpty && k.contains(q) } }
             switch r.kind {
-            case .artist: return has(s.artist); case .title: return has(s.title); case .album: return has(s.m.album); case .genre: return has(s.m.genre)
+            case .artist: // the whole name; a part of it only when it is long enough to mean something ("ye" isn't Kanye)
+                let names = Set(Song.all(s.artist).map(Song.key) + [Song.key(s.artist)])
+                return r.text.split(separator:",").contains { let q = Song.key(String($0)); return !q.isEmpty && (names.contains(q) || q.count > 3 && names.contains { $0.contains(q) }) }
+            case .title: return has(s.title); case .album: return has(s.m.album); case .genre: return has(s.m.genre)
             case .since: return (Int((s.m.year ?? "").prefix(4)) ?? 0) >= r.n && !(s.m.year ?? "").isEmpty
             case .until: let y = Int((s.m.year ?? "").prefix(4)) ?? 0; return y > 0 && y <= r.n
             case .played: return f.plays >= r.n; case .rarely: return f.plays <= r.n
