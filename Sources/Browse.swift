@@ -59,10 +59,6 @@ struct LibraryPage:View {
         }
     }
     @AppStorage("brewSongSort") private var sort = "Recently added"
-    @State private var creating = false
-    @State private var smart = false
-    @State private var importing = false
-    @State private var ordering = false
     private func plus(_ icon:String,_ a:LocalizedStringKey,_ b:LocalizedStringKey,_ go:@escaping () -> Void) -> some View {
         Button(action:go) {
             HStack(spacing:12) {
@@ -72,7 +68,6 @@ struct LibraryPage:View {
             }.frame(height:62).contentShape(Rectangle())
         }
     }
-    @State private var title = ""
     var sorted:[Song] {
         switch sort {
         case "A–Z": return p.songs.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
@@ -101,24 +96,19 @@ struct LibraryPage:View {
                     }.frame(height:62).contentShape(Rectangle())
                 }
             }
-            Button { title = ""; creating = true } label: {
+            Button { p.library = .new } label: {
                 HStack(spacing:12) {
                     Glyph("plus").frame(width:48,height:48).background(Color.mocha,in:RoundedRectangle(cornerRadius:5))
                     Text("New playlist")
                 }.frame(height:62)
             }
             if p.mixes.count > 1 {
-                plus("arrow.up.arrow.down","Reorder playlists","Drag them into your own order") { ordering = true }.accessibilityIdentifier("OrderLists")
-                    .sheet(isPresented:$ordering) { ReorderLists().environmentObject(p) }
+                plus("arrow.up.arrow.down","Reorder playlists","Drag them into your own order") { p.library = .order }.accessibilityIdentifier("OrderLists")
             }
             if !p.guest && !p.sample && !p.visitor { // (1.2)
-                plus("wand.and.stars","Smart playlist","Fills itself by your rules") { smart = true }.accessibilityIdentifier("NewSmart")
-                    .sheet(isPresented:$smart) { SmartListSheet(list:SmartList(),new:true).environmentObject(p) }
-                plus("doc.text","Playlist from a file","M3U, CSV or pasted lines") { importing = true }.accessibilityIdentifier("ImportList")
-                    .sheet(isPresented:$importing) { ListImportSheet().environmentObject(p) }
+                plus("wand.and.stars","Smart playlist","Fills itself by your rules") { p.library = .smart }.accessibilityIdentifier("NewSmart")
+                plus("doc.text","Playlist from a file","M3U, CSV or pasted lines") { p.library = .file }.accessibilityIdentifier("ImportList")
             }
-            Color.clear.frame(height:0)
-            .sheet(isPresented:$creating) { NewPlaylistSheet().environmentObject(p) } // (build 32) a sheet: the old text alert didn't open from the list
         } else if category == "Charts" && !p.sample {
             ChartsPage(detail:$detail)
         } else if category == "Downloads" && !p.guest {

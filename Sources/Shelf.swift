@@ -153,6 +153,7 @@ struct Shelf: View {
             .onChange(of: p.route, initial: true) { handleRoute() }
             .onAppear { configurePreview() }
             .onChange(of: p.accountID, initial: true) { smart.open(p.accountID) }
+            .sheet(item: $p.library) { $0.page.environmentObject(p) } // (1.2) never from a row of the lazy list: iOS sometimes opened nothing
             .sheet(item: $editSmart) { SmartListSheet(list: $0).environmentObject(p) }
             .fullScreenCover(isPresented: $guess) { GuessGame().environmentObject(p) }
             #if DEBUG

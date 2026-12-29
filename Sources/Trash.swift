@@ -81,11 +81,10 @@ extension MyMusic {
 struct TrashCard:View {
     @EnvironmentObject private var p:Player
     @ObservedObject private var mine = MyMusic.shared
-    @State private var open = false
     var body:some View {
         let n = mine.trash.count
         if n > 0 {
-            Button { open = true } label: {
+            Button { p.library = .trash } label: {
                 HStack(spacing:12) {
                     Image(systemName:"trash").font(.system(size:17,weight:.bold)).foregroundStyle(Color.rose).frame(width:30)
                     VStack(alignment:.leading,spacing:2) {
@@ -95,7 +94,6 @@ struct TrashCard:View {
                     Spacer(); Text(verbatim:"\(n)").font(.brew(15,"Bold")).foregroundStyle(Color.latte); Image(systemName:"chevron.right").foregroundStyle(Color.faded)
                 }.padding(14).background(Color.mocha,in:RoundedRectangle(cornerRadius:16)).contentShape(Rectangle())
             }.buttonStyle(BrewPress()).accessibilityIdentifier("Trash")
-            .sheet(isPresented:$open) { TrashSheet().environmentObject(p) }
         }
     }
 }

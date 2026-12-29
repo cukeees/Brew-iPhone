@@ -15,6 +15,13 @@ final class BrewUITests:XCTestCase {
         shot("Stuck"); print("Test Case SECOND TAP needed: \(comes)"); e.tap(); return comes.waitForExistence(timeout:wait)
     }
 
+    /// drags a handle over another one. The simulator sometimes drops the finger too early, so up to three times
+    private func drag(_ a:XCUIElement,over b:XCUIElement) -> Bool {
+        sleep(1)
+        for n in 1...3 { a.press(forDuration:0.6 + Double(n) * 0.3,thenDragTo:b,withVelocity:.slow,thenHoldForDuration:0.6); sleep(1); if a.frame.minY < b.frame.minY { print("Test Case dragged at try \(n)"); return true } }
+        return false
+    }
+
     // (1.2) Signing out for real, against a pretend cukees.com inside the app that answers slowly: a refresh is on its way when
     // the button is pressed. Its answer used to sign you in again.
     func testSignOutStaysSignedOut() {
@@ -145,11 +152,11 @@ final class BrewUITests:XCTestCase {
         let more = app.buttons["More for this playlist"].firstMatch; XCTAssertTrue(more.waitForExistence(timeout:8)); more.tap(); app.buttons["Reorder songs"].firstMatch.tap()
         func handle(_ n:String) -> XCUIElement { app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Reorder' AND label CONTAINS %@",n)).firstMatch }
         let last = handle("Window Seat"), first = handle("Pink Skies"); XCTAssertTrue(last.waitForExistence(timeout:5)); shot("ReorderBefore")
-        last.press(forDuration:0.7,thenDragTo:first); sleep(1); shot("ReorderAfter"); app.buttons["Done"].firstMatch.tap()
+        XCTAssertTrue(drag(last,over:first)); shot("ReorderAfter"); app.buttons["Done"].firstMatch.tap()
         let a = app.staticTexts["Window Seat"].firstMatch, b = app.staticTexts["Pink Skies"].firstMatch
         XCTAssertTrue(a.waitForExistence(timeout:5)); sleep(1); XCTAssertLessThan(a.frame.minY,b.frame.minY,"the song moved up"); shot("Reordered")
         app.buttons["Back"].firstMatch.tap(); let lists = app.buttons["OrderLists"].firstMatch; find(app,lists); lists.tap()
-        let two = handle("First coffee"); XCTAssertTrue(two.waitForExistence(timeout:5)); two.press(forDuration:0.7,thenDragTo:handle("Late nights")); sleep(1); shot("ReorderLists"); app.buttons["Done"].firstMatch.tap(); sleep(1)
+        let two = handle("First coffee"); XCTAssertTrue(two.waitForExistence(timeout:5)); XCTAssertTrue(drag(two,over:handle("Late nights"))); shot("ReorderLists"); app.buttons["Done"].firstMatch.tap(); sleep(1)
         let c = app.staticTexts["First coffee"].firstMatch, d = app.staticTexts["Late nights"].firstMatch
         for _ in 0..<4 where !d.isHittable { app.swipeDown() }
         XCTAssertLessThan(c.frame.minY,d.frame.minY,"the playlist moved up")

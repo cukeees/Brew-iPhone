@@ -553,6 +553,7 @@ import MediaPlayer
     /// (build 33) the Friends screen, opened from anywhere (one sheet at the top of the app, so it always opens)
     @Published var friendsOpen = false
     @Published var sessionOpen = false
+    @Published var library:LibrarySheet? // (1.2)
     /// (build 39) "Copy from computer" is shown from the top of the app, so it stays open whatever the page under it does
     @Published var recapOpen = false // (build 44) the recap opens from one place (Shelf), whoever asks
     @Published var wifiOpen = false

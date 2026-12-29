@@ -47,6 +47,20 @@ extension SmartList.Order {
     }
 }
 
+/// what the Library and Settings open. Shown by the shelf itself
+enum LibrarySheet:String,Identifiable {
+    case new, order, smart, file, trash
+    var id:String { rawValue }
+    @MainActor @ViewBuilder var page:some View {
+        switch self {
+        case .new: NewPlaylistSheet()
+        case .order: ReorderLists()
+        case .smart: SmartListSheet(list:SmartList(),new:true)
+        case .file: ListImportSheet()
+        case .trash: TrashSheet()
+        }
+    }
+}
 struct SmartListSheet:View {
     @EnvironmentObject private var p:Player
     @Environment(\.dismiss) private var dismiss
