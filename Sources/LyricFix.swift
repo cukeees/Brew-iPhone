@@ -133,12 +133,15 @@ struct LyricFixSheet:View {
                     Text("Tap a line to change it.").font(.brew(14)).foregroundStyle(Color.latte)
                     LazyVStack(alignment:.leading,spacing:4) {
                         ForEach(lines.indices,id:\.self) { i in
-                            if let s = lines[i]["section"] as? String, !s.isEmpty { Text(verbatim:s).font(.brew(12,"ExtraBold")).tracking(1).foregroundStyle(Color.latte).padding(.top,12) }
-                            if open == i { editor(i).id(i) } else {
-                                Button { edit(i) } label: {
-                                    Text(verbatim:lines[i]["text"] as? String ?? "").font(.brew(18,"Bold")).multilineTextAlignment(.leading).frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())
-                                }.buttonStyle(.plain).id(i).accessibilityIdentifier("LyricRow\(i)")
-                            }
+                            // one box per line that stays the same view; what is inside changes when it is opened
+                            VStack(alignment:.leading,spacing:4) {
+                                if let s = lines[i]["section"] as? String, !s.isEmpty { Text(verbatim:s).font(.brew(12,"ExtraBold")).tracking(1).foregroundStyle(Color.latte).padding(.top,12) }
+                                if open == i { editor(i) } else {
+                                    Button { edit(i) } label: {
+                                        Text(verbatim:lines[i]["text"] as? String ?? "").font(.brew(18,"Bold")).multilineTextAlignment(.leading).frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())
+                                    }.buttonStyle(BrewPress()).accessibilityIdentifier("LyricRow\(i)")
+                                }
+                            }.frame(maxWidth:.infinity,alignment:.leading)
                         }
                     }
                 }.padding(18)
@@ -161,6 +164,7 @@ struct LyricFixSheet:View {
             }
             if synced, let t = lines[i]["start"] as? Double { Text(verbatim:String(format:"%d:%05.2f",Int(t) / 60,t.truncatingRemainder(dividingBy:60))).font(.brew(12.5)).monospacedDigit().foregroundStyle(Color.latte) }
         }.padding(14).background(Color.mocha,in:RoundedRectangle(cornerRadius:16)).overlay(RoundedRectangle(cornerRadius:16).stroke(Color.rose.opacity(0.6),lineWidth:1.5))
+        .task { try? await Task.sleep(for:.milliseconds(60)); typing = true }
     }
     private var trouble:some View {
         VStack(spacing:10) {
@@ -177,7 +181,7 @@ struct LyricFixSheet:View {
     private func small(_ t:LocalizedStringKey,_ icon:String,on:Bool = false,_ go:@escaping () -> Void) -> some View {
         Button(action:go) { Image(systemName:icon).font(.system(size:16,weight:.bold)).frame(width:46,height:42).foregroundStyle(on ? Color.ink : Color.cream).background(on ? Color.rose : Color.cream.opacity(0.1),in:Capsule()) }.buttonStyle(BrewPress()).accessibilityLabel(t)
     }
-    private func edit(_ i:Int) { keep(); guard lines.indices.contains(i) else { return }; word = lines[i]["text"] as? String ?? ""; open = i; typing = true }
+    private func edit(_ i:Int) { keep(); guard lines.indices.contains(i) else { return }; word = lines[i]["text"] as? String ?? ""; withAnimation(.snappy(duration:0.18)) { open = i } }
     private func keep(delete:Bool = false) {
         guard let i = open else { return }
         open = nil; typing = false

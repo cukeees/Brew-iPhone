@@ -103,7 +103,7 @@ jobs:
       - name: Put the pictures on the screens branch
         if: always()
         run: |
-          rm -f Screens/*.mp4; find Screens -name '*.png' | while read f; do sips -Z 1400 -s format jpeg -s formatOptions 70 "$f" --out "${f%.png}.jpg" >/dev/null && rm "$f"; done
+          rm -f Screens/*.mp4 Screens/ui/*.mp4; find Screens -name '*.png' | while read f; do sips -Z 1400 -s format jpeg -s formatOptions 70 "$f" --out "${f%.png}.jpg" >/dev/null && rm "$f"; done
           cd Screens && git init -q -b screens && git add -A
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Screens of ${GITHUB_SHA::7}"
           git config http.postBuffer 524288000
