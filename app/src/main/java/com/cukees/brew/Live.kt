@@ -12,13 +12,14 @@ import kotlin.coroutines.resumeWithException
 
 /** Live sound while listening together (WebRTC). What a friend sends plays as music; what you send is the song, never the microphone. */
 object Rtc {
-    /** sending live sound: needs the own recorder (see LiveMic) */
-    const val canHost = false
+    /** the library's recorder runs without a microphone: what it hands out is the song that plays */
+    const val canHost = true
+    private val song = JavaAudioDeviceModule.AudioBufferCallback { b, _, ch, rate, n, at -> b.clear(); b.order(java.nio.ByteOrder.nativeOrder()); if (Tap.live && ch == 2 && rate == 48000) Tap.take(b, n / 4) else while (b.hasRemaining()) b.put(0); b.clear(); at }
     private var made: PeerConnectionFactory? = null
     private val factory: PeerConnectionFactory get() = made ?: run {
         PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(app).createInitializationOptions())
-        val adm = JavaAudioDeviceModule.builder(app).setUseHardwareAcousticEchoCanceler(false).setUseHardwareNoiseSuppressor(false).setUseStereoInput(true).setUseStereoOutput(true).setSampleRate(48000)
-            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()).createAudioDeviceModule()
+        val adm = JavaAudioDeviceModule.builder(app).setUseHardwareAcousticEchoCanceler(false).setUseHardwareNoiseSuppressor(false).setAudioBufferCallback(song).setUseStereoInput(true).setUseStereoOutput(true).setSampleRate(48000)
+            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()).createAudioDeviceModule().also { it.setAudioRecordEnabled(false) }
         PeerConnectionFactory.builder().setAudioDeviceModule(adm).createPeerConnectionFactory().also { made = it }
     }
     private var ice: List<PeerConnection.IceServer>? = null; private var iceAt = 0L

@@ -20,13 +20,6 @@ jobs:
           gradle --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest > build.log 2>&1 || true
           grep -E "^e: |error:|FAILED|Caused by|Could not|went wrong|AssertionError|ComparisonFailure|Exception" build.log | head -${LINES_MAX:-220} || true
           test -f app/build/outputs/apk/debug/app-debug.apk && ! grep -q "FAILED" build.log
-      - name: Look into the live sound library
-        if: contains(github.event.head_commit.message, '[javap]')
-        run: |
-          a=$(find ~/.gradle -name 'android-125*.aar' | head -1); mkdir x; cd x; unzip -q $a; ls -R jni | head -20
-          javap -p -c -cp classes.jar 'org.webrtc.audio.WebRtcAudioRecord$AudioRecordThread' | head -220
-          javap -p -cp classes.jar 'org.webrtc.audio.JavaAudioDeviceModule$AudioBufferCallback'
-          javap -p -c -cp classes.jar org.webrtc.audio.WebRtcAudioRecord | grep -A130 'int initRecordingImpl'
       - name: Release build
         if: contains(github.event.head_commit.message, '[release]')
         run: |
@@ -83,7 +76,16 @@ jobs:
         with: { pattern: shots-*, path: out }
       - name: Keep the pictures on their own branch
         run: |
-          cd out; find . -name '*.png' | xargs -P 4 -I{} sh -c 'convert "{}" -resize 900x900 -quality 80 "$(dirname "{}")/$(basename "{}" .png).jpg" && rm "{}"'
-          find . -name log.txt -exec sh -c 'grep -E "brew|Brew|AndroidRuntime|FATAL|System.err|TestRunner" "$1" | tail -3000 > "$1.s"; mv "$1.s" "$1"' _ {} \;
+          pip install -q pillow; cd out
+          python3 -c "
+          import glob,os
+          from concurrent.futures import ProcessPoolExecutor
+          from PIL import Image
+          def f(p):
+              im=Image.open(p).convert('RGB'); im.thumbnail((1000,1000)); im.save(p[:-3]+'jpg',quality=78); os.remove(p)
+          if __name__=='__main__':
+              with ProcessPoolExecutor() as e: list(e.map(f,glob.glob('**/*.png',recursive=True)))
+          "
+          find . -name log.txt -exec sh -c 'grep -E "brew|Brew|AndroidRuntime|FATAL|System.err|TestRunner" "$1" | tail -6000 > "$1.s"; mv "$1.s" "$1"' _ {} \;
           git init -q -b screens-android; git add -A; git -c user.name=cookie -c user.email=bear@cukees.com commit -qm "Pictures of ${{ github.sha }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screens-android
