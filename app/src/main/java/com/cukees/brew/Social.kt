@@ -23,7 +23,7 @@ fun nk(s: String) = Song.fold(s).filter { it.isLetterOrDigit() }
 
 /** what cukees.com hears while you listen (now playing), like the iPhone */
 object Social {
-    private val client by lazy { Prefs.str("brewNowClient").ifEmpty { ("and" + java.util.UUID.randomUUID().toString().replace("-", "").take(12)).also { Prefs.put("brewNowClient", it) } } }
+    val client by lazy { Prefs.str("brewNowClient").ifEmpty { ("and" + java.util.UUID.randomUUID().toString().replace("-", "").take(12)).also { Prefs.put("brewNowClient", it) } } }
     private var key = ""; private var at = 0L; private var pos = 0.0; private var lastSent = 0
     fun signedOut() { key = ""; at = 0 }
     fun tick(heard: Double?) {
@@ -36,6 +36,20 @@ object Social {
     }
 }
 
+/** the owner's songs play from cukees.com: what the computer plays (or paused in the last half hour) goes on here */
+object Handoff {
+    class Now(val id: String, val pos: Double, val paused: Boolean, val at: Double, val phone: Boolean, val queue: List<String>)
+    var now by mutableStateOf<Now?>(null); private set
+    private var gone = ""
+    suspend fun check() {
+        if (!P.signedIn || P.visitor || P.sample || P.own || P.playing) { now = null; return }
+        val o = runCatching { API.obj("/api/now/mine?c=" + Social.client)["now"].obj }.getOrElse { return }; val id = o["id"].strOrNull
+        val r = id?.let { Now(it, o["pos"].num, o["paused"].yes, o["at"].num, o["dev"].str == "ph", o["queue"].list.map { q -> q.str }) }
+        now = r?.takeIf { P.catalog.lookup[it.id] != null && gone != it.id + it.at && !(P.current?.id == it.id && abs(P.seconds - it.pos) < 20) }
+    }
+    fun take() { val r = now ?: return; var l = r.queue.mapNotNull { P.catalog.lookup[it] }; if (l.none { it.id == r.id }) l = listOfNotNull(P.catalog.lookup[r.id]) + l; now = null; Haptics.success(); P.begin(l, maxOf(0, l.indexOfFirst { it.id == r.id }), if (r.phone) "From your other phone" else "From your computer", position = maxOf(0.0, r.pos)) }
+    fun dismiss() { now?.let { gone = it.id + it.at }; now = null }
+}
 /** the queue and the place move between your devices */
 object Relay {
     class Shot(val rev: Int, val source: String?, val queue: List<String>, val device: String?, val position: Double, val playing: Boolean, val rate: Float)

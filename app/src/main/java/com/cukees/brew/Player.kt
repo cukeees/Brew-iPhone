@@ -378,15 +378,17 @@ object P {
 
     // ---------------- account and library
     private val started by lazy { Downloads.start(); Pictures.start(); true }
-    suspend fun refresh(password: String? = null, username: String? = null, entered: Boolean = false) {
+    suspend fun refresh(password: String? = null, username: String? = null, entered: Boolean = false, taste: Boolean = false) {
         started; if (busy) return
-        if (S.left && password == null && !entered) { API.Jar.clear(); ready = true; return }
+        if (S.left && password == null && !entered && !taste) { API.Jar.clear(); ready = true; return }
         busy = true; val mine = session
         try {
-            if (password != null) API.call("/api/login", jo("username" to username, "password" to password, "device" to "Brew for Android"))
+            if (taste) API.call("/api/taste", jo())
+            else if (password != null && username.isNullOrEmpty()) API.call("/api/enter", jo("password" to password, "device" to "Brew for Android"))   // accounts from before usernames
+            else if (password != null) API.call("/api/login", jo("username" to username, "password" to password, "device" to "Brew for Android"))
             if (mine != session) return
-            if (API.Jar.token() == null && password == null && !entered) { ready = true; return }
-            if (!signedIn && password == null && !entered) openKept()   // your music at once, the newest from cukees.com a moment later
+            if (API.Jar.token() == null && password == null && !entered && !taste) { ready = true; return }
+            if (!signedIn && password == null && !entered && !taste) openKept()   // your music at once, the newest from cukees.com a moment later
             val raw = API.call("/api/library?view=phone"); if (mine != session) return
             val lib = withContext(Dispatchers.Default) { Library.of(raw.decodeToString().parseObj() ?: throw java.io.IOException("Brew's answer couldn't be read.")) }
             S.left = false; Downloads.offline = false
@@ -394,7 +396,7 @@ object P {
             install(lib); restoreSession(); go { sendPlays() }
         } catch (e: CancellationException) { throw e } catch (e: Throwable) {
             if (mine != session) return
-            if (e is BrewError && e.code == 401) { if (password != null || entered) message = e.said() else { reset(); message = null }; return }
+            if (e is BrewError && e.code == 401) { if (password != null || entered || taste) message = e.said() else { reset(); message = null }; return }
             if (signedIn) { Downloads.offline = true; return }
             message = e.said()
         } finally { if (mine == session) { busy = false; ready = true } }
@@ -476,6 +478,8 @@ object P {
         val n = t.trim().take(120); if (n.isEmpty()) return null; if (guest || sample) { say("Sign in with your own account to make playlists."); return null }
         return try { val m = if (own) MyMusic.newList(n, ids) else Mix.of(API.obj("/api/playlists", jo("name" to n, "ids" to ids))) ?: return null; mixes = mixes + m; Haptics.tap(); m } catch (e: CancellationException) { throw e } catch (e: Throwable) { message = e.said(); null }
     }
+    /** the picture is on cukees.com now: every device shows it */
+    fun pictured(id: String, cover: String) { mixes = mixes.map { if (it.id == id) it.copy(cover = cover, coverId = null) else it } }
     fun editPlaylist(id: String, name: String? = null, ids: List<String>? = null) {
         val old = mixes.firstOrNull { it.id == id } ?: return; mixes = mixes.map { if (it.id == id) it.copy(name = name ?: it.name, ids = ids ?: it.ids) else it }
         if (own) { MyMusic.updateList(id, name, ids); return }

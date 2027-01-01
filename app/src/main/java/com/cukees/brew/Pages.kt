@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.serialization.json.JsonObject
 import kotlin.math.roundToInt
 
@@ -84,7 +85,7 @@ fun Modifier.layoutWide() = this.layout { m, c -> val w = c.maxWidth + 32.dp.rou
     val albums = remember(P.recent, P.catalog) { P.catalog.albums.mapNotNull { a -> a.tracks.mapNotNull { P.recent[it.id] }.maxOrNull()?.let { a to it } }.sortedByDescending { it.second }.map { it.first }.ifEmpty { P.catalog.albums } }
     val artists = remember(P.plays, P.catalog) { P.catalog.artists.map { it to it.tracks.sumOf { t -> P.plays[t.id] ?: 0 } }.sortedWith(compareByDescending<Pair<Card, Int>> { it.second }.thenByDescending { it.first.tracks.size }).take(14).map { it.first } }
     Page(hello) {
-        item { Offline("Friends, sync and streaming wait.") ; Relayed() }
+        item { Offline("Friends, sync and streaming wait.") ; Relayed(); Handed() }
         recapYear()?.let { y -> item("wrapped") { Wrapped(y) } }
         if (!P.sample && !P.guest && !P.visitor && P.songs.isNotEmpty()) item("short") { Row(Modifier.padding(bottom = 8.dp), Arrangement.spacedBy(8.dp)) { Shortcut(Icons.Rounded.BarChart, "Charts", "Your top songs", Modifier.weight(1f)) { Nav.category = "Charts"; Nav.go("Library") }; Shortcut(Icons.Rounded.AutoAwesome, "Brew Recap", "Your month and year", Modifier.weight(1f)) { Nav.full("Recap") } } }
         if (P.songs.isEmpty()) item("empty") { if (P.own) MusicPanel(true) else BearEmpty("Nothing brewing yet", "Add songs in Brew on the web or your computer, then pull down here.") }
@@ -106,6 +107,10 @@ fun Modifier.layoutWide() = this.layout { m, c -> val w = c.maxWidth + 32.dp.rou
 @Composable private fun Relayed() { val x = Relay.other ?: return; val l = remember(x, P.songs) { Relay.match(x) }; val s = l.firstOrNull()
     Column(Modifier.fillMaxWidth().padding(bottom = 14.dp).clip(RoundedCornerShape(18.dp)).background(Brush.linearGradient(listOf(rose.copy(0.25f), mocha))).padding(12.dp), Arrangement.spacedBy(10.dp)) { Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { Cover(s, Modifier.size(54.dp), radius = 10); Column(Modifier.weight(1f)) { T((if (x.playing) "PLAYING ON " else "PAUSED ON ") + (x.source ?: "another device").uppercase(), 11, B, rose, lines = 1); T(s?.title ?: "Add this song to continue", 16, X, lines = 1); T(listOfNotNull(s?.artist, clock(x.position), if (l.size > 1) "${l.size - 1} up next" else null).joinToString(" · "), 12.5, W, latte, lines = 1) } }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Pill("Continue here", { Relay.take(x.rev) }, enabled = s != null, h = 38) }; Relay.problem?.let { Note(it) } } }
+@Composable private fun Handed() { val own = androidx.lifecycle.compose.LocalLifecycleOwner.current; LaunchedEffect(P.playing, P.signedIn) { own.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) { while (true) { Handoff.check(); delay(if (P.playing) 60_000 else 15_000) } } }
+    val x = Handoff.now ?: return; val s = P.catalog.lookup[x.id] ?: return
+    Row(Modifier.fillMaxWidth().padding(bottom = 14.dp).clip(RoundedCornerShape(18.dp)).background(Brush.linearGradient(listOf(rose.copy(0.25f), mocha))).padding(12.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { Cover(s, Modifier.size(54.dp), radius = 10); Column(Modifier.weight(1f)) { T((if (x.paused) "PAUSED ON " else "PLAYING ON ") + if (x.phone) "ANOTHER PHONE" else "YOUR COMPUTER", 11, B, rose, lines = 1); T(s.title, 16, X, lines = 1); T(s.artist, 12.5, W, latte, lines = 1) }
+        Pill("Continue", { Handoff.take() }, h = 38); IconBtn("Not now", { Handoff.dismiss() }, size = 34) { Ic(Icons.Rounded.Close, 17, latte) } } }
 @Composable private fun GetStarted() { val seen = S.startSeen.split(","); fun saw(k: String) { S.startSeen = (seen + k).distinct().joinToString(",") }
     val steps = listOf(Triple("like", "Like a song", P.likes.isNotEmpty()), Triple("playlist", "Make a playlist", P.mixes.isNotEmpty()), Triple("lyrics", "See lyrics word by word", "lyrics" in seen), Triple("friends", "Add a friend", "friends" in seen), Triple("look", "Pick your look", "look" in seen)); if (steps.all { it.third }) return
     Panel(Modifier.padding(bottom = 14.dp), 4) { Row(verticalAlignment = Alignment.CenterVertically) { T("First steps", 17, X, m = Modifier.weight(1f)); T("Hide", 13, B, latte, Modifier.tap { S.startHidden = true }.padding(8.dp)) }

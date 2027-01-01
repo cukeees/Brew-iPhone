@@ -139,10 +139,11 @@ object Passkey {
     Box(Modifier.fillMaxSize()) { Sky(null, false); Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).safeDrawingPadding().imePadding().padding(horizontal = 26.dp), Arrangement.Center, Alignment.CenterHorizontally) { Column(Modifier.widthIn(max = 460.dp), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
         Image(androidx.compose.ui.res.painterResource(R.drawable.bear), null, Modifier.size(150.dp).clip(RoundedCornerShape(39.dp))); Title("brew", 54, rose); T("Your own music, with word-by-word lyrics, playlists and friends.", 15, W, latte, align = TextAlign.Center, m = Modifier.padding(bottom = 10.dp))
         Field(user, { user = it.trim() }, "Username", tag = "user", ime = androidx.compose.ui.text.input.ImeAction.Next)
-        Field(pw, { pw = it }, "Password", secret = true, tag = "pass", ime = androidx.compose.ui.text.input.ImeAction.Go, done = { if (user.isNotEmpty() && pw.isNotEmpty()) go { P.refresh(pw, user) } })
-        Pill(if (P.busy) "Signing in…" else "Sign in", { go { P.refresh(pw, user) } }, Modifier.fillMaxWidth(), enabled = !P.busy && user.isNotEmpty() && pw.isNotEmpty(), h = 52, size = 16, tag = "signin")
+        Field(pw, { pw = it }, "Password", secret = true, tag = "pass", ime = androidx.compose.ui.text.input.ImeAction.Go, done = { if (pw.isNotEmpty() && !P.busy) go { P.refresh(pw, user) } })
+        Pill(if (P.busy) "Signing in…" else "Sign in", { go { P.refresh(pw, user) } }, Modifier.fillMaxWidth(), enabled = !P.busy && pw.isNotEmpty(), h = 52, size = 16, tag = "signin")
         SoftPill("Sign in with a passkey", { Passkey.start { web.openUri(it) } }, Modifier.fillMaxWidth(), Icons.Rounded.Key, 48)
         Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) { T("Create an account", 15, X, rose, Modifier.tap { web.openUri(API.root + "/signup") }.padding(10.dp)); T("Forgot password?", 15, B, latte, Modifier.tap { web.openUri(API.root + "/forgot") }.padding(10.dp)) }
+        SoftPill("Play the sample collection", { go { P.refresh(taste = true) } }, Modifier.fillMaxWidth(), Icons.Rounded.PlayArrow, 48); T("Three instrumentals with timed lyrics. No account needed.", 13, W, latte, align = TextAlign.Center)
         T("Privacy policy", 13, W, faded, Modifier.tap { web.openUri(API.root + "/privacy") }.padding(8.dp))
     } } }
 }
