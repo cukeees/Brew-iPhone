@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Send music to Brew</title>
+<style>
+:root{color-scheme:dark}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:#1f1410;color:#f5e6d8;display:flex;justify-content:center}
+main{width:min(720px,92vw);padding:40px 0}h1{font-size:30px;margin:0 0 6px}p{color:#cdb4a0;margin:0 0 18px}
+#drop{border:3px dashed #ff7fb5;border-radius:22px;padding:48px 20px;text-align:center;background:#2b1c16;cursor:pointer;transition:.15s}
+#drop.on{background:#3a2219;transform:scale(1.01)}#drop b{font-size:20px;color:#ff7fb5}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:10px 18px;background:#ff7fb5;color:#1f1410;cursor:pointer}
+button.o{background:transparent;color:#ff7fb5;border:2px solid #ff7fb5}#sum{margin:22px 0 8px;font-weight:700}
+.bar{height:10px;background:#3a2a22;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#ff7fb5;transition:width .2s}
+ul{list-style:none;padding:0;margin:14px 0;max-height:46vh;overflow:auto}li{display:flex;gap:10px;padding:6px 2px;border-bottom:1px solid #3a2a22;font-size:14px}li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}li em{font-style:normal;color:#cdb4a0}li.ok em{color:#9be29b}li.bad em{color:#ff8f8f}
+small{color:#a48c7a}
+</style></head><body><main>
+<h1>Send music to Brew 🐻</h1><p>Drop songs, albums or whole folders here. They go straight to your phone over your Wi-Fi. Add .lrc or .json files with the same name and the lyrics follow. Keep Brew open on your phone until it's done.</p>
+<div id="drop"><b>Drop music here</b><br><small>MP3 · M4A · AAC · FLAC · ALAC · WAV · OGG · .lrc</small>
+<div class="btns"><button id="pf">Choose files</button><button class="o" id="pd">Choose a folder</button></div></div>
+<input id="f" type="file" multiple hidden><input id="d" type="file" webkitdirectory multiple hidden>
+<div id="sum"></div><div class="bar"><i id="bar"></i></div><ul id="list"></ul>
+<small>Nothing is uploaded to the internet. Your originals stay on this computer.</small>
+<script>
+const OK=/\.(mp3|m4a|aac|wav|aif|aiff|aifc|flac|alac|ogg|opus|wma|mp4|m4b|3gp|amr|lrc|txt|json)$/i;
+const q=[],list=document.getElementById('list'),sum=document.getElementById('sum'),bar=document.getElementById('bar');
+let done=0,bad=0,total=0,bytes=0,sent=0,busy=false;
+function add(files){for(const f of files){if(!OK.test(f.name))continue;const li=document.createElement('li');li.innerHTML='<span></span><em>waiting</em>';li.firstChild.textContent=f.webkitRelativePath||f.name;list.appendChild(li);q.push([f,li]);total++;bytes+=f.size}paint();if(!busy)next()}
+function paint(){sum.textContent=total?`${done} of ${total} sent${bad?` · ${bad} failed`:''} · ${(sent/1e6).toFixed(0)} of ${(bytes/1e6).toFixed(0)} MB`:'';bar.style.width=(bytes?sent/bytes*100:0)+'%'}
+function next(){const it=q.shift();if(!it){busy=false;fetch('done',{method:'POST'}).then(poll);return}busy=true;const [f,li]=it;li.lastChild.textContent='sending';
+ const x=new XMLHttpRequest();let last=0;x.open('PUT','up?n='+encodeURIComponent(f.name));
+ x.upload.onprogress=e=>{sent+=e.loaded-last;last=e.loaded;paint()};
+ x.onload=()=>{sent+=f.size-last;if(x.status===200){done++;li.className='ok';li.lastChild.textContent='sent'}else{bad++;li.className='bad';li.lastChild.textContent=x.responseText||('error '+x.status)}paint();next()};
+ x.onerror=()=>{sent-=last;paint();const n=(it[2]||0)+1;if(n<=4){it[2]=n;li.lastChild.textContent='connection lost, trying again ('+n+' of 4)';setTimeout(()=>{q.unshift(it);next()},n*2000)}else{bad++;sent+=f.size;li.className='bad';li.lastChild.textContent='connection lost: is Brew still open on your phone, on this screen?';paint();next()}};
+ x.send(f)}
+async function poll(){try{const r=await (await fetch('status')).json();if(r.received!=null)sum.textContent=`${r.added||0} added to Brew · ${r.same||0} already there${r.failed?` · ${r.failed} couldn't play`:''}${r.lyrics?` · ${r.lyrics} lyrics`:''}`;if(r.busy)setTimeout(poll,1500)}catch{}}
+async function walk(entry,out){if(entry.isFile){out.push(await new Promise(r=>entry.file(r)));return}if(entry.isDirectory){const rd=entry.createReader();let batch;do{batch=await new Promise(r=>rd.readEntries(r));for(const e of batch)await walk(e,out)}while(batch.length)}}
+const drop=document.getElementById('drop');
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('on')});drop.addEventListener('dragleave',()=>drop.classList.remove('on'));
+drop.addEventListener('drop',async e=>{e.preventDefault();drop.classList.remove('on');const out=[];const items=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);if(items.length){for(const it of items)await walk(it,out);add(out)}else add(e.dataTransfer.files)});
+document.getElementById('pf').onclick=e=>{e.stopPropagation();document.getElementById('f').click()};
+document.getElementById('pd').onclick=e=>{e.stopPropagation();document.getElementById('d').click()};
+document.getElementById('f').onchange=e=>add(e.target.files);document.getElementById('d').onchange=e=>add(e.target.files);
+</script></main></body></html>

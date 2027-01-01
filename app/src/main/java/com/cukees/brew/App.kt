@@ -84,7 +84,7 @@ class MainActivity : ComponentActivity() {
         if (BuildConfig.DEBUG) Demo.maybe(intent)
     }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); handle(i); if (BuildConfig.DEBUG) Demo.maybe(i) }
-    override fun onStart() { super.onStart(); Notes.front = true; Line1.start(); Downloads.check(); go { Updates.look(false) } ; if (P.own) go { if (S.phoneMusic) MyMusic.scanPhone(true)?.let { if (it.added > 0 || it.gone > 0) P.applyOwn() }; if (MyMusic.sync()) P.applyOwn() } }
+    override fun onStart() { super.onStart(); Notes.front = true; Line1.start(); Downloads.check(); Updates.look(true); CrashLog.send(); if (P.own) go { if (S.phoneMusic) MyMusic.scanPhone(true)?.let { if (it.added > 0 || it.gone > 0) P.applyOwn() }; if (MyMusic.sync()) P.applyOwn() } }
     override fun onStop() { super.onStop(); Notes.front = false; P.saveSession(); MyMusic.storeNow(); if (!P.playing && Together.id == null) Line1.stop() }
     private fun handle(i: Intent?) {
         val a = i?.action ?: return; val u = i.data
@@ -124,6 +124,7 @@ object Passkey {
         when { P.signedIn -> Shelf(); !P.ready -> Box(Modifier.fillMaxSize(), Alignment.Center) { Cup(110) }; else -> SignIn() }
         Dialogs()
     }
+    LaunchedEffect(P.signedIn) { if (P.signedIn && !P.visitor && S.news != BuildConfig.VERSION_NAME) { val first = S.news.isEmpty(); S.news = BuildConfig.VERSION_NAME; if (first) { delay(700); if (P.sheet == null) P.sheet = Sheet.Profile("news") } } }
 }
 @Composable fun Dialogs() {
     P.message?.let { m -> AlertDialog({ P.message = null }, { TextButton({ P.message = null }) { T("OK", 15, X, rose) } }, title = { T("Brew", 19, X) }, text = { T(m, 15, W, latte) }, containerColor = mocha) }

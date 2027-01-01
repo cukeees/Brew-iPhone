@@ -40,7 +40,7 @@ private fun LocalDate.ms() = atStartOfDay(zone).toInstant().toEpochMilli().toDou
 class ChartLog(val rows: List<Row>) { class Row(val key: String, val total: Int, val times: List<Double>)
     companion object { private var kept: ChartLog? = null; private var at = 0L; private var who = -2
         suspend fun load(force: Boolean = false): ChartLog { val id = P.accountId ?: throw BrewError(0, "Sign in and refresh your library to see your charts.")
-            if (P.own) return ChartLog(P.plays.filter { it.value > 0 }.map { Row(it.key, it.value, emptyList()) }); if (P.sample) return Demo.log()
+            if (P.own) return ChartLog(P.plays.filter { it.value > 0 }.map { Row(it.key, it.value, emptyList()) })
             kept?.let { if (!force && who == id && System.currentTimeMillis() - at < 60000) return it }
             val o = API.obj("/api/charts/$id"); val l = withContext(Dispatchers.Default) { ChartLog(o["rows"].list.map { r -> r.list.let { Row(it.getOrNull(0).str, it.getOrNull(1).int, it.getOrNull(2).list.map { t -> t.num }) } }) }; kept = l; who = id; at = System.currentTimeMillis(); return l } } }
 class Top(val id: String, val name: String, val detail: String, val plays: Int, val face: Song?, val versions: Int = 1)

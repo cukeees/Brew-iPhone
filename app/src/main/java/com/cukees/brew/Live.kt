@@ -12,6 +12,8 @@ import kotlin.coroutines.resumeWithException
 
 /** Live sound while listening together (WebRTC). What a friend sends plays as music; what you send is the song, never the microphone. */
 object Rtc {
+    /** sending live sound: needs the own recorder (see LiveMic) */
+    const val canHost = false
     private var made: PeerConnectionFactory? = null
     private val factory: PeerConnectionFactory get() = made ?: run {
         PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(app).createInitializationOptions())

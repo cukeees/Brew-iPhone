@@ -281,6 +281,8 @@ object MyMusic {
     }
 
     // ---------------- editing a song
+    /** songs with the same picture share one: copy → the cover to use instead */
+    fun useCovers(m: Map<String, String>) { for (i in saved.items) m[i.cover]?.let { i.cover = it }; dropCovers(m.keys); changed() }
     suspend fun edit(id: String, title: String, artist: String, album: String, picture: ByteArray?) {
         waitFree(); val fresh = picture?.let { withContext(IO) { keepCover(it) } }; val i = byId[id] ?: return; val old = i.fp; val was = i.cover
         title.trim().take(300).ifEmpty { null }?.let { i.title = it }; artist.trim().take(300).ifEmpty { null }?.let { i.artist = it }; i.album = album.trim().take(300)

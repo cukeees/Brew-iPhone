@@ -121,7 +121,7 @@ object Together {
             showChat(o["chat"].list.map { it.obj }); showWishes(o)
             val fp = s?.get("fp").str; val live = o["live"].strOrNull
             LiveSound.sync(r, live, !host && missing && song.isNotEmpty() && !copy && part < 0 && firstSeen[fp]?.let { t() - it > 12000 } == true)
-            if (host) LiveHost.sync(r, canLive && !otherDevice, o["needLive"].yes && (files[fp] == null || o["wantLive"].yes))
+            if (host) LiveHost.sync(r, Rtc.canHost && canLive && !otherDevice, o["needLive"].yes && (files[fp] == null || o["wantLive"].yes))
             val stuck = wantFp.isNotEmpty() && (firstSeen["w$wantFp"]?.let { t() - it > 8000 } ?: run { firstSeen["w$wantFp"] = t(); false }); val sl = stuck || (!host && lag > 0.5); if (sl && !slow) P.say("Slow connection: listening together may lag."); slow = sl
         } catch (c: CancellationException) { throw c } catch (e: BrewError) {
             if (e.code == 409 && host) { if (!otherDevice) { otherDevice = true; LiveHost.stop(false) } } else if (e.code == 404 || e.code == 403) { val m = e.message ?: ""; over(if (m.contains("4 hours") || m.contains("15 minutes")) m else "The session has ended.") }

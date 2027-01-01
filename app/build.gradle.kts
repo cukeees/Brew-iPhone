@@ -51,8 +51,6 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
-    implementation("androidx.credentials:credentials:1.3.0")
-    implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
     implementation("io.github.webrtc-sdk:android:125.6422.07")
     implementation("wang.harlon.quickjs:wrapper-android:2.4.0")
     testImplementation("junit:junit:4.13.2")

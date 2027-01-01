@@ -75,6 +75,10 @@ object CrashLog {
     }
     fun read(): String? = file(app).takeIf { it.exists() }?.readText()
     fun clear() { file(app).delete() }
+    /** sent without your login: a report isn't tied to an account */
+    fun send() { val t = read() ?: return; clear(); if (!S.crash) return; val l = t.split("\n", limit = 2); val stack = l.getOrElse(1) { "" }
+        go { runCatching { val b = jo("kind" to "crash", "app" to BuildConfig.VERSION_NAME, "build" to "android ${BuildConfig.VERSION_CODE}", "os" to "Android ${Build.VERSION.RELEASE}", "device" to "${Build.MANUFACTURER} ${Build.MODEL}", "why" to stack.lineSequence().first().take(300), "stack" to stack)
+            API.raw(Request.Builder().url(API.root + "/api/crash").header("X-Brew", "1").post(b.toString().toRequestBody("application/json".toMediaType())).build(), API.client.newBuilder().cookieJar(CookieJar.NO_COOKIES).build()).close() } } }
 }
 
 // ---------------------------------------------------------------- settings
@@ -122,6 +126,8 @@ object S {
     var notifyNews by Pref("brewNotifyNews", true)
     var video by Pref("brewVideo", false)
     var calm by Pref("brewCalm", false)
+    var crash by Pref("brewCrashReports", true)
+    var news by Pref("brewNews", "")
 }
 
 // ---------------------------------------------------------------- feel
@@ -179,7 +185,7 @@ object API {
     }
     val client: OkHttpClient by lazy {
         OkHttpClient.Builder().cookieJar(Jar).connectTimeout(15, TimeUnit.SECONDS).readTimeout(40, TimeUnit.SECONDS).writeTimeout(60, TimeUnit.SECONDS)
-            .addInterceptor { c -> c.proceed(c.request().newBuilder().header("User-Agent", "Brew/${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.RELEASE}; ${Build.MODEL})").build()) }.build()
+            .addInterceptor { c -> Demo.answer(c.request()) ?: c.proceed(c.request().newBuilder().header("User-Agent", "Brew/${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.RELEASE}; ${Build.MODEL})").build()) }.build()
     }
     private val json = "application/json".toMediaType()
     fun url(path: String) = if (path.startsWith("http")) path else root + (if (path.startsWith("/")) path else "/$path")
