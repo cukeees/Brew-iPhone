@@ -63,7 +63,10 @@ object Art2 {
 data class ProfileLook(val banner: String = "waves", val tint2: String? = null, val frame: String = "none", val font: String = "normal", val mood: String = "", val hide: List<String> = emptyList()) { companion object { fun of(o: JsonElement?): ProfileLook { val x = o.obj; return ProfileLook(x["banner"].str.takeIf { it == "photo" || it in Art2.banners } ?: "waves", x["tint2"].strOrNull, x["frame"].str.takeIf { it in Art2.frames } ?: "none", x["font"].str.takeIf { it in Art2.fonts } ?: "normal", x["mood"].str, x["hide"].list.map { it.str }) } } }
 private fun DrawScope.heart(s: Float, cx: Float, cy: Float, turn: Float, c: Color) = withTransform({ translate(cx, cy); rotate(turn, Offset.Zero) }) { drawPath(Path().apply { moveTo(0f, 7 * s); cubicTo(-11 * s, -s, -7 * s, -9 * s, 0f, -4 * s); cubicTo(7 * s, -9 * s, 11 * s, -s, 0f, 7 * s); close() }, c) }
 private fun DrawScope.banner(kind: String, a: Color) { val k = max(size.width / 1000, size.height / 220); withTransform({ translate((size.width - 1000 * k) / 2, (size.height - 220 * k) / 2); scale(k, k, Offset.Zero) }) {
-    fun w(o: Double) = Color.White.copy(o.toFloat().coerceIn(0f, 1f)); fun dot(x: Double, y: Double, r: Double, c: Color) = drawCircle(c, r.toFloat(), Offset(x.toFloat(), y.toFloat())); fun ring(x: Double, y: Double, r: Double, c: Color, t: Float) = drawCircle(c, r.toFloat(), Offset(x.toFloat(), y.toFloat()), style = Stroke(t)); val choc = hex(0x593320); val black = hex(0x120c0b)
+    fun w(o: Double) = Color.White.copy(o.toFloat().coerceIn(0f, 1f))
+        fun dot(x: Double, y: Double, r: Double, c: Color) = drawCircle(c, r.toFloat(), Offset(x.toFloat(), y.toFloat()))
+        fun ring(x: Double, y: Double, r: Double, c: Color, t: Float) = drawCircle(c, r.toFloat(), Offset(x.toFloat(), y.toFloat()), style = Stroke(t))
+        val choc = hex(0x593320); val black = hex(0x120c0b)
     when (kind) {
         "waves" -> for ((y, up, o) in listOf(Triple(150f, -50f, 0.16), Triple(178f, 42f, 0.22))) drawPath(Path().apply { moveTo(0f, y); for (i in 0..3) quadraticTo(i * 250f + 125, y + if (i % 2 == 0) up else -up, i * 250f + 250, y); lineTo(1000f, 280f); lineTo(0f, 280f); close() }, w(o))
         "gradient" -> for (f in listOf(620f, 820f)) drawPath(Path().apply { moveTo(f, -40f); lineTo(1040f, -40f); lineTo(1040f, 300f); lineTo(f - 200, 300f); close() }, w(0.07))
@@ -104,7 +107,8 @@ private suspend fun act(path: String, body: JsonObject, method: String? = null):
 @Composable fun FriendsPage() {
     var note by remember { mutableStateOf("") }; var q by remember { mutableStateOf("") }; var found by remember { mutableStateOf<List<JsonObject>>(emptyList()) }; var open by remember { mutableStateOf(false) }; var quiet by remember { mutableStateOf(false) }; val uri = LocalUriHandler.current; LaunchedEffect(Net.online) { Friends.load() }
     LaunchedEffect(q) { val t = q.trim().lowercase(); if (t.length < 2) { found = emptyList(); return@LaunchedEffect }; delay(220); found = runCatching { API.obj("/api/social/find?q=" + API.enc(t))["people"].list.map { it.obj } }.getOrDefault(emptyList()) }
-    fun put(ok: String, path: String, method: String? = null, vararg p: Pair<String, Any?>) = go { note = act(path, jo(*p), method) ?: ok; Friends.load() }; fun set(vararg p: Pair<String, Any?>) = put("", "/api/social/profile", "PUT", *p)
+    fun put(ok: String, path: String, method: String? = null, vararg p: Pair<String, Any?>) = go { note = act(path, jo(*p), method) ?: ok; Friends.load() }
+        fun set(vararg p: Pair<String, Any?>) = put("", "/api/social/profile", "PUT", *p)
     Page("Friends") {
         item("off") { Offline("Friends and listening together need the internet.") }; val d = Friends.data; if (d == null) { item("wait") { Waiting(Friends.error) { go { Friends.load() } } }; return@Page }; val me = d["me"].obj; val friends = Friends.list
         item("me") { Box { ProfileTop(me, me["username"].str, Modifier.tap("See my profile") { P.sheet = Sheet.Profile(me["username"].str) }); Row(Modifier.align(Alignment.TopEnd).padding(12.dp).height(36.dp).clip(CircleShape).background(hex(0xf6ebdf)).tap("Customize") { Nav.full("ProfileEdit") }.padding(horizontal = 14.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) { Ic(Icons.Rounded.Brush, 16, hex(0x2a0f1c)); T("Customize", 13, X, hex(0x2a0f1c)) } } }

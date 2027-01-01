@@ -242,6 +242,7 @@ val JsonElement?.int: Int get() = num.let { if (it.isFinite()) it.toLong().coerc
 val JsonElement?.yes: Boolean get() = (this as? JsonPrimitive)?.let { it.booleanOrNull ?: ((it.doubleOrNull ?: 0.0) > 0) } ?: false
 val JsonElement?.list: List<JsonElement> get() = (this as? JsonArray) ?: emptyList()
 val JsonElement?.obj: JsonObject get() = (this as? JsonObject) ?: JsonObject(emptyMap())
+operator fun JsonObject?.get(k: String): JsonElement? = this?.get(k)
 fun j(v: Any?): JsonElement = when (v) {
     null -> JsonNull; is JsonElement -> v; is String -> JsonPrimitive(v); is Boolean -> JsonPrimitive(v); is Number -> JsonPrimitive(v)
     is Map<*, *> -> JsonObject(v.entries.associate { it.key.toString() to j(it.value) }); is Iterable<*> -> JsonArray(v.map { j(it) }); else -> JsonPrimitive(v.toString())

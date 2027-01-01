@@ -337,7 +337,8 @@ object MyMusic {
     }
     suspend fun twins(id: String): List<String> {
         val me = byId[id] ?: return listOf(id); val same = LyricFix.model(lyrics(id)) ?: return listOf(id)
-        fun key(i: Item) = Song.key(Song.baseTitle(i.title)) + "|" + Song.key(i.artist); val k = key(me)
+        fun key(i: Item) = Song.key(Song.baseTitle(i.title)) + "|" + Song.key(i.artist)
+        val k = key(me)
         return listOf(id) + saved.items.filter { it.id != id && it.lyrics && key(it) == k && LyricFix.model(lyrics(it.id))?.let { m -> LyricFix.alike(m, same) } == true }.map { it.id }
     }
     /** null = remove. The file you once added stays where it is */

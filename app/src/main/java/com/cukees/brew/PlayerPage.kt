@@ -184,7 +184,7 @@ private class Inked(l: Line, i: Int) {
 /** the line being sung, filled letter by letter with the song */
 @Composable private fun Sung(i: Inked, sz: Float, off: Double) { var t by remember { mutableDoubleStateOf(P.precise - off) }; LaunchedEffect(off) { while (true) withFrameNanos { t = P.precise - off } }; Lit(i, sz, true, false, false, t) }
 fun share(t: String) { app.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-fun shareFile(f: java.io.File, type: String) { val u = androidx.core.content.FileProvider.getUriForFile(app, "com.cukees.brew.files", f); app.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType(type).putExtra(Intent.EXTRA_STREAM, u).setClipData(android.content.ClipData.newRawUri(null, u)).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)) }
+fun shareFile(f: java.io.File, type: String) { val u = androidx.core.content.FileProvider.getUriForFile(app, "com.cukees.brew.files", f); app.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType(type).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).apply { clipData = android.content.ClipData.newRawUri(null, u) }, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)) }
 
 /** music videos you linked on this phone */
 object Videos { var rev by mutableIntStateOf(0); private val dir by lazy { java.io.File(app.filesDir, "videos").also { it.mkdirs() } }; fun file(id: String): java.io.File? { rev; return java.io.File(dir, BrewFiles.safe(id) + ".mp4").takeIf { it.exists() } }

@@ -82,7 +82,8 @@ object Together {
         val on = (o["wish"] as? JsonPrimitive)?.booleanOrNull ?: return; knowsWishes = true
         val l = o["wishes"].list.mapNotNull { w -> val x = w.obj; val f = x["fp"].strOrNull ?: return@mapNotNull null; Wish(f, x["title"].str, x["artist"].str, x["by"].str, x["votes"].int, x["mine"].yes, (x["have"] as? JsonPrimitive)?.booleanOrNull) }; wishes = l; canWish = on
         if (!host || otherDevice || wishBusy || !(on || !wishAsked)) return
-        fun have(w: Wish) = my(nk(w.title) + "|" + nk(w.artist)); val cur = o["song"].obj["fp"].str; val ask = LinkedHashMap<String, Any?>(); val new = l.filter { it.have == null }
+        fun have(w: Wish) = my(nk(w.title) + "|" + nk(w.artist))
+        val cur = o["song"].obj["fp"].str; val ask = LinkedHashMap<String, Any?>(); val new = l.filter { it.have == null }
         if (new.isNotEmpty()) { ask["have"] = new.filter { have(it) != null }.map { it.id }; ask["no"] = new.filter { have(it) == null }.map { it.id } }; if (cur.isNotEmpty() && l.any { it.id == cur }) ask["done"] = cur
         val next = P.queue.drop(P.index + 1).take(4); val sig = "$cur|${next.isEmpty()}"; if (next.isNotEmpty() && sig != wishSig) { wishSig = sig; ask["offer"] = next.map { jo("title" to it.title, "artist" to it.artist) } }
         if (ask.isNotEmpty()) { wishBusy = true; wishAsked = true; go { try { sendWish(j(ask) as JsonObject) } finally { wishBusy = false } } }

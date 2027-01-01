@@ -27,7 +27,8 @@ object Mixes {
     fun cards(): List<Card> {
         if (P.songs.size < 8) return emptyList(); val l = P.mains(P.songs); val month = now() - 30 * 86_400_000.0
         fun c(id: String, n: String, t: List<Song>) = if (t.size < 4) null else Card("auto:$id", n, count(minOf(50, t.size), "song"), t.take(50))
-        fun n(s: Song) = P.plays[s.id] ?: 0; fun at(s: Song) = P.recent[s.id] ?: 0.0
+        fun n(s: Song) = P.plays[s.id] ?: 0
+        fun at(s: Song) = P.recent[s.id] ?: 0.0
         return listOfNotNull(c("top", "Most played", l.filter { n(it) > 1 }.sortedWith(compareByDescending<Song> { n(it) }.thenByDescending { at(it) })),
             c("forgotten", "Forgotten favourites", l.filter { (it.id in P.likes || n(it) >= 5) && at(it) < month }.sortedBy { at(it) }),
             c("new", "Recently added", l.sortedByDescending { it.addedAt ?: 0.0 }), c("never", "Not played yet", l.filter { n(it) == 0 }))
