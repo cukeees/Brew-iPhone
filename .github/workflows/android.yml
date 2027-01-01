@@ -20,6 +20,11 @@ jobs:
           gradle --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest > build.log 2>&1 || true
           grep -E "^e: |error:|FAILED|Caused by|Could not|went wrong|AssertionError|ComparisonFailure|Exception" build.log | head -${LINES_MAX:-220} || true
           test -f app/build/outputs/apk/debug/app-debug.apk && ! grep -q "FAILED" build.log
+      - name: Look into the live sound library
+        if: contains(github.event.head_commit.message, '[javap]')
+        run: |
+          a=$(find ~/.gradle -name 'android-125*.aar' | head -1); mkdir x; cd x; unzip -q $a
+          javap -p -c -cp classes.jar 'org.webrtc.audio.WebRtcAudioRecord$AudioRecordThread' | tail -130
       - name: Release build
         if: contains(github.event.head_commit.message, '[release]')
         run: |
@@ -34,7 +39,7 @@ jobs:
         with: { name: apk, path: "app/build/outputs/apk/**/*.apk", retention-days: 14 }
   walk:
     needs: build
-    if: contains(github.event.head_commit.message, '[walk]')
+    if: contains(github.event.head_commit.message, '[walk]') || contains(github.event.head_commit.message, '[live]')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -62,13 +67,13 @@ jobs:
           profile: ${{ matrix.profile }}
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: bash .github/walk.sh ${{ matrix.who }}
+          script: bash .github/walk.sh ${{ matrix.who }} "${{ contains(github.event.head_commit.message, '[live]') && 'live' || 'walk live' }}"
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.name }}", path: shots, retention-days: 14 }
   pictures:
     needs: walk
-    if: always() && contains(github.event.head_commit.message, '[walk]')
+    if: always() && (contains(github.event.head_commit.message, '[walk]') || contains(github.event.head_commit.message, '[live]'))
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
@@ -86,6 +91,6 @@ jobs:
           if __name__=='__main__':
               with ThreadPoolExecutor() as e: list(e.map(f,glob.glob('**/*.png',recursive=True)))
           "
-          find . -name log.txt -exec sh -c 'grep -E "brew|Brew|AndroidRuntime|FATAL|System.err|TestRunner" "$1" | tail -6000 > "$1.s"; mv "$1.s" "$1"' _ {} \;
+          find . -name log.txt -exec sh -c 'grep -iE "brew|rtc|libc  |DEBUG  |AndroidRuntime|FATAL|System.err|TestRunner" "$1" | tail -6000 > "$1.s"; mv "$1.s" "$1"' _ {} \;
           git init -q -b screens-android; git add -A; git -c user.name=cookie -c user.email=bear@cukees.com commit -qm "Pictures of ${{ github.sha }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screens-android

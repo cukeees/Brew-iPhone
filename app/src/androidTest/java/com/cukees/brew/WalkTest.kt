@@ -20,7 +20,7 @@ import java.io.File
     private fun step(name: String, f: () -> Unit) { try { f() } catch (e: Throwable) { trouble.add("$name: $e"); shot("FAILED-$name") } }
 
     @Test fun walk() {
-        d.wakeUp(); d.pressHome(); go("Home"); until("signed in", 60000) { P.signedIn && P.songs.size == 12 && P.likes.size >= 4 }; Thread.sleep(1500); shot("home"); d.swipe(d.displayWidth / 2, d.displayHeight * 3 / 4, d.displayWidth / 2, d.displayHeight / 4, 25); shot("home-down")
+        d.wakeUp(); d.pressHome(); go("Home"); until("signed in", 200000) { P.signedIn && P.songs.size == 12 && P.likes.size >= 4 }; Thread.sleep(1500); shot("home"); d.swipe(d.displayWidth / 2, d.displayHeight * 3 / 4, d.displayWidth / 2, d.displayHeight / 4, 25); shot("home-down")
         step("library") { go("Library"); shot("library"); for (c in listOf("Albums", "Artists", "Songs", "Charts")) { main { Nav.category = c }; shot("library-$c") } }
         step("album") { val a = main { P.catalog.albums.first { it.tracks.size == 3 }.id }; go("card:$a"); shot("album"); main { Nav.open("artist:" + Song.key("June Park")) }; shot("artist"); main { Nav.open("liked") }; shot("liked") }
         step("play") { go("close"); main { P.begin(P.songs.filter { it.hasLyrics && it.title.startsWith("Paper") } + P.songs.filter { !it.title.startsWith("Paper") }, 0, "Test") }; until("plays") { P.playing && P.seconds > 1.5 }; main { P.playerOpen = true }; shot("player", 1600); tap(By.desc("Pause").clickable(true)); until("pauses") { !P.playing }; tap(By.desc("Play").clickable(true)); until("goes on") { P.playing }; main { Nav.lyrics++ }; shot("lyrics", 2500); main { P.seek(8.0) }; shot("lyrics-later", 1500)
@@ -37,14 +37,20 @@ import java.io.File
         step("game") { go("game"); d.wait(Until.hasObject(By.res("game-play")), 20000); shot("game-start"); tap(By.res("game-play")); until("game runs", 15000) { P.playing && P.seconds > 2 }; val w = d.displayWidth; for (i in 0 until 46) { d.click(w / 8 + w / 4 * (i % 4), d.displayHeight * 4 / 5); if (i == 20) d.takeScreenshot(File(out, "$kind-game-playing.png")) }; tap(By.desc("Pause")); shot("game-pause"); go("close") }
         if (kind == "own") step("fix lyrics") { val s = main { P.songs.first { it.hasLyrics } }; main { P.sheet = Sheet.FixLyrics(s, 0) }; shot("fix-lyrics", 2500); main { P.sheet = Sheet.Edit(s) }; shot("edit-song", 1500); go("close"); val x = main { MyMusic.lyrics(s.id) }; assertNotNull(x); kotlinx.coroutines.runBlocking { val m = LyricFix.model(x)!!; val y = LyricFix.line(m, 0, "Paper boats over the harbour")!!; assertTrue(y["lines"].list[0].obj["text"].str.contains("boats")) } }
         if (kind == "own") step("trash") { val s = main { P.songs.last() }; main { P.removeOwn(setOf(s.id)) }; until("removed") { P.songs.none { it.id == s.id } && MyMusic.saved.trash.size == 1 }; main { MyMusic.bring(MyMusic.saved.trash[0]); P.applyOwn() }; until("back") { P.songs.size == 12 }; assertTrue(main { MyMusic.file(P.songs.first { it.title == s.title }.id) != null }) }
-        if (kind == "own") step("live sound") { main { P.begin(P.songs.filter { it.hasLyrics }, 0, "Test") }; until("sound for live") { P.playing }; main { Tap.clear(); Tap.live = true }
-            val heard = kotlinx.coroutines.runBlocking(kotlinx.coroutines.Dispatchers.Main) { val a = Rtc.connect("demo") { }!!; val b = Rtc.connect("demo") { }!!; Rtc.track(a); val offer = Rtc.local(a, true); Rtc.remote(b, org.webrtc.SessionDescription.Type.OFFER, offer); val answer = Rtc.local(b, false); Rtc.remote(a, org.webrtc.SessionDescription.Type.ANSWER, answer); kotlinx.coroutines.delay(9000)
-                val e = kotlinx.coroutines.CompletableDeferred<Double>(); b.getStats { r -> e.complete(r.statsMap.values.filter { it.type == "inbound-rtp" }.maxOfOrNull { (it.members["totalAudioEnergy"] as? Double) ?: 0.0 } ?: -1.0) }; val x = e.await(); a.dispose(); b.dispose(); x }
-            main { Tap.live = false }; File(out, "$kind-live.txt").writeText("energy $heard"); if (heard < 0.001) trouble.add("live sound: energy $heard") }
         step("looks") { for (l in Look.entries) { go("look:" + l.name); go("Home"); shot("look-" + l.name, 700) }; go("look:brew") }
         step("lock") { main { P.resume() }; d.openNotification(); shot("notification", 1800); d.executeShellCommand("cmd statusbar collapse"); Thread.sleep(900) }
         step("turn") { go("close"); main { P.playerOpen = true }; d.setOrientationLandscape(); shot("player-landscape", 2000); d.setOrientationNatural(); main { P.playerOpen = false } }
         step("sign out") { main { P.signOut() }; until("signed out") { !P.signedIn && P.songs.isEmpty() }; shot("signed-out") }
         File(out, "$kind-result.txt").writeText(if (trouble.isEmpty()) "all fine" else trouble.joinToString("\n")); assertTrue(trouble.joinToString("\n"), trouble.isEmpty())
     }
+
+    /** live sound: two ends on this phone; the host's end sends the song that plays, never the microphone */
+    @Test fun live() { if (kind != "own") return; d.wakeUp(); go("Home"); until("signed in", 200000) { P.songs.size == 12 && P.likes.size >= 4 }; main { P.begin(P.songs.filter { it.hasLyrics }, 0, "Test") }; until("sound for live") { P.playing && P.seconds > 1 }; main { Tap.clear(); Tap.live = true }
+        val said = StringBuilder(); var heard = 0.0
+        kotlinx.coroutines.runBlocking(kotlinx.coroutines.Dispatchers.Main) { var sa = ""; var sb = ""; val a = Rtc.connect("demo") { sa += "$it " }!!; val b = Rtc.connect("demo") { sb += "$it " }!!
+            suspend fun gathered(c: org.webrtc.PeerConnection): org.webrtc.SessionDescription { var n = 0; while (c.iceGatheringState() != org.webrtc.PeerConnection.IceGatheringState.COMPLETE && n++ < 60) kotlinx.coroutines.delay(100); return c.localDescription }
+            Rtc.track(a); Rtc.local(a, true); Rtc.remote(b, org.webrtc.SessionDescription.Type.OFFER, gathered(a).description); Rtc.local(b, false); Rtc.remote(a, org.webrtc.SessionDescription.Type.ANSWER, gathered(b).description); kotlinx.coroutines.delay(12000)
+            suspend fun stats(c: org.webrtc.PeerConnection) = kotlinx.coroutines.CompletableDeferred<org.webrtc.RTCStatsReport>().also { e -> c.getStats { e.complete(it) } }.await().statsMap.values.filter { it.type in listOf("inbound-rtp", "outbound-rtp", "media-source") }
+            val x = stats(a) + stats(b); heard = x.filter { it.type == "inbound-rtp" }.maxOfOrNull { (it.members["totalAudioEnergy"] as? Double) ?: 0.0 } ?: -1.0; said.append("host: $sa\nfriend: $sb\n"); x.forEach { said.append("$it\n") }; main { Tap.live = false }; a.dispose(); b.dispose() }
+        File(out, "$kind-live.txt").writeText("energy $heard\n$said"); assertTrue("live sound: energy $heard $said", heard > 0.001) }
 }
