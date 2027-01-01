@@ -94,6 +94,7 @@ class MainActivity : ComponentActivity() {
             a == "brew.note" -> if (i.getStringExtra("t") == "duel") Duels.look() else if (i.getStringExtra("t") == "update") Nav.full("Update") else Nav.go("Friends")
             a == Intent.ACTION_VIEW && u?.scheme == "cukeesbrew" -> link(u)
             a == Intent.ACTION_VIEW && u?.host == "cukees.com" && u.pathSegments.firstOrNull() == "join" -> u.pathSegments.getOrNull(1)?.let { join(it) }
+            a == Intent.ACTION_VIEW && u?.host == "cukees.com" && u.pathSegments.firstOrNull() == "p" -> u.pathSegments.getOrNull(1)?.let { id -> ready { SongLinks.open(id) } }
             a == Intent.ACTION_VIEW && u != null -> take(listOf(u))
             a == Intent.ACTION_SEND -> uri(i)?.let { take(listOf(it)) }
             a == Intent.ACTION_SEND_MULTIPLE -> (if (Build.VERSION.SDK_INT >= 33) i.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java) else @Suppress("DEPRECATION") i.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM))?.let { take(it) }
