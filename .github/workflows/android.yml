@@ -79,12 +79,12 @@ jobs:
           pip install -q pillow; cd out
           python3 -c "
           import glob,os
-          from concurrent.futures import ProcessPoolExecutor
+          from concurrent.futures import ThreadPoolExecutor
           from PIL import Image
           def f(p):
               im=Image.open(p).convert('RGB'); im.thumbnail((1000,1000)); im.save(p[:-3]+'jpg',quality=78); os.remove(p)
           if __name__=='__main__':
-              with ProcessPoolExecutor() as e: list(e.map(f,glob.glob('**/*.png',recursive=True)))
+              with ThreadPoolExecutor() as e: list(e.map(f,glob.glob('**/*.png',recursive=True)))
           "
           find . -name log.txt -exec sh -c 'grep -E "brew|Brew|AndroidRuntime|FATAL|System.err|TestRunner" "$1" | tail -6000 > "$1.s"; mv "$1.s" "$1"' _ {} \;
           git init -q -b screens-android; git add -A; git -c user.name=cookie -c user.email=bear@cukees.com commit -qm "Pictures of ${{ github.sha }}"

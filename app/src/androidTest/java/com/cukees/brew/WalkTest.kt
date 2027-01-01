@@ -15,7 +15,7 @@ import java.io.File
     private fun shot(name: String, wait: Long = 900) { Thread.sleep(wait); d.takeScreenshot(File(out, "%s-%02d-%s.png".format(kind, ++n, name))) }
     private fun go(where: String) { ins.targetContext.startActivity(Intent(Intent.ACTION_MAIN).setClassName(ins.targetContext, "com.cukees.brew.MainActivity").putExtra("demo", kind).putExtra("go", where).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)); Thread.sleep(700) }
     private fun <T> main(f: () -> T): T { var r: T? = null; ins.runOnMainSync { r = f() }; @Suppress("UNCHECKED_CAST") return r as T }
-    private fun until(what: String, ms: Long = 15000, f: () -> Boolean) { val end = System.currentTimeMillis() + ms; while (System.currentTimeMillis() < end) { if (main(f)) return; Thread.sleep(150) }; trouble.add(what); shot("TROUBLE") }
+    private fun until(what: String, ms: Long = 15000, f: () -> Boolean) { val end = System.currentTimeMillis() + ms; while (System.currentTimeMillis() < end) { if (main(f)) return; Thread.sleep(150) }; trouble.add(what + " [" + main { "in=${P.signedIn} songs=${P.songs.size} likes=${P.likes.size} playing=${P.playing} loaded=${P.loaded} at=${P.seconds} queue=${P.queue.size}/${P.index} now=${P.current?.title} msg=${P.message} work=${MyMusic.working} ${MyMusic.importing} err=${P.exo.playerError}" } + "]"); shot("TROUBLE") }
     private fun tap(s: BySelector, what: String = s.toString()): Boolean { val o = d.wait(Until.findObject(s), 6000); if (o == null) { trouble.add("not found: $what"); shot("MISSING"); return false }; o.click(); Thread.sleep(500); return true }
     private fun step(name: String, f: () -> Unit) { try { f() } catch (e: Throwable) { trouble.add("$name: $e"); shot("FAILED-$name") } }
 
