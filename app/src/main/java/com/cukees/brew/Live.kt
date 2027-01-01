@@ -14,7 +14,10 @@ import kotlin.coroutines.resumeWithException
 object Rtc {
     /** the library's recorder runs without a microphone: what it hands out is the song that plays */
     const val canHost = true
-    private val song = JavaAudioDeviceModule.AudioBufferCallback { b, _, ch, rate, n, at -> b.clear(); b.order(java.nio.ByteOrder.nativeOrder()); if (Tap.live && ch == 2 && rate == 48000) Tap.take(b, n / 4) else while (b.hasRemaining()) b.put(0); b.clear(); at }
+    private val song = JavaAudioDeviceModule.AudioBufferCallback { b, _, ch, rate, n, at -> b.clear(); b.order(java.nio.ByteOrder.nativeOrder()); if (Tap.live && ch == 2 && rate == 48000) Tap.take(b, n / 4) else while (b.hasRemaining()) b.put(0); b.clear(); pace(n * 1_000_000_000L / (rate * ch * 2L)); at }
+    /** without a microphone nothing slows the library's loop down: this keeps it at the speed of the sound. Otherwise it fills the memory within seconds */
+    private var due = 0L
+    private fun pace(ns: Long) { val t = System.nanoTime(); due = if (due == 0L || t - due > 200_000_000L || due - t > 200_000_000L) t + ns else due + ns; val w = due - t; if (w > 0) runCatching { Thread.sleep(w / 1_000_000, (w % 1_000_000).toInt()) } }
     private var made: PeerConnectionFactory? = null
     private val factory: PeerConnectionFactory get() = made ?: run {
         PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(app).createInitializationOptions())
