@@ -7,6 +7,7 @@ permissions: { contents: read }
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions: { contents: write }
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -23,12 +24,19 @@ jobs:
         if: contains(github.event.head_commit.message, '[javap]')
         run: |
           a=$(find ~/.gradle -name 'android-125*.aar' | head -1); mkdir x; cd x; unzip -q $a; ls -R jni | head -20
-          javap -p -cp classes.jar org.webrtc.audio.WebRtcAudioRecord org.webrtc.audio.JavaAudioDeviceModule 'org.webrtc.audio.JavaAudioDeviceModule$Builder'
-          javap -p -c -cp classes.jar org.webrtc.audio.WebRtcAudioRecord | grep -A60 'int initRecording' | head -150
+          javap -p -c -cp classes.jar 'org.webrtc.audio.WebRtcAudioRecord$AudioRecordThread' | head -220
+          javap -p -cp classes.jar 'org.webrtc.audio.JavaAudioDeviceModule$AudioBufferCallback'
+          javap -p -c -cp classes.jar org.webrtc.audio.WebRtcAudioRecord | grep -A130 'int initRecordingImpl'
       - name: Release build
         if: contains(github.event.head_commit.message, '[release]')
         run: |
           gradle --no-daemon assembleRelease > rel.log 2>&1 || { grep -E "^e: |error:|FAILED|R8|Missing|Caused by|went wrong" rel.log | head -60; exit 1; }
+      - name: Put the unsigned release on its own branch
+        if: contains(github.event.head_commit.message, '[release]')
+        run: |
+          mkdir r; cp app/build/outputs/apk/release/*.apk r/Brew-unsigned.apk; cp app/build/outputs/mapping/release/mapping.txt r/ || true; gzip r/mapping.txt || true; cd r; git init -q -b apk-android; git add -A
+          git -c user.name=cookie -c user.email=bear@cukees.com commit -qm "Unsigned release of ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk-android
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: "app/build/outputs/apk/**/*.apk", retention-days: 14 }
   walk:
@@ -65,3 +73,17 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.name }}", path: shots, retention-days: 14 }
+  pictures:
+    needs: walk
+    if: always() && contains(github.event.head_commit.message, '[walk]')
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: shots-*, path: out }
+      - name: Keep the pictures on their own branch
+        run: |
+          cd out; find . -name '*.png' | xargs -P 4 -I{} sh -c 'convert "{}" -resize 900x900 -quality 80 "$(dirname "{}")/$(basename "{}" .png).jpg" && rm "{}"'
+          find . -name log.txt -exec sh -c 'grep -E "brew|Brew|AndroidRuntime|FATAL|System.err|TestRunner" "$1" | tail -3000 > "$1.s"; mv "$1.s" "$1"' _ {} \;
+          git init -q -b screens-android; git add -A; git -c user.name=cookie -c user.email=bear@cukees.com commit -qm "Pictures of ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screens-android
