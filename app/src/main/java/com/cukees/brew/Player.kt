@@ -406,7 +406,7 @@ object P {
             return
         }
         Prefs.put("brewOwnAccount", null); own = false; username = m.username; art = l.art; accountId = m.id; name = m.name; guest = m.kind == "biscuit"; sample = m.sample; visitor = m.visit; owner = m.kind == "owner"
-        setSongs(l.tracks); recent = l.state.filter { it.last > 0 }.associate { it.id to it.last }; plays = l.state.associate { it.id to it.plays }; likedAt = l.state.associate { it.id to it.likedAt }
+        putSongs(l.tracks); recent = l.state.filter { it.last > 0 }.associate { it.id to it.last }; plays = l.state.associate { it.id to it.plays }; likedAt = l.state.associate { it.id to it.likedAt }
         mixes = inMyOrder(l.mixes); likes = l.state.filter { it.liked }.map { it.id }.toSet(); signedIn = true; Widgets.update()
     }
     private suspend fun openOwn(id: Int, n: String, u: String) {
@@ -414,7 +414,7 @@ object P {
         MyMusic.open(id); applyOwn(); signedIn = true; Widgets.update()
     }
     private var catalogJob: Job? = null
-    private fun setSongs(l: List<Song>) {
+    private fun putSongs(l: List<Song>) {
         songs = l; val first = catalog.lookup.isEmpty()
         if (first || l.size < 1500) { catalog = Catalog(l, art) { Pictures.key(it) }; fresh() }
         else { catalogJob?.cancel(); catalogJob = main.launch { val a = art; val c = withContext(Dispatchers.Default) { Catalog(l, a) { Pictures.key(it) } }; catalog = c; fresh() } }
@@ -423,7 +423,7 @@ object P {
     private fun fresh() { if (queue.isEmpty()) return; queue = queue.map { catalog.lookup[it.id] ?: it }; original = original.map { catalog.lookup[it.id] ?: it }; current?.let { c -> catalog.lookup[c.id]?.let { n -> if (n != c) { current = n; note() } } } }
     fun rebuild() { catalog = Catalog(songs, art) { Pictures.key(it) } }
     fun applyOwn() {
-        if (!own) return; val l = MyMusic.songs() + sharedSongs; if (l != songs) setSongs(l)
+        if (!own) return; val l = MyMusic.songs() + sharedSongs; if (l != songs) putSongs(l)
         val d = HashMap<String, Double>(); val c = HashMap<String, Int>(); val h = HashMap<String, Double>(); val k = HashSet<String>()
         for (s in songs) if (s.shared) { recent[s.id]?.let { d[s.id] = it }; plays[s.id]?.let { c[s.id] = it }; if (s.id in likes) { k.add(s.id); h[s.id] = likedAt[s.id] ?: 0.0 } }
             else { val m = MyMusic.mark(s.id); if (m.lp > 0) d[s.id] = m.lp; if (m.pc > 0) c[s.id] = m.pc; if (m.lk) { k.add(s.id); h[s.id] = m.la } }
