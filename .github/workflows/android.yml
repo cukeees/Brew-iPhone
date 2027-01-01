@@ -6,6 +6,7 @@ concurrency: { group: "android-${{ github.ref }}", cancel-in-progress: true }
 permissions: { contents: read }
 jobs:
   build:
+    if: "!contains(github.event.head_commit.message, '[site]')"
     runs-on: ubuntu-latest
     permissions: { contents: write }
     timeout-minutes: 40
@@ -92,9 +93,32 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-release", path: shots, retention-days: 14 }
+  site:
+    if: contains(github.event.head_commit.message, '[site]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - name: Get Brew from cukees.com
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: python3 .github/release.py site
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "shots-site", path: shots, retention-days: 14 }
   pictures:
-    needs: [walk, release]
-    if: always() && (contains(github.event.head_commit.message, '[walk]') || contains(github.event.head_commit.message, '[release]') || contains(github.event.head_commit.message, '[live]'))
+    needs: [walk, release, site]
+    if: always() && (contains(github.event.head_commit.message, '[walk]') || contains(github.event.head_commit.message, '[site]') || contains(github.event.head_commit.message, '[release]') || contains(github.event.head_commit.message, '[live]'))
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
