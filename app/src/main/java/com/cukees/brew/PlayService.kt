@@ -37,6 +37,16 @@ object Art {
     suspend fun bitmap(s: Song, size: Int): Bitmap? = bitmap(s.cover, size)
     suspend fun bitmap(cover: String?, size: Int): Bitmap? = withContext(IO) { for (m in listOfNotNull(model(cover, size > 240), model(cover, false)).distinct()) { val r = app.imageLoader.execute(ImageRequest.Builder(app).data(m).size(size).scale(Scale.FILL).allowHardware(false).build()); ((r as? SuccessResult)?.drawable as? android.graphics.drawable.BitmapDrawable)?.bitmap?.let { return@withContext it } }; null }
     fun soft(b: Bitmap): Bitmap = if (b.config == Bitmap.Config.HARDWARE) b.copy(Bitmap.Config.ARGB_8888, false) else b
+    /** a soft cloud of the cover's colours. Made here because Android's own blur does nothing on phones older than Android 12 */
+    fun cloud(src: Bitmap): Bitmap { val n = 192; val r = 19; val b = Bitmap.createScaledBitmap(Pics.fill(soft(src), 240, 240), n, n, true); var a = IntArray(n * n); b.getPixels(a, 0, n, 0, 0, n, n); val w = 2 * r + 1
+        repeat(6) { val o = IntArray(n * n)   // three rounds in each direction: the picture is turned every time
+            for (y in 0 until n) { var x0 = 0; var x1 = 0; var x2 = 0; fun at(i: Int) = a[y * n + i.coerceIn(0, n - 1)]
+                for (i in -r..r) { val c = at(i); x0 += c shr 16 and 255; x1 += c shr 8 and 255; x2 += c and 255 }
+                for (x in 0 until n) { o[x * n + y] = (255 shl 24) or (x0 / w shl 16) or (x1 / w shl 8) or (x2 / w); val p = at(x + r + 1); val q = at(x - r); x0 += (p shr 16 and 255) - (q shr 16 and 255); x1 += (p shr 8 and 255) - (q shr 8 and 255); x2 += (p and 255) - (q and 255) } }
+            a = o }
+        return Bitmap.createBitmap(a, n, n, Bitmap.Config.ARGB_8888) }
+    private object Cloud : coil.transform.Transformation { override val cacheKey = "cloud1"; override suspend fun transform(input: Bitmap, size: coil.size.Size) = cloud(input) }
+    fun clouds(cover: String?): ImageRequest? = model(cover, false)?.let { ImageRequest.Builder(app).data(it).size(240).scale(Scale.FILL).allowHardware(false).transformations(Cloud).crossfade(300).build() }
     val cup: Bitmap by lazy { val d = app.getDrawable(R.drawable.g_cup)!!; val b = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888); val c = android.graphics.Canvas(b); c.drawColor(0xFF3A2230.toInt()); d.setBounds(90, 90, 310, 310); d.draw(c); b }
     fun uri(s: Song): Uri = Uri.parse("content://com.cukees.brew.covers/c/" + Uri.encode(s.cover ?: "none"))
 }

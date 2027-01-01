@@ -31,7 +31,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
@@ -152,7 +151,7 @@ object Passkey {
 @Composable fun Sky(s: Song?, moving: Boolean) {
     val look = Look.now; val aura = P.aura; val amount = S.sky; val backdrop = S.backdrop; val quietly = S.calm || amount == "none" || amount == "off"
     Box(Modifier.fillMaxSize().background(look.roast)) {
-        if (backdrop && s?.cover != null) { val k = remember(s.cover) { Art.model(s.cover, false) }; AsyncImage(k, null, Modifier.fillMaxSize().graphicsLayer { scaleX = 1.3f; scaleY = 1.3f }.blur(60.dp), contentScale = ContentScale.Crop, alpha = 0.26f) }
+        if (backdrop && s?.cover != null) { val k = remember(s.cover) { Art.clouds(s.cover) }; AsyncImage(k, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alpha = 0.26f) }
         val a by animateColorAsState(aura?.color?.copy(0.24f) ?: look.rose.copy(0.10f), tween(850), label = "aura")
         Box(Modifier.fillMaxSize().drawBehind { drawRect(Brush.radialGradient(listOf(a, a.copy(a.alpha * 0.3f), Color.Transparent), Offset(size.width / 2, size.height), size.height * 0.62f)); drawRect(Brush.radialGradient(listOf(look.glow.copy(0.30f), Color.Transparent), Offset(size.width, 0f), size.width * 1.2f)) })
         if (!quietly) { var t by remember { mutableFloatStateOf(0f) }; var phase by remember { mutableFloatStateOf(0f) }
@@ -209,7 +208,7 @@ private val tabs get() = listOfNotNull("Home" to "home", "Search" to "search", i
 }
 @Composable private fun Mini(t: Song) { var dx by remember { mutableFloatStateOf(0f) }; var dy by remember { mutableFloatStateOf(0f) }
     Box(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 4.dp).fillMaxWidth().testTag("mini").clip(RoundedCornerShape(14.dp)).background(mocha).pointerInput(Unit) { detectDragGestures({ dx = 0f; dy = 0f }, { if (dy < -60 && abs(dy) > abs(dx)) P.playerOpen = true else if (dx < -110) P.next() else if (dx > 110) P.previous() }) { c, d -> c.consume(); dx += d.x; dy += d.y } }.tap("Open player") { P.playerOpen = true }) {
-        if (S.backdrop && t.cover != null) { val k = remember(t.cover) { Art.model(t.cover, false) }; AsyncImage(k, null, Modifier.matchParentSize().blur(26.dp), contentScale = ContentScale.Crop); Box(Modifier.matchParentSize().background(roast.copy(0.63f))) }
+        if (S.backdrop && t.cover != null) { val k = remember(t.cover) { Art.clouds(t.cover) }; AsyncImage(k, null, Modifier.matchParentSize(), contentScale = ContentScale.Crop); Box(Modifier.matchParentSize().background(roast.copy(0.63f))) }
         Row(Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically) { Cover(t, Modifier.size(46.dp)); Column(Modifier.weight(1f).padding(horizontal = 12.dp)) { SongTitle(t); T(t.artist, 13, FontWeightN, latte, lines = 1) }
             HeartBtn(t); if (Together.id == null || Together.host) IconBtn(if (P.playing) "Pause" else "Play", { P.toggle() }) { Glyph(if (P.playing) "pause" else "play", 24) } }
         Line(Modifier.align(Alignment.BottomCenter).padding(horizontal = 12.dp).padding(bottom = 2.dp)) } }
