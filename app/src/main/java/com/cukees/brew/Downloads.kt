@@ -123,7 +123,8 @@ object Pictures {
     /** playlists, and the owner's artists: the picture goes to cukees.com too, so the computer and the website show it */
     private suspend fun share(card: String, k: String) {
         if (P.own || P.guest || P.sample || P.visitor) return; val mix = card.startsWith("mix:"); if (!mix && !(card.startsWith("artist:") && P.owner)) return; val cid = k.drop(4).take(20); val id = card.substringAfter(':')
-        runCatching { val (full, small) = withContext(IO) { val b = Pics.decode(file(k)!!.readBytes(), 900)!!; fun jpg(n: Int) = java.io.ByteArrayOutputStream().also { Pics.fill(b, n, n).compress(android.graphics.Bitmap.CompressFormat.JPEG, 86, it) }.toByteArray(); jpg(minOf(900, b.width, b.height).coerceAtLeast(160)) to jpg(160) }
+        runCatching { val (full, small) = withContext(IO) { val b = Pics.decode(file(k)!!.readBytes(), 900)!!; fun jpg(n: Int) = java.io.ByteArrayOutputStream().also { Pics.fill(b, n, n).compress(android.graphics.Bitmap.CompressFormat.JPEG, 86, it) }.toByteArray()
+                jpg(minOf(900, b.width, b.height).coerceAtLeast(160)) to jpg(160) }
             API.upload("/api/up/c/$cid", full, "image/jpeg", method = "PUT"); API.upload("/api/up/c/$cid.t", small, "image/jpeg", method = "PUT")
             if (mix) { API.call("/api/playlists/$id", jo("cover" to cid), "PUT"); P.pictured(id, cid) } else API.call("/api/artists/" + Uri.encode(id), jo("merge" to true, "data" to jo("id" to id, "name" to (P.catalog.artists.firstOrNull { it.id == card }?.name ?: id), "avatarId" to cid)), "PUT")
         }.onFailure { e -> if (e is CancellationException) throw e; P.say("The picture is on this phone. It couldn't reach cukees.com.") }
