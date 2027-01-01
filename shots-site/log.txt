@@ -1,0 +1,364 @@
+I/SdkSandboxManager(  521): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.cukees.brew, mAppProcessToken='null'}
+V/SplashScreenExceptionList(  521): SplashScreen checking exception for package com.cukees.brew (target sdk:35) -> false
+I/ActivityTaskManager(  521): START u0 {flg=0x10000000 cmp=com.cukees.brew/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+V/WindowManagerShell(  837): Transition requested: android.os.BinderProxy@2149d2 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.cukees.brew/.MainActivity } baseActivity=ComponentInfo{com.cukees.brew/com.cukees.brew.MainActivity} topActivity=ComponentInfo{com.cukees.brew/com.cukees.brew.MainActivity} origActivity=null realActivity=ComponentInfo{com.cukees.brew/com.cukees.brew.MainActivity} numActivities=1 lastActiveTime=49942 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d169aa3} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{2cfb1a0 com.cukees.brew.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+I/SafetyLabelChangedBroadcastReceiver(  838): received broadcast packageName: com.cukees.brew, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.NowWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.LyricsWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.RecentWidget} won't be persisted.
+I/org.webrtc.Logging( 2128): vclib: readChipset: ro.chipname=null
+I/org.webrtc.Logging( 2128): vclib: readChipset: ro.chipset.model=null
+I/org.webrtc.Logging( 2128): vclib: readChipset: ro.board.platform=null
+I/org.webrtc.Logging( 2128): vclib: readChipset: Couldn't determine from system props. Checking /proc/cpuinfo.
+I/org.webrtc.Logging( 2128): vclib: readChipset: No Hardware line had a valid chipset.
+W/org.webrtc.Logging( 2128): vclib: Unknown chipset!
+I/ActivityManager(  521): Start proc 3272:com.cukees.brew/u0a192 for next-top-activity {com.cukees.brew/com.cukees.brew.MainActivity}
+V/WindowManager(  521): Sent Transition #7 createdAt=01-01 13:00:10.531 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.cukees.brew/.MainActivity } baseActivity=ComponentInfo{com.cukees.brew/com.cukees.brew.MainActivity} topActivity=ComponentInfo{com.cukees.brew/com.cukees.brew.MainActivity} origActivity=null realActivity=ComponentInfo{com.cukees.brew/com.cukees.brew.MainActivity} numActivities=1 lastActiveTime=49942 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{9e47f96 Task{11b83c0 #8 type=standard A=10192:com.cukees.brew}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{92e3717 com.cukees.brew.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+V/WindowManager(  521):     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9e47f96 Task{11b83c0 #8 type=standard A=10192:com.cukees.brew}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x4ad20ca sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{40a704 Task{b292305 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xd51a0d8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+I/com.cukees.brew( 3272): Using CollectorTypeCC GC.
+W/com.cukees.brew( 3272): Unexpected CPU variant for x86: x86_64.
+W/com.cukees.brew( 3272): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+E/com.cukees.brew( 3272): Not starting debugger since process cannot load the jdwp agent.
+D/nativeloader( 3272): Configuring clns-6 for other apk /data/app/~~Honkti4IfSdGrd2s60xPMQ==/com.cukees.brew-lMJRnTqwg_7qwdMhwOgqkg==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~Honkti4IfSdGrd2s60xPMQ==/com.cukees.brew-lMJRnTqwg_7qwdMhwOgqkg==/lib/x86_64:/data/app/~~Honkti4IfSdGrd2s60xPMQ==/com.cukees.brew-lMJRnTqwg_7qwdMhwOgqkg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.cukees.brew
+D/SystemServerTimingAsync(  521): ssm.onUnlockedUser-0_com.android.server.pm.ShortcutService$Lifecycle
+V/SystemServerTimingAsync(  521): ssm.onUnlockedUser-0_com.android.server.pm.ShortcutService$Lifecycle took to complete: 0ms
+V/GraphicsEnvironment( 3272): ANGLE GameManagerService for com.cukees.brew: false
+V/GraphicsEnvironment( 3272): com.cukees.brew is not listed in per-application setting
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.NowWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.LyricsWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.RecentWidget} won't be persisted.
+D/CarrierSvcBindHelper( 1044): onPackageAdded: com.cukees.brew
+D/ImsResolver( 1044): maybeAddedImsService, packageName: com.cukees.brew
+E/JobScheduler.JobStatus(  521): App com.cukees.brew became active but still in NEVER bucket
+D/ConnectivityService(  521): requestNetwork for uid/pid:10192/3272 activeRequest: null callbackRequest: 85 [NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.cukees.brew UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+D/WifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.cukees.brew UnderlyingNetworks: Null] ]
+D/UntrustedWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.cukees.brew UnderlyingNetworks: Null] ]
+D/OemPaidWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.cukees.brew UnderlyingNetworks: Null] ]
+D/MultiInternetWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.cukees.brew UnderlyingNetworks: Null] ]
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.NowWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.LyricsWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.RecentWidget} won't be persisted.
+D/CoreBackPreview(  521): Window{f0cf9e0 u0 com.cukees.brew/com.cukees.brew.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1a298a4, mPriority=-1, mIsAnimationCallback=false}
+D/CarrierSvcBindHelper( 1044): onPackageModified: com.cukees.brew
+D/ImsResolver( 1044): maybeAddedImsService, packageName: com.cukees.brew
+I/SuperpacksForegroundTaskService( 1540): SuperpacksForegroundTaskService.onStartCommand():41 SuperpacksForegroundTaskService.onStartCommand(): 1
+I/ActivityTaskManager(  521): Displayed com.cukees.brew/.MainActivity for user 0: +5s53ms
+I/DialerShortcutsJobScheduler( 2837): com.android.dialer.shortcuts.ShortcutsJobScheduler.schedule:49 schedule
+I/DialerShortcutsJobScheduler( 2837): com.android.dialer.shortcuts.ShortcutsJobScheduler.schedule:57 job already scheduled.
+I/DialerRestartCompletedReceiver( 2837): com.android.dialer.businessvoice.verifiedcall.impl.registration.RestartCompletedReceiver.lambda$enqueueWorker$2:116 Enqueued worker: CONSTELLATION_SYNC
+W/InputManager-JNI(  521): Input channel object '1cfa133 Splash Screen com.cukees.brew (client)' was disposed without first being removed with the input manager!
+D/WM-WorkerWrapper( 3272): Starting work for com.cukees.brew.NewsWork
+I/ImeTracker(  521): com.cukees.brew:9dceedec: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+I/ImeTracker(  521): com.cukees.brew:9dceedec: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1540): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.cukees.brew fieldId=0 fieldName=null extras=null}, false)
+I/WM-WorkerWrapper( 3272): Worker result SUCCESS for Work [ id=9a266c26-b413-4b15-bcb8-9d05f2f50a40, tags={ com.cukees.brew.NewsWork } ]
+D/CarrierSvcBindHelper( 1044): onPackageModified: com.cukees.brew
+D/SystemServerTimingAsync(  521): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.ShortcutService$Lifecycle
+V/SystemServerTimingAsync(  521): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.ShortcutService$Lifecycle took to complete: 0ms
+E/JobScheduler.JobStatus(  521): App com.cukees.brew became active but still in NEVER bucket
+W/system_server(  521): Long monitor contention with owner android.bg (550) at void com.android.server.pm.ShortcutService.saveUser(int)(ShortcutService.java:1096) waiters=0 in java.util.List com.android.server.pm.ShortcutService$LocalService.getShortcuts(int, java.lang.String, long, java.lang.String, java.util.List, java.util.List, android.content.ComponentName, int, int, int, int) for 3.759s
+W/system_server(  521): Long monitor contention with owner android.bg (550) at void com.android.server.pm.ShortcutService.saveUser(int)(ShortcutService.java:1096) waiters=1 in boolean com.android.server.pm.ShortcutService.hasShortcutHostPermissionInner(java.lang.String, int) for 2.563s
+W/system_server(  521): Long monitor contention with owner android.bg (550) at void com.android.server.pm.ShortcutService.saveUser(int)(ShortcutService.java:1096) waiters=2 in java.util.List com.android.server.pm.ShortcutService$LocalService.getShortcuts(int, java.lang.String, long, java.lang.String, java.util.List, java.util.List, android.content.ComponentName, int, int, int, int) for 1.314s
+D/ImsResolver( 1044): maybeAddedImsService, packageName: com.cukees.brew
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.NowWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.LyricsWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.RecentWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.NowWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.LyricsWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.RecentWidget} won't be persisted.
+D/ProfileInstaller( 3272): Installing profile for com.cukees.brew
+D/DynamicSystemInstallationService( 3742): onStartCommand(): action=android.os.image.action.NOTIFY_IF_IN_USE
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.NowWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.LyricsWidget} won't be persisted.
+D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.cukees.brew/com.cukees.brew.RecentWidget} won't be persisted.
+I/IntentFilterIntentOp( 1464): Verifying IntentFilter. verificationId:5 scheme:"https" hosts:"cukees.com" package:"com.cukees.brew". [CONTEXT service_id=244 ]
+D/AndroidRuntime( 3792): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 3792): Using default boot image
+I/AndroidRuntime( 3792): Leaving lock profiling enabled
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+I/AiAiEcho( 1631): AppFetcherImplV2 updateApps package:[com.cukees.brew], userId:[0], reason:[package is added.].
+I/com.cukees.brew( 3272): Background concurrent copying GC freed 121608(3820KB) AllocSpace objects, 10(420KB) LOS objects, 49% free, 5341KB/10MB, paused 33us,14us total 997.017ms
+W/system_server(  521): Long monitor contention with owner android.bg (550) at com.android.internal.infra.AndroidFuture com.android.server.pm.ShortcutPackage.fromAppSearch()(ShortcutPackage.java:2675) waiters=0 in void com.android.server.pm.ShortcutPackage.forEachShortcutStopWhen(java.util.function.Function) for 224ms
+W/libc    ( 3792): Access denied finding property "ro.product.name_for_attestation"
+W/libc    ( 3792): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 3792): Access denied finding property "ro.product.model_for_attestation"
+D/AndroidRuntime( 3792): Calling main entry com.android.commands.uiautomator.Launcher
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+I/Nearby  ( 1464): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+D/AndroidRuntime( 3792): Shutting down VM
+I/AiAiEcho( 1631): AppFetcherImpl onPackageChanged com.cukees.brew.
+I/AiAiEcho( 1631): AppIndexer Package:[com.cukees.brew] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1631): AppFetcherImplV2 updateApps package:[com.cukees.brew], userId:[0], reason:[package is updated.].
+W/libc    ( 1464): Access denied finding property "ro.hardware.chipname"
+D/AndroidRuntime( 3988): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 3988): Using default boot image
+I/AndroidRuntime( 3988): Leaving lock profiling enabled
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+W/libc    ( 3988): Access denied finding property "ro.product.name_for_attestation"
+W/libc    ( 3988): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 3988): Access denied finding property "ro.product.model_for_attestation"
+D/AndroidRuntime( 3988): Calling main entry com.android.commands.uiautomator.Launcher
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+I/AiAiEcho( 1631): AppFetcherImpl onPackageChanged com.cukees.brew.
+I/AiAiEcho( 1631): AppIndexer Package:[com.cukees.brew] UserProfile:[0] Enabled:[true].
+I/AiAiEcho( 1631): AppFetcherImplV2 updateApps package:[com.cukees.brew], userId:[0], reason:[package is updated.].
+D/AndroidRuntime( 3988): Shutting down VM
+I/org.webrtc.Logging( 4064): CrashStartupListener: Checking conference crashes for 0 account(s).
+I/org.webrtc.Logging( 4064): EffectsMiniBenchmarkWorkerFactory: Received worker class com.google.android.libraries.hub.workmanager.HubListenableWorker
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+W/SnapshotHandler( 1750): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+D/AndroidRuntime( 4254): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 4254): Using default boot image
+I/AndroidRuntime( 4254): Leaving lock profiling enabled
+W/SnapshotHandler( 1750): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/libc    ( 4254): Access denied finding property "ro.product.name_for_attestation"
+W/libc    ( 4254): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 4254): Access denied finding property "ro.product.model_for_attestation"
+D/AndroidRuntime( 4254): Calling main entry com.android.commands.uiautomator.Launcher
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+I/TransportConnection(  521): D2dTransportService#3: Notifying [TransportManager.registerTransport()] transport = BackupTransportClient
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+D/AndroidRuntime( 4254): Shutting down VM
+W/libc    ( 1047): Access denied finding property "ro.vendor.aware_available"
+D/PrefCtrlListHelper( 1047): Could not find Context-only controller for pref: com.android.settings.accessibility.AccessibilityShortcutPreferenceController
+W/libc    ( 1047): Access denied finding property "ro.vendor.aware_available"
+W/libc    ( 1047): Access denied finding property "ro.vendor.aware_available"
+W/libc    ( 1047): Access denied finding property "ro.vendor.aware_available"
+D/AndroidRuntime( 4413): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 4413): Using default boot image
+I/AndroidRuntime( 4413): Leaving lock profiling enabled
+W/libc    ( 4413): Access denied finding property "ro.product.name_for_attestation"
+W/libc    ( 4413): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 4413): Access denied finding property "ro.product.model_for_attestation"
+D/AndroidRuntime( 4413): Calling main entry com.android.commands.uiautomator.Launcher
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+W/FileUtils(  521): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+W/libc    ( 1047): Access denied finding property "ro.vendor.aware_available"
+W/libc    ( 1047): Access denied finding property "ro.vendor.aware_available"
+D/AndroidRuntime( 4413): Shutting down VM
+W/libc    ( 1047): Access denied finding property "ro.vendor.aware_available"
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+I/BlockstoreStorage( 1464): Clearing Blockstore Data for package com.cukees.brew [CONTEXT service_id=258 ]
+I/Nearby  ( 4510): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+D/AndroidRuntime( 4662): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 4662): Using default boot image
+I/AndroidRuntime( 4662): Leaving lock profiling enabled
+W/libc    ( 4662): Access denied finding property "ro.product.name_for_attestation"
+W/libc    ( 4662): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 4662): Access denied finding property "ro.product.model_for_attestation"
+D/AndroidRuntime( 4662): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4662): Shutting down VM
+I/ShortcutBadger( 4487): Checking if platform supports badge counters, attempt 1/3.
+I/ShortcutBadger( 4487): Checking if platform supports badge counters, attempt 2/3.
+I/ShortcutBadger( 4487): Checking if platform supports badge counters, attempt 3/3.
+W/ShortcutBadger( 4487): Badge counter seems not supported in this platform: unable to resolve intent: Intent { act=android.intent.action.BADGE_COUNT_UPDATE (has extras) }
+I/com.cukees.brew( 3272): Background young concurrent copying GC freed 149218(3840KB) AllocSpace objects, 4(208KB) LOS objects, 31% free, 7320KB/10MB, paused 1.164ms,14us total 104.245ms
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+I/com.cukees.brew( 3272): NativeAlloc concurrent copying GC freed 14290(1045KB) AllocSpace objects, 8(160KB) LOS objects, 49% free, 7043KB/13MB, paused 18us,7us total 226.357ms
+D/AndroidRuntime( 4734): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 4734): Using default boot image
+I/AndroidRuntime( 4734): Leaving lock profiling enabled
+I/Nearby  ( 1464): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+W/libc    ( 1464): Access denied finding property "ro.hardware.chipname"
+I/SemanticLocation( 1396): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1396): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/libc    ( 4734): Access denied finding property "ro.product.name_for_attestation"
+W/libc    ( 4734): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 4734): Access denied finding property "ro.product.model_for_attestation"
+D/AndroidRuntime( 4734): Calling main entry com.android.commands.uiautomator.Launcher
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+I/Nearby  ( 1396): is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+I/SemanticLocation( 1396): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+D/AndroidRuntime( 4734): Shutting down VM
+W/JobScheduler(  521): Job didn't exist in JobStore: 17507ab #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+D/AndroidRuntime( 4806): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 4806): Using default boot image
+I/AndroidRuntime( 4806): Leaving lock profiling enabled
+I/SemanticLocation( 1396): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/libc    ( 4806): Access denied finding property "ro.product.name_for_attestation"
+W/libc    ( 4806): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 4806): Access denied finding property "ro.product.model_for_attestation"
+D/AndroidRuntime( 4806): Calling main entry com.android.commands.uiautomator.Launcher
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+W/libc    ( 1047): Access denied finding property "ro.vendor.aware_available"
+W/libc    ( 1047): Access denied finding property "ro.vendor.aware_available"
+D/AndroidRuntime( 4806): Shutting down VM
+I/SemanticLocation( 1396): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+W/libc    ( 1047): Access denied finding property "ro.vendor.aware_available"
+D/AndroidRuntime( 4911): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 4911): Using default boot image
+I/AndroidRuntime( 4911): Leaving lock profiling enabled
+W/libc    ( 4911): Access denied finding property "ro.product.name_for_attestation"
+W/libc    ( 4911): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 4911): Access denied finding property "ro.product.model_for_attestation"
+D/AndroidRuntime( 4911): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 4911): Shutting down VM
+W/JobScheduler(  521): Job didn't exist in JobStore: 33f3416 #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+E/RecoverySnapshotStorage(  521): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+D/AndroidRuntime( 5044): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 5044): Using default boot image
+I/AndroidRuntime( 5044): Leaving lock profiling enabled
+W/libc    ( 5044): Access denied finding property "ro.product.name_for_attestation"
+W/libc    ( 5044): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 5044): Access denied finding property "ro.product.model_for_attestation"
+D/AndroidRuntime( 5044): Calling main entry com.android.commands.uiautomator.Launcher
+E/RecoverySnapshotStorage(  521): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/keystore2(  156):     3: Error::Rc(r#SYSTEM_ERROR)
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+D/AndroidRuntime( 5044): Shutting down VM
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+D/CoreBackPreview(  521): Window{f0cf9e0 u0 com.cukees.brew/com.cukees.brew.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3b0d3b7, mPriority=0, mIsAnimationCallback=true}
+D/AndroidRuntime( 5094): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 5094): Using default boot image
+I/AndroidRuntime( 5094): Leaving lock profiling enabled
+W/libc    ( 5094): Access denied finding property "ro.product.name_for_attestation"
+W/libc    ( 5094): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 5094): Access denied finding property "ro.product.model_for_attestation"
+D/AndroidRuntime( 5094): Calling main entry com.android.commands.uiautomator.Launcher
+D/AndroidRuntime( 5094): Shutting down VM
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+E/RecoverySnapshotStorage(  521): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+E/keystore2(  156):     3: Error::Rc(r#SYSTEM_ERROR)
+I/BgTaskExecutorImpl( 1750): Starting PERIODIC background task UPDATE_LAUNCHER_SHORTCUT.
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+I/MediaFocusControl(  521): requestAudioFocus() from uid/pid 10192/3272 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@b06dae6C1.d@c817827 callingPack=com.cukees.brew req=1 flags=0x0 sdk=35
+I/MediaSessionStack(  521): addSession to bottom of stack | record: com.cukees.brew/androidx.media3.session.id. (userId=0)
+I/MediaSessionStack(  521): onPlaybackStateChanged - Pushing session to top | record: com.cukees.brew/androidx.media3.session.id. (userId=0)
+D/MediaPlayerList( 1029): onActiveSessionsChanged: controller: com.cukees.brew
+I/MediaPlayerList( 1029): Adding wrapped media player: com.cukees.brew at key: 2
+D/MediaPlayerList( 1029): onActiveSessionsChanged: controller: com.cukees.brew
+I/MediaPlayerList( 1029): Adding wrapped media player: com.cukees.brew at key: 2
+I/ActivityManager(  521): Background started FGS: Allowed [callingPackage: com.cukees.brew; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=androidx.media3.session.MediaSessionService cmp=com.cukees.brew/.PlayService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+I/com.cukees.brew( 3272): Background young concurrent copying GC freed 25365(1115KB) AllocSpace objects, 26(2328KB) LOS objects, 21% free, 10MB/13MB, paused 72us,16us total 122.170ms
+D/MediaSessionService(  521): Media button session is changed to com.cukees.brew/androidx.media3.session.id. (userId=0)
+D/MediaPlayerList( 1029): onActiveSessionsChanged: controller: com.cukees.brew
+D/MediaPlayerList( 1029): onActiveSessionsChanged: controller: com.cukees.brew
+D/MediaResumeListener(  837): Checking for service component for com.cukees.brew
+I/MediaPlayerList( 1029): onMediaKeyEventSessionChanged: token=com.cukees.brew
+D/MediaPlayerList( 1029): setActivePlayer(): setting player to com.cukees.brew
+I/MediaSessionService(  521): tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:com.cukees.brew reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+I/MediaPlayerList( 1029): onMediaKeyEventSessionChanged: token=com.cukees.brew
+D/MediaPlayerList( 1029): setActivePlayer(): setting player to com.cukees.brew
+D/MediaResumeListener(  837): Testing if we can connect to ComponentInfo{com.cukees.brew/com.cukees.brew.PlayService}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+W/libc    ( 1464): Access denied finding property "ro.hardware.chipname"
+D/ResumeMediaBrowser(  837): Service connected for ComponentInfo{com.cukees.brew/com.cukees.brew.PlayService}
+D/MediaResumeListener(  837): Connected to ComponentInfo{com.cukees.brew/com.cukees.brew.PlayService}
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=3288, buffered position=24048, speed=1.0, updated=143952, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=3288, buffered position=24048, speed=1.0, updated=143952, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+D/MediaResumeListener(  837): Can get resumable media for 0 from ComponentInfo{com.cukees.brew/com.cukees.brew.PlayService}
+I/SemanticLocation( 1396): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+I/SemanticLocation( 1396): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=6643, buffered position=24048, speed=1.0, updated=147295, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=6643, buffered position=24048, speed=1.0, updated=147295, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+W/JobScheduler(  521): Job didn't exist in JobStore: a3663d2 #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=9907, buffered position=24048, speed=1.0, updated=150666, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=9907, buffered position=24048, speed=1.0, updated=150666, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=12778, buffered position=24048, speed=1.0, updated=153942, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=12778, buffered position=24048, speed=1.0, updated=153942, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+I/com.cukees.brew( 3272): Background young concurrent copying GC freed 44867(1669KB) AllocSpace objects, 5(120KB) LOS objects, 15% free, 11MB/13MB, paused 2.574ms,17us total 222.485ms
+D/AndroidRuntime( 5332): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 5332): Using default boot image
+I/AndroidRuntime( 5332): Leaving lock profiling enabled
+W/JobScheduler(  521): Job didn't exist in JobStore: 36648b1 #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+W/libc    ( 5332): Access denied finding property "ro.product.name_for_attestation"
+W/libc    ( 5332): Access denied finding property "ro.product.brand_for_attestation"
+W/libc    ( 5332): Access denied finding property "ro.product.model_for_attestation"
+D/AndroidRuntime( 5332): Calling main entry com.android.commands.uiautomator.Launcher
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=16351, buffered position=24048, speed=1.0, updated=157521, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=16351, buffered position=24048, speed=1.0, updated=157521, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+D/AndroidRuntime( 5332): Shutting down VM
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=19336, buffered position=24048, speed=1.0, updated=160842, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=19336, buffered position=24048, speed=1.0, updated=160842, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=22400, buffered position=24048, speed=1.0, updated=164135, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=22400, buffered position=24048, speed=1.0, updated=164135, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=320, buffered position=24048, speed=1.0, updated=166059, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=1, error=null}
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=320, buffered position=24048, speed=1.0, updated=166059, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=1, error=null}
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=341, buffered position=24048, speed=1.0, updated=166081, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=1, error=null}
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=341, buffered position=24048, speed=1.0, updated=166081, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=1, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=341, buffered position=24048, speed=1.0, updated=166278, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=1, error=null}
+W/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew tried to update with no new data
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=341, buffered position=24048, speed=1.0, updated=166278, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=1, error=null}
+W/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew tried to update with no new data
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=341, buffered position=24048, speed=1.0, updated=166278, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=1, error=null}
+W/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew tried to update with no new data
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=341, buffered position=24048, speed=1.0, updated=166278, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=1, error=null}
+W/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew tried to update with no new data
+V/AudioMediaPlayerWrapper( 1029): onQueueChanged(): com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onQueueChanged(): com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=666, buffered position=24048, speed=1.0, updated=166412, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=666, buffered position=24048, speed=1.0, updated=166412, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+I/com.cukees.brew( 3272): Background concurrent copying GC freed 92094(3656KB) AllocSpace objects, 31(2848KB) LOS objects, 49% free, 10MB/21MB, paused 24us,11us total 208.617ms
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=1830, buffered position=24048, speed=1.0, updated=167561, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+W/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew tried to update with no new data
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=1830, buffered position=24048, speed=1.0, updated=167561, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+W/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew tried to update with no new data
+W/libc    ( 2889): Access denied finding property "persist.adb.tls_server.enable"
+W/libc    ( 2889): Access denied finding property "service.adb.tls.port"
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=5147, buffered position=24048, speed=1.0, updated=170996, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
+V/AudioMediaPlayerWrapper( 1029): onPlaybackStateChanged(): com.cukees.brew : PlaybackState {state=PLAYING(3), position=5147, buffered position=24048, speed=1.0, updated=170996, actions=7340031, custom actions=[Action:mName='Like, mIcon=2131034147, mExtras=Bundle[EMPTY_PARCEL], Action:mName='Shuffle, mIcon=2131034155, mExtras=Bundle[EMPTY_PARCEL]], active item id=0, error=null}
+D/AudioMediaPlayerWrapper( 1029): com.cukees.brew Only Title and Artist info sync for metadata
+V/AudioMediaPlayerWrapper( 1029): trySendMediaUpdate(): Metadata has been updated for com.cukees.brew
