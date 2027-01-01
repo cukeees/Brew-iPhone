@@ -51,6 +51,6 @@ import java.io.File
             suspend fun gathered(c: org.webrtc.PeerConnection): org.webrtc.SessionDescription { var n = 0; while (c.iceGatheringState() != org.webrtc.PeerConnection.IceGatheringState.COMPLETE && n++ < 60) kotlinx.coroutines.delay(100); return c.localDescription }
             Rtc.track(a); Rtc.local(a, true); Rtc.remote(b, org.webrtc.SessionDescription.Type.OFFER, gathered(a).description); Rtc.local(b, false); Rtc.remote(a, org.webrtc.SessionDescription.Type.ANSWER, gathered(b).description); kotlinx.coroutines.delay(12000)
             suspend fun stats(c: org.webrtc.PeerConnection) = kotlinx.coroutines.CompletableDeferred<org.webrtc.RTCStatsReport>().also { e -> c.getStats { e.complete(it) } }.await().statsMap.values.filter { it.type in listOf("inbound-rtp", "outbound-rtp", "media-source") }
-            val x = stats(a) + stats(b); heard = x.filter { it.type == "inbound-rtp" }.maxOfOrNull { (it.members["totalAudioEnergy"] as? Double) ?: 0.0 } ?: -1.0; said.append("host: $sa\nfriend: $sb\n"); x.forEach { said.append("$it\n") }; main { Tap.live = false }; a.dispose(); b.dispose() }
+            val x = stats(a) + stats(b); heard = x.filter { it.type == "inbound-rtp" }.maxOfOrNull { (it.members["totalAudioEnergy"] as? Double) ?: 0.0 } ?: -1.0; said.append("host: $sa\nfriend: $sb\n"); x.forEach { said.append("$it\n") }; Tap.live = false; a.dispose(); b.dispose() }
         File(out, "$kind-live.txt").writeText("energy $heard\n$said"); assertTrue("live sound: energy $heard $said", heard > 0.001) }
 }
