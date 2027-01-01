@@ -166,6 +166,7 @@ object P {
     private fun arrived(i: MediaItem?, reason: Int) {
         val s = i?.let { slots[it.mediaId] } ?: return
         if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED) return
+        if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO && fade != null) stopBlend()   // the song ended before the fade got ready: don't skip one
         forward = s.at >= index
         land(s)
         val c = exo.currentMediaItemIndex
@@ -343,6 +344,7 @@ object P {
             g.play(); val patience = SystemClock.elapsedRealtime() + 700; while (!g.isPlaying) { if (SystemClock.elapsedRealtime() > patience || g.playerError != null) { noBlend(); return@launch }; delay(2) }
             val off = (precise * 1000).toLong() - g.currentPosition; if (abs(off) > 25) { delay(0); g.seekTo((precise * 1000).toLong() + 30); while (g.playbackState != Player.STATE_READY) { if (SystemClock.elapsedRealtime() > patience || g.playerError != null) { noBlend(); return@launch }; delay(3) } }
             for (k in 1..5) { g.volume = k / 5f; exo.volume = 1 - k / 5f; delay(12) }
+            if (slot !== s || duration - precise < 0.1) { noBlend(); return@launch }
             exo.volume = 0f; exo.seekToNextMediaItem(); val from = SystemClock.elapsedRealtime(); val total = len * 1000
             while (isActive) { val m = ((SystemClock.elapsedRealtime() - from) / total).coerceIn(0.0, 1.0); exo.volume = sin(m * PI / 2).toFloat(); g.volume = cos(m * PI / 2).toFloat(); if (m >= 1 || !exo.playWhenReady) break; delay(20) }
             exo.volume = 1f; g.stop(); g.release(); ghost = null; fade = null; readyFor = null
