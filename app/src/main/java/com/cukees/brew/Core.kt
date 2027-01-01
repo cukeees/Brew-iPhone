@@ -184,11 +184,13 @@ object API {
         @Synchronized fun header(): String = all.values.joinToString("; ") { it.name + "=" + it.value }
     }
     val client: OkHttpClient by lazy {
-        OkHttpClient.Builder().cookieJar(Jar).connectTimeout(15, TimeUnit.SECONDS).readTimeout(40, TimeUnit.SECONDS).writeTimeout(60, TimeUnit.SECONDS)
+        OkHttpClient.Builder().dispatcher(okhttp3.Dispatcher().apply { maxRequestsPerHost = 10 }).cookieJar(Jar).connectTimeout(15, TimeUnit.SECONDS).readTimeout(40, TimeUnit.SECONDS).writeTimeout(60, TimeUnit.SECONDS)
             .addInterceptor { c -> Demo.answer(c.request()) ?: c.proceed(c.request().newBuilder().header("User-Agent", "Brew/${BuildConfig.VERSION_NAME} (Android ${Build.VERSION.RELEASE}; ${Build.MODEL})").build()) }.build()
     }
     private val json = "application/json".toMediaType()
     fun url(path: String) = if (path.startsWith("http")) path else root + (if (path.startsWith("/")) path else "/$path")
+    /** songs have a lane of their own: the library lets only a few requests run at once, and a page full of covers must never keep a song waiting */
+    val songs: OkHttpClient by lazy { client.newBuilder().dispatcher(okhttp3.Dispatcher().apply { maxRequestsPerHost = 16 }).build() }
     suspend fun raw(r: Request, c: OkHttpClient = client): Response = suspendCancellableCoroutine { k ->
         val call = c.newCall(r)
         k.invokeOnCancellation { call.cancel() }

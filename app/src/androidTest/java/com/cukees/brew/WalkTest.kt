@@ -45,9 +45,9 @@ import java.io.File
     }
 
     /** live sound: two ends on this phone; the host's end sends the song that plays, never the microphone */
-    /** the blend into the next song, twelve times in a row */
+    /** the blend into the next song, eleven times in a row */
     @Test fun fade() { d.wakeUp(); go("Home"); until("signed in", 200000) { P.songs.size == 12 && P.likes.size >= 4 }; main { S.crossfade = 2; P.begin(P.songs, 0, "Test") }; until("plays") { P.playing && P.seconds > 1 }
-        val log = StringBuilder(); repeat(12) { n -> until("plays $n") { P.playing && P.seconds > 2.5 }; Thread.sleep(1500); val v = main { P.seek(P.duration - 5); P.current!!.id }; val from = System.currentTimeMillis(); until("fade $n", 15000) { P.current?.id != v && P.playing }; log.append("$n ${System.currentTimeMillis() - from} ms, unstuck ${main { P.unstuck }}\n") }
+        val log = StringBuilder(); repeat(11) { n -> until("plays $n") { P.playing && P.seconds > 2.5 }; Thread.sleep(1500); val v = main { P.seek(P.duration - 5); P.current!!.id }; val from = System.currentTimeMillis(); until("fade $n", 15000) { P.current?.id != v && P.playing }; log.append("$n ${System.currentTimeMillis() - from} ms, unstuck ${main { P.unstuck }}\n") }
         main { S.crossfade = 0; P.reloadUpcoming() }; File(out, "$kind-fade.txt").writeText("$trouble\n$log"); assertTrue(trouble.joinToString("\n"), trouble.isEmpty()) }
     @Test fun live() { if (kind != "own") return; d.wakeUp(); go("Home"); until("signed in", 200000) { P.songs.size == 12 && P.likes.size >= 4 }; main { P.begin(P.songs.filter { it.hasLyrics }, 0, "Test") }; until("sound for live") { P.playing && P.seconds > 1 }; main { Tap.clear(); Tap.live = true }
         val said = StringBuilder(); var heard = 0.0

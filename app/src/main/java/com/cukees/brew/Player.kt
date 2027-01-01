@@ -85,7 +85,7 @@ object P {
     private class Slot(val at: Int, val song: Song, val token: String, val cut: Double, val tail: Double?)
     private val slots = HashMap<String, Slot>()
     private var serial = 0L
-    private val http by lazy { OkHttpDataSource.Factory(API.client) }
+    private val http by lazy { OkHttpDataSource.Factory(API.songs) }
     private fun resolve(u: Uri): Uri {
         if (u.scheme != "brew") return u
         val id = u.getQueryParameter("id") ?: ""; val key = u.getQueryParameter("k") ?: ""
