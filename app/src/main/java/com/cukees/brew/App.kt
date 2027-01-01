@@ -46,6 +46,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
@@ -74,14 +75,14 @@ object Pick { var list by mutableStateOf<String?>(null); var ids by mutableState
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(b: Bundle?) {
-        installSplashScreen(); super.onCreate(b)
+        installSplashScreen(); super.onCreate(b); val first = intent
         enableEdgeToEdge(SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT) { !Look.now.light }, SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT) { !Look.now.light })
         if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
         P.loadPrefs(); Eq.reload(); BrewSounds.warm(); Notes.plan(this)
         if (b == null) handle(intent)
         go { if (!P.signedIn) P.refresh(); P.flushSignOut(); Relay.watch() }
         setContent { Theme { Root() } }
-        if (BuildConfig.DEBUG) Demo.maybe(intent)
+        if (BuildConfig.DEBUG) Demo.maybe(first)
     }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); handle(i); if (BuildConfig.DEBUG) Demo.maybe(i) }
     override fun onStart() { super.onStart(); Notes.front = true; Line1.start(); Downloads.check(); Updates.look(true); CrashLog.send(); if (P.own) go { if (S.phoneMusic) MyMusic.scanPhone(true)?.let { if (it.added > 0 || it.gone > 0) P.applyOwn() }; if (MyMusic.sync()) P.applyOwn() } }
@@ -137,7 +138,7 @@ object Passkey {
 @Composable fun SignIn() {
     var up by rememberSaveable { mutableStateOf(false) }; var user by rememberSaveable { mutableStateOf("") }; var mail by rememberSaveable { mutableStateOf("") }; var pw by remember { mutableStateOf("") }; var said by remember { mutableStateOf("") }; var forgot by rememberSaveable { mutableStateOf(false) }; val web = LocalUriHandler.current
     Box(Modifier.fillMaxSize()) { Sky(null, false); Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).safeDrawingPadding().imePadding().padding(horizontal = 26.dp), Arrangement.Center, Alignment.CenterHorizontally) { Column(Modifier.widthIn(max = 460.dp), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
-        Image(androidx.compose.ui.res.painterResource(R.drawable.bear), null, Modifier.size(150.dp)); Title("brew", 54, rose); T("Your own music, with word-by-word lyrics, playlists and friends.", 15, W, latte, align = TextAlign.Center, m = Modifier.padding(bottom = 10.dp))
+        Image(androidx.compose.ui.res.painterResource(R.drawable.bear), null, Modifier.size(150.dp).clip(RoundedCornerShape(39.dp))); Title("brew", 54, rose); T("Your own music, with word-by-word lyrics, playlists and friends.", 15, W, latte, align = TextAlign.Center, m = Modifier.padding(bottom = 10.dp))
         Field(user, { user = it.trim() }, "Username", tag = "user", ime = androidx.compose.ui.text.input.ImeAction.Next)
         Field(pw, { pw = it }, "Password", secret = true, tag = "pass", ime = androidx.compose.ui.text.input.ImeAction.Go, done = { if (user.isNotEmpty() && pw.isNotEmpty()) go { P.refresh(pw, user) } })
         Pill(if (P.busy) "Signing in…" else "Sign in", { go { P.refresh(pw, user) } }, Modifier.fillMaxWidth(), enabled = !P.busy && user.isNotEmpty() && pw.isNotEmpty(), h = 52, size = 16, tag = "signin")
@@ -175,7 +176,8 @@ private val tabs get() = listOfNotNull("Home" to "home", "Search" to "search", i
     BackHandler(P.playerOpen || P.sheet != null || Nav.pages.isNotEmpty() || Nav.tab != "Home" || Pick.list != null) { if (P.sheet != null) P.sheet = null else if (P.playerOpen) P.playerOpen = false else if (Pick.list != null) Pick.end() else Nav.back() }
     Box(Modifier.fillMaxSize()) {
         Sky(P.current, P.playing && !P.playerOpen)
-        Row(Modifier.fillMaxSize()) {
+        val behind = (P.playerOpen && P.current != null) || P.sheet is Sheet.FullPage || P.game != null
+        Row(Modifier.fillMaxSize().then(if (behind) Modifier.clearAndSetSemantics { } else Modifier)) {
             if (big) Side()
             Column(Modifier.weight(1f)) {
                 Box(Modifier.weight(1f).clipToBounds()) { AnimatedContent(Nav.pages.lastOrNull() ?: Nav.tab, transitionSpec = { (fadeIn(tween(180)) + slideInVertically(tween(200)) { 24 }) togetherWith fadeOut(tween(110)) }, label = "page") { k -> if (k.contains(":") || k == "liked") CardPage(k) else when (k) { "Home" -> HomePage(); "Search" -> SearchPage(); "Friends" -> FriendsPage(); "Library" -> LibraryPage(); "Settings" -> SettingsPage(); else -> AddPage() } } }
@@ -221,7 +223,8 @@ val FontWeightN = androidx.compose.ui.text.font.FontWeight.Normal
     androidx.compose.material3.pulltorefresh.PullToRefreshBox(pulling, { pulling = true; go { P.refresh(); if (P.own) { MyMusic.sync(true); P.applyOwn() }; if (Nav.tab == "Friends") Friends.load(); pulling = false; Haptics.success() } }, m.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize(), st, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 8.dp, bottom = 24.dp)) {
             item("head") { Row(Modifier.fillMaxWidth().padding(bottom = 16.dp).heightIn(min = 42.dp), verticalAlignment = Alignment.CenterVertically) { if (back != null) IconBtn("Back", back, Modifier.offset(x = (-10).dp)) { Glyph("chevLeft", 24) }; T(title, 28, X, m = Modifier.weight(1f), lines = 1); if (settings && !wide) Box(Modifier.size(40.dp).clip(CircleShape).background(mocha).testTag("settings").tap("Settings") { Nav.go("Settings") }, Alignment.Center) { T(P.name.take(1).uppercase(), 16, X, pale) } } }
-            content() } }
+            content() }
+        Box(Modifier.fillMaxWidth().height(WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 10.dp).background(Brush.verticalGradient(0f to roast.copy(0.96f), 0.72f to roast.copy(0.9f), 1f to Color.Transparent))) }
 }
 @Composable fun FullPage(s: Sheet.FullPage) { val close = { P.sheet = null }
     Box(Modifier.fillMaxSize().background(roast).pointerInput(Unit) {}) { when (s.name) { "Update" -> UpdatePage(close); "Recap" -> RecapPage(close); "Guess" -> GuessPage(close); "Clock" -> ClockPage(close); "Computer" -> ComputerPage(close); "Check" -> CheckPage(close); "ProfileEdit" -> ProfileEditor(close); "Badges" -> BadgesPage(close); "Trash" -> TrashPage(close); "Smart" -> SmartPage(s.arg as? SmartList, close); "ImportList" -> ImportPage(close); "Order" -> OrderPage(s.arg as? OrderJob, close); "Calendar" -> CalendarPage(close); else -> close() } } }

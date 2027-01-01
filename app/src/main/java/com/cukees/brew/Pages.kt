@@ -47,7 +47,7 @@ fun recents(n: Int = 20): List<Song> = P.recent.entries.sortedByDescending { it.
     Row(m.fillMaxWidth().height(62.dp).clip(RoundedCornerShape(10.dp)).background(rose.copy(if (active) 0.12f else 0f)).tap(s.title, hold = hold, go = go).padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         if (number != null) T("$number", 14, W, if (active) rose else latte, Modifier.width(28.dp), align = TextAlign.Center)
         Cover(s, Modifier.size(48.dp)); Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp), Arrangement.spacedBy(3.dp)) { SongTitle(s, active = active); Tags(s, detail) }
-        if (active) Meter(P.playing); trail()
+        if (active) Box(Modifier.padding(end = 12.dp)) { Meter(P.playing) }; trail()
     }
 }
 /** swipe a song to the right to queue it */
@@ -192,7 +192,7 @@ private fun LazyListScope.downloadsPage(open: MutableState<Set<String>>) { val l
     fun scan() = go { S.phoneMusic = true; val r = MyMusic.scanPhone(); P.applyOwn(); P.say(r?.said() ?: "Brew may not read your music yet.") }
     val may = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) scan() else P.say("Allow Brew to read music in your phone's settings, or pick files yourself.") }; MyMusic.rev
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        if (big) Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) { if (MyMusic.count == 0) Image(painterResource(R.drawable.bear), null, Modifier.size(120.dp)); T(if (MyMusic.count == 0) "Add your music" else count(MyMusic.count, "song") + " in Brew", 23, X); T("MP3, M4A, FLAC, WAV, OGG and more. Lyrics as LRC or JSON come along.", 14, W, latte, align = TextAlign.Center) }
+        if (big) Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) { if (MyMusic.count == 0) Image(painterResource(R.drawable.bear), null, Modifier.size(120.dp).clip(RoundedCornerShape(31.dp))); T(if (MyMusic.count == 0) "Add your music" else count(MyMusic.count, "song") + " in Brew", 23, X); T("MP3, M4A, FLAC, WAV, OGG and more. Lyrics as LRC or JSON come along.", 14, W, latte, align = TextAlign.Center) }
         if (MyMusic.working && MyMusic.importing.isNotEmpty()) Panel { T(MyMusic.importing, 15, B); LinearProgressIndicator(Modifier.fillMaxWidth(), rose, veil.copy(0.1f)) }
         Panel(space = 6) { Switchy("Music on this phone", S.phoneMusic && MyMusic.mayRead(), "Shows every song that is on your phone. The files stay where they are and are never changed.") { on -> if (on) { if (MyMusic.mayRead()) scan() else may.launch(MyMusic.audioPermission) } else S.phoneMusic = false }; if (S.phoneMusic && MyMusic.mayRead()) RowBtn("Look for new songs", Icons.Rounded.Refresh) { scan() } }
         Panel(space = 4) { RowBtn("Choose files", Icons.Rounded.AudioFile, sub = "Songs and lyric files. Brew keeps its own copy.") { files.launch(arrayOf("audio/*", "application/ogg", "application/json", "text/*", "application/octet-stream")) }; RowBtn("Choose a folder", Icons.Rounded.CreateNewFolder, sub = "With all folders inside it") { dir.launch(null) }; RowBtn("Copy from your computer", Icons.Rounded.Computer, sub = "Over your Wi-Fi, no cable") { Nav.full("Computer") } }
