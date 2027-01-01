@@ -38,4 +38,8 @@ sh(f"adb uninstall {PK}"); tools = sorted(glob.glob(os.environ["ANDROID_HOME"] +
 sh(f"keytool -genkeypair -keystore {key} -storepass pretend -alias t -keyalg RSA -validity 9 -dname CN=test"); print(subprocess.run(f"{tools}/zipalign -p -f 4 '{rel}' r.apk && {tools}/apksigner sign --ks {key} --ks-pass pass:pretend r.apk && adb install -r -g r.apk", shell=True, capture_output=True, text=True))
 sh("adb logcat -c"); sh(f"adb shell am start -n {PK}/.MainActivity --es demo own"); time.sleep(9); alive("the release itself"); x = dump(); shot("release-itself")
 if "Sign in" not in x: bad.append("the release itself doesn't show the sign-in page")
+# the real cukees.com, without an account: its three sample songs
+if tap("Play the sample collection"):
+    until("the real cukees.com answers", lambda: "Made for you" in dump() or "Jump back in" in dump() or "New in Brew" in dump() or "Library" in dump(), 60); time.sleep(4); alive("sample"); shot("sample-home"); tap("Library"); tap("Songs"); time.sleep(3); shot("sample-songs")
+    sh("adb shell input tap 400 760"); until("a real song plays", lambda: re.search(r"com.cukees.brew[\s\S]{0,900}state=(PLAYING|3)", sh("adb shell dumpsys media_session")) is not None, 40); time.sleep(6); shot("sample-playing"); sh("adb shell input tap 480 2090"); time.sleep(4); tap("Lyrics", False); time.sleep(6); alive("sample lyrics"); shot("sample-lyrics")
 open("shots/log.txt", "w").write(sh("adb logcat -d -v brief")); open("shots/shots/release-result.txt", "w").write("\n".join(bad) or "all fine"); print(bad or "all fine"); sys.exit(1 if bad else 0)
