@@ -1,0 +1,5 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="liked" android:icon="@drawable/s_heart" android:shortcutShortLabel="@string/s_liked"><intent android:action="android.intent.action.VIEW" android:targetPackage="com.cukees.brew" android:targetClass="com.cukees.brew.MainActivity" android:data="cukeesbrew://play/liked"/></shortcut>
+    <shortcut android:shortcutId="shuffle" android:icon="@drawable/s_shuffle" android:shortcutShortLabel="@string/s_shuffle"><intent android:action="android.intent.action.VIEW" android:targetPackage="com.cukees.brew" android:targetClass="com.cukees.brew.MainActivity" android:data="cukeesbrew://play/shuffle"/></shortcut>
+    <shortcut android:shortcutId="search" android:icon="@drawable/s_search" android:shortcutShortLabel="@string/s_search"><intent android:action="android.intent.action.VIEW" android:targetPackage="com.cukees.brew" android:targetClass="com.cukees.brew.MainActivity" android:data="cukeesbrew://search"/></shortcut>
+</shortcuts>

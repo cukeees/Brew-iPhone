@@ -1,0 +1,10 @@
+-keep class org.webrtc.** { *; }
+-keep class livekit.org.webrtc.** { *; }
+-dontwarn org.webrtc.**
+-keep class com.whl.quickjs.** { *; }
+-keep class wang.harlon.quickjs.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn org.slf4j.**
+-keepattributes *Annotation*, InnerClasses, Signature, SourceFile, LineNumberTable
+-keepclassmembers class com.cukees.brew.** { *** Companion; kotlinx.serialization.KSerializer serializer(...); }

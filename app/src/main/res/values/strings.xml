@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Brew</string>
+    <string name="s_liked">Liked Songs</string><string name="s_shuffle">Shuffle all</string><string name="s_search">Search</string>
+    <string name="w_now">What\'s playing, with play and next</string><string name="w_lyrics">The line that is sung right now</string><string name="w_recent">Your last songs, tap one to play it</string>
+</resources>

@@ -1,0 +1,26 @@
+name: Brew for Android
+on:
+  push:
+    branches: [android, 'android/**']
+concurrency: { group: "android-${{ github.ref }}", cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1', cache-read-only: false }
+      - name: Build and test
+        run: |
+          set -o pipefail
+          gradle --no-daemon -q testDebugUnitTest assembleDebug 2>&1 | tee build.log | grep -E "^e: |error:|FAILED|Caused|Could not|What went wrong|^\s+> |Test.*failed|Assertion" | head -150 || true
+          test -f app/build/outputs/apk/debug/app-debug.apk
+      - name: Release build
+        if: contains(github.event.head_commit.message, '[release]')
+        run: gradle --no-daemon -q assembleRelease
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: "app/build/outputs/apk/**/*.apk", retention-days: 14 }

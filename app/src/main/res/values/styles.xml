@@ -1,0 +1,5 @@
+<resources>
+    <color name="roast">#110b08</color><color name="mocha">#2a1e18</color><color name="rose">#ff7fb5</color><color name="cream">#f6ebdf</color><color name="latte">#c8b2a0</color>
+    <style name="Brew" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/roast</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item><item name="android:windowLayoutInDisplayCutoutMode" xmlns:tools="http://schemas.android.com/tools" tools:targetApi="27">shortEdges</item></style>
+    <style name="Brew.Start" parent="Theme.SplashScreen"><item name="windowSplashScreenBackground">@color/roast</item><item name="windowSplashScreenAnimatedIcon">@drawable/splash</item><item name="postSplashScreenTheme">@style/Brew</item></style>
+</resources>
