@@ -7,3 +7,4 @@ The Samsung and Android app of [Brew](https://cukees.com), a music player for yo
 - Your music stays on your phone. Likes, plays, playlists and lyrics sync with your cukees.com account
 
 The app talks to cukees.com. The server isn't part of this repository.
+
