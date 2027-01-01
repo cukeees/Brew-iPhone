@@ -297,11 +297,18 @@ object P {
         if (!made || parked) return; val t = precise
         if (exo.playbackState == Player.STATE_READY && duration <= 0) measure()
         val d = t - lastTime; if (playing && d > 0 && d < 1.5) heard += d
-        lastTime = t; seconds = maxOf(0.0, t)
+        unstick(t); lastTime = t; seconds = maxOf(0.0, t)
         val s = current ?: return
         if (!counted && duration > 0 && heard >= minOf(30.0, duration / 2)) { counted = true; countPlay(s) }
         line(); Social.tick(heard); if (playing) blend()
         if (++lastTick % 50 == 0) saveSession()
+    }
+    /** the sound output can get stuck (another app took it, a Bluetooth switch): a song that says it plays but stands still is started again */
+    private var stillAt = -1.0; private var stillFrom = 0L; private var nudges = 0
+    val unstuck get() = nudges
+    private fun unstick(t: Double) {
+        val now = SystemClock.elapsedRealtime(); if (!exo.playWhenReady || exo.playbackState != Player.STATE_READY || exo.playbackSuppressionReason != Player.PLAYBACK_SUPPRESSION_REASON_NONE || abs(t - stillAt) > 0.02) { stillAt = t; stillFrom = now; return }
+        if (now - stillFrom < 2500) return; stillFrom = now; nudges++; val at = exo.currentPosition; stopBlend(); exo.stop(); exo.seekTo(at); exo.prepare(); exo.play()
     }
     private fun countPlay(s: Song) {
         val at = now(); recent = recent + (s.id to at); plays = plays + (s.id to (plays[s.id] ?: 0) + 1); Widgets.update()
@@ -318,6 +325,8 @@ object P {
     // ---------------- blending into the next song (off unless you set it)
     private var fade: Job? = null
     private var readyFor: String? = null
+    /** this song ends without a fade: the second player didn't get ready */
+    private fun noBlend() { val t = readyFor; stopBlend(); readyFor = t }
     private fun stopBlend() { fade?.cancel(); fade = null; readyFor = null; ghost?.let { it.stop(); it.release() }; ghost = null; if (made && sleepAt == null) exo.volume = 1f }
     private fun blend() {
         val len = S.crossfade.toDouble(); if (len <= 0 || fade != null) return
@@ -331,8 +340,8 @@ object P {
         val g = ghost ?: return; if (left > len || g.playbackState != Player.STATE_READY) return
         fade = main.launch {
             g.seekTo((precise * 1000).toLong() + 60); while (g.playbackState != Player.STATE_READY) { delay(4); if (duration - precise < 0.4) { stopBlend(); return@launch } }
-            g.play(); while (!g.isPlaying) delay(2)
-            val off = (precise * 1000).toLong() - g.currentPosition; if (abs(off) > 25) { delay(0); g.seekTo((precise * 1000).toLong() + 30); while (g.playbackState != Player.STATE_READY) delay(3) }
+            g.play(); val patience = SystemClock.elapsedRealtime() + 700; while (!g.isPlaying) { if (SystemClock.elapsedRealtime() > patience || g.playerError != null) { noBlend(); return@launch }; delay(2) }
+            val off = (precise * 1000).toLong() - g.currentPosition; if (abs(off) > 25) { delay(0); g.seekTo((precise * 1000).toLong() + 30); while (g.playbackState != Player.STATE_READY) { if (SystemClock.elapsedRealtime() > patience || g.playerError != null) { noBlend(); return@launch }; delay(3) } }
             for (k in 1..5) { g.volume = k / 5f; exo.volume = 1 - k / 5f; delay(12) }
             exo.volume = 0f; exo.seekToNextMediaItem(); val from = SystemClock.elapsedRealtime(); val total = len * 1000
             while (isActive) { val m = ((SystemClock.elapsedRealtime() - from) / total).coerceIn(0.0, 1.0); exo.volume = sin(m * PI / 2).toFloat(); g.volume = cos(m * PI / 2).toFloat(); if (m >= 1 || !exo.playWhenReady) break; delay(20) }

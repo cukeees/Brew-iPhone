@@ -62,7 +62,7 @@ jobs:
           profile: ${{ matrix.profile }}
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: bash .github/walk.sh ${{ matrix.who }} "${{ contains(github.event.head_commit.message, '[live]') && 'live' || 'walk live' }}"
+          script: bash .github/walk.sh ${{ matrix.who }} "${{ contains(github.event.head_commit.message, '[live]') && 'fade' || 'walk live fade' }}"
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.name }}", path: shots, retention-days: 14 }
