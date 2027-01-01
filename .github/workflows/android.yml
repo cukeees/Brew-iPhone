@@ -23,7 +23,7 @@ jobs:
       - name: Release build
         if: contains(github.event.head_commit.message, '[release]')
         run: |
-          gradle --no-daemon assembleRelease > rel.log 2>&1 || { grep -E "^e: |error:|FAILED|R8|Missing|Caused by|went wrong" rel.log | head -60; exit 1; }
+          gradle --no-daemon assembleRelease assembleSmoke > rel.log 2>&1 || { grep -E "^e: |error:|FAILED|R8|Missing|Caused by|went wrong" rel.log | head -60; exit 1; }
       - name: Put the unsigned release on its own branch
         if: contains(github.event.head_commit.message, '[release]')
         run: |
@@ -66,9 +66,35 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.name }}", path: shots, retention-days: 14 }
+  release:
+    needs: build
+    if: contains(github.event.head_commit.message, '[release]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: apk }
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - name: Start the release version
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: python3 .github/release.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "shots-release", path: shots, retention-days: 14 }
   pictures:
-    needs: walk
-    if: always() && (contains(github.event.head_commit.message, '[walk]') || contains(github.event.head_commit.message, '[live]'))
+    needs: [walk, release]
+    if: always() && (contains(github.event.head_commit.message, '[walk]') || contains(github.event.head_commit.message, '[release]') || contains(github.event.head_commit.message, '[live]'))
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:

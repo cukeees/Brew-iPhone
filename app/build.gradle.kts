@@ -22,7 +22,10 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
+        // the release as it goes out, shrunk in the same way, with the pretend cukees.com inside: for the last test
+        create("smoke") { initWith(getByName("release")); signingConfig = signingConfigs.getByName("debug"); matchingFallbacks += "release" }
     }
+    sourceSets { getByName("smoke") { java.srcDir("src/debug/java") } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17"; freeCompilerArgs += listOf("-opt-in=androidx.media3.common.util.UnstableApi,androidx.compose.foundation.ExperimentalFoundationApi,androidx.compose.material3.ExperimentalMaterial3Api,androidx.compose.foundation.layout.ExperimentalLayoutApi") }
     buildFeatures { compose = true; buildConfig = true }

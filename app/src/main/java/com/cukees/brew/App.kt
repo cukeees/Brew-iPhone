@@ -81,9 +81,9 @@ class MainActivity : ComponentActivity() {
         if (b == null) handle(intent)
         go { if (!P.signedIn) P.refresh(); P.flushSignOut(); Relay.watch() }
         setContent { Theme { Root() } }
-        if (BuildConfig.DEBUG) Demo.maybe(first)
+        Demo.maybe(first)
     }
-    override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); handle(i); if (BuildConfig.DEBUG) Demo.maybe(i) }
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); handle(i); Demo.maybe(i) }
     override fun onStart() { super.onStart(); Notes.front = true; Line1.start(); Downloads.check(); Updates.look(true); CrashLog.send(); if (P.own) go { if (S.phoneMusic) MyMusic.scanPhone(true)?.let { if (it.added > 0 || it.gone > 0) P.applyOwn() }; if (MyMusic.sync()) P.applyOwn() } }
     override fun onStop() { super.onStop(); Notes.front = false; P.saveSession(); MyMusic.storeNow(); if (!P.playing && Together.id == null) Line1.stop() }
     private fun handle(i: Intent?) {
